@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handyman Services | Parklands, Cape Town</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',Arial,sans-serif}
+body{background:#f8f8f8;color:#1a1a1a}
+a{text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:#fff;position:sticky;top:0;z-index:900;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.logo{font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px}.logo span{color:#FFB800}
+.logo img{height:48px;width:auto;border-radius:8px;object-fit:contain}
+.menu-btn{background:#111;color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-weight:700;cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;line-height:1}
+.btn{padding:11px 20px;border-radius:50px;font-weight:700;display:inline-block;border:none;cursor:pointer;font-size:14px}
+.btn-yellow{background:#FFB800;color:#000}.btn-green{background:#25D366;color:#fff}.btn-dark{background:#111;color:#fff}.btn-outline{background:#fff;border:2px solid #111;color:#111}.btn-blue{background:#007BFF;color:#fff}
+.hero{background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),url('https://i.postimg.cc/nrN4RCKK/PLUMBING7.jpg');background-size:cover;background-position:center;color:#fff;padding:50px 5% 60px;text-align:center}
+.hero h1{font-size:38px;line-height:1.1}.hero h1 span{color:#FFB800}
+.hero p{max-width:700px;margin:15px auto;line-height:1.6}
+.hero-logo{width:150px;height:150px;object-fit:contain;border-radius:50%;display:block;margin:0 auto 18px;background:#fff;border:4px solid #FFB800;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.hero-search{max-width:700px;margin:20px auto 0;}
+.hero-search input{width:100%;padding:16px 20px;border-radius:50px;border:2px solid #FFB800;font-size:16px;outline:none;box-shadow:0 4px 15px rgba(255,184,0,.3);}
+section{padding:40px 5%;max-width:1150px;margin:auto}
+h2{font-size:28px}.sub{color:#666;margin:8px 0 20px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.folder{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.07);border:1px solid #eee}
+.folder img{width:100%;height:150px;object-fit:cover}
+.folder-body{padding:15px}
+.folder-body h3{font-size:16px}
+.folder-body p{font-size:12px;color:#666;margin:5px 0 10px}
+.folder-body .open-btn{width:100%;background:#29B6F6;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:700;cursor:pointer}
+.job-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;padding:12px 14px;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);border:1px solid #eee}
+.job-row img{width:55px;height:55px;object-fit:cover;border-radius:10px}
+.job-row .job-info{flex:1}
+.job-row b{font-size:14px;display:block}.job-row small{color:#888;font-size:12px}
+.job-row .job-actions{text-align:right}
+.job-row .price{font-weight:800;font-size:14px;display:block;margin-bottom:6px}
+.job-row .mini-btns{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.mini{padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700;border:none;cursor:pointer}
+.mini-view{background:#29B6F6;color:#fff}.mini-book{background:#111;color:#fff}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:3000;overflow:auto;padding:20px}
+.modal-box{background:#fff;max-width:550px;margin:40px auto;border-radius:20px;overflow:hidden}
+.modal-head{padding:18px 20px;background:#111;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.modal-head button{background:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800}
+.modal-body{padding:20px}
+.job-detail-img{width:100%;height:220px;object-fit:cover;border-radius:14px}
+.job-detail-meta{margin:12px 0;font-size:13px;color:#555;line-height:1.7}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;font-size:15px;box-sizing:border-box}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
+.side-menu{position:fixed;top:0;left:-300px;width:280px;height:100%;background:#111;color:#fff;z-index:5000;padding:25px;transition:0.3s;overflow-y:auto}
+.side-menu.open{left:0}
+.side-menu a{display:block;color:#fff;padding:13px 12px;border-radius:12px;font-weight:600;margin-bottom:6px;background:#222;cursor:pointer}
+.side-menu a:hover{background:#333}
+.menu-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:4999}
+.menu-overlay.show{display:block}
+.close-menu{background:#FFB800;border:none;padding:8px 14px;border-radius:50px;font-weight:800;cursor:pointer;margin-bottom:20px;width:100%}
+.welcome-overlay{display:flex;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2000;align-items:center;justify-content:center;padding:20px}
+.welcome-box{background:#fff;width:100%;max-width:420px;border-radius:18px;overflow:hidden;text-align:center;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .4s ease;padding:32px 26px 26px}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.welcome-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;color:#999;cursor:pointer;line-height:1}
+.welcome-box .wave{font-size:42px;display:block;margin-bottom:6px}
+.welcome-box h2{font-size:24px;line-height:1.2;color:#111}
+.welcome-box h2 span{color:#29B6F6}
+.welcome-box .tagline{font-weight:700;font-size:14px;color:#333;margin:10px 0 14px}
+.welcome-box .services{color:#555;font-size:14px;line-height:1.7}
+.welcome-box .countdown{font-size:11px;color:#999;margin-top:14px}
+.welcome-logo{width:110px;height:110px;object-fit:contain;border-radius:50%;display:block;margin:0 auto 10px;background:#fff;border:3px solid #FFB800;padding:5px}
+footer{background:#111;color:#fff;text-align:center;padding:30px 20px} footer a{color:#FFB800}
+.step-box{display:none}.step-box.active{display:block}
+.message-box{background:#fff;border-radius:18px;padding:28px;box-shadow:0 8px 25px rgba(0,0,0,.07);text-align:center;border-top:5px solid #FFB800;margin-bottom:25px}
+.message-box h3{font-size:22px;margin-bottom:10px}
+.message-box p{color:#555;font-size:14px;line-height:1.8;max-width:750px;margin:0 auto}
+.message-logo{width:90px;height:90px;object-fit:contain;border-radius:50%;display:block;margin:0 auto 12px;background:#fff;border:3px solid #FFB800;padding:5px}
+.folder-search{border:2px solid #111 !important;border-radius:50px !important;padding:14px 20px !important;font-size:15px !important;box-shadow:0 4px 12px rgba(0,0,0,.08);}
+.review-avatar{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #FFB800;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:#111;color:#FFB800;font-weight:800;font-size:24px;}
+.all-prices-btn{background:#FFB800;color:#000;border:none;padding:14px 28px;border-radius:50px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 6px 20px rgba(255,184,0,.4);margin-top:16px;}
+.video-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.07);border:1px solid #eee}
+.video-card video{width:100%;height:200px;object-fit:cover;background:#000}
+.video-card .video-body{padding:12px}
+.video-card h3{font-size:15px}
+.video-card p{font-size:12px;color:#666;margin-top:4px}
+.labour-note{background:#FFF3CD;border:1px solid #FFB800;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:700;color:#7a5a00;margin-bottom:15px;text-align:center;line-height:1.6;}
+.labour-badge{background:#FFF3CD;color:#7a5a00;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700;margin-left:6px;}
+@media(max-width:600px){.hero h1{font-size:30px}.welcome-box h2{font-size:21px}.logo img{height:38px}.hero-logo{width:120px;height:120px}}
+</style>
+</head>
+<body>
+
+<div class="welcome-overlay" id="welcomePopup">
+<div class="welcome-box">
+<button class="welcome-close" onclick="closeWelcome()">✕</button>
+<img class="welcome-logo" src="https://i.ibb.co/VWCRm4w2/logo.png" alt="Handyman Services Logo" onerror="this.src='https://ibb.co/VWCRm4w2';this.onerror=null;">
+<span class="wave">👋</span>
+<h2>Welcome to <span>HANDYMAN SERVICES!</span></h2>
+<p class="tagline">Thank you for visiting us! We fix, repair & transform homes in Cape Town.</p>
+<p class="services">✅ Same-Day Service<br>✅ Affordable Prices<br>⭐ Rated 4.9 by 500+ Happy Customers</p>
+<br>
+<a class="btn btn-green" href="https://wa.me/27646000005?text=Hi%20Handyman%20Services,%20I%20want%20a%20FREE%20Quote" style="width:100%;background:#22C55E;font-size:16px;padding:14px;">Get FREE Quote on WhatsApp</a>
+<br><br>
+<button onclick="closeWelcome()" style="background:none;border:none;color:#29B6F6;font-weight:700;cursor:pointer;font-size:14px;">Continue Browsing →</button>
+<p class="countdown" id="welcomeCountdown">This message will close automatically in 3 seconds...</p>
+</div>
+</div>
+
+<nav><div class="logo"><img src="https://i.ibb.co/VWCRm4w2/logo.png" alt="Handyman Services" onerror="this.style.display='none'">HANDYMAN<span> SERVICES</span></div><div><button class="menu-btn" onclick="openMenu()">☰</button></div></nav>
+
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+<div class="side-menu" id="sideMenu">
+<button class="close-menu" onclick="closeMenu()">✕ CLOSE MENU</button>
+<img src="https://i.ibb.co/VWCRm4w2/logo.png" alt="Handyman Services" style="width:120px;height:auto;border-radius:12px;display:block;margin:0 auto 12px;background:#fff;padding:6px;" onerror="this.style.display='none'">
+<h3 style="text-align:center;">HANDYMAN <span style="color:#FFB800;">SERVICES</span></h3><p style="font-size:12px;opacity:.6;text-align:center;">Parklands • Cape Town • +27 64 600 0005</p>
+<a onclick="menuGoHome()">🏠 Home</a>
+<a onclick="menuOpenFolder('alljobs')">📁 All Jobs - See Everything</a>
+<a onclick="menuOpenFolder('laundry')">🧺 Laundry Cupboards</a>
+<a onclick="menuOpenFolder('plumbing')">🔧 Plumbing</a>
+<a onclick="menuOpenFolder('painting')">🎨 Painting</a>
+<a onclick="menuOpenFolder('paving')">🧱 Paving</a>
+<a onclick="menuOpenFolder('tiling')">🔲 Tiling</a>
+<a onclick="menuOpenFolder('electricity')">⚡ Electricity</a>
+<a onclick="menuOpenFolder('ceiling')">⬜ Ceiling</a>
+<a onclick="menuOpenFolder('cleaning')">🧹 Deep Clean</a>
+<a onclick="menuOpenFolder('general')">🛠️ General work</a>
+<a onclick="menuOpenFolder('gardening')">🌿 Gardening & Yard</a>
+<a onclick="menuOpenFolder('carpentry')">🪵 Carpentry</a>
+<a onclick="menuOpenFolder('roofing')">🏠 Roofing</a>
+<a onclick="menuOpenFolder('moving')">🚚 Moving & Rubble</a>
+<a onclick="menuOpenFolder('carwash')">🚗 Car Wash</a>
+<a onclick="menuGoSection('videos')">🎥 Videos</a>
+<a onclick="menuGoSection('about')">👤 About Handyman Services</a>
+<a onclick="menuGoSection('reviews')">⭐ Reviews</a>
+<a onclick="menuGoSection('contact')">📍 Contact & Location</a>
+<hr style="border:1px solid #333;margin:15px 0;">
+<a href="https://wa.me/27646000005" style="background:#25D366;">💬 WhatsApp Handyman Services</a><a href="tel:+27646000005" style="background:#FFB800;color:#000;">📞 Call Handyman Services</a><a href="mailto:veerwisskes2@gmail.com" style="background:#fff;color:#000;">📧 Email Handyman Services</a>
+</div>
+
+<div class="hero">
+<img class="hero-logo" src="https://i.ibb.co/VWCRm4w2/logo.png" alt="Handyman Services Logo" onerror="this.style.display='none'">
+<h1>All Cape Town Jobs.<br><span>One Handyman. Book Now.</span></h1><p>Welcome to Handyman Services - where quality work meets honest prices. From a leaking tap to a full laundry makeover, we fix it right the first time. Fast, clean and reliable service across all Cape Town areas.</p>
+<div class="hero-search">
+<input id="searchInput" placeholder="🔍 Search any job... e.g. leak, tap, laundry, cupboard, ceiling, tiling..." oninput="searchJobs(this.value)">
+</div>
+<div id="searchTopResults" style="max-width:700px;margin:12px auto 0;"></div>
+<p id="noResult" style="display:none;max-width:700px;margin:12px auto 0;text-align:center;background:#FFF3CD;border:2px solid #FFB800;border-radius:12px;padding:16px;font-weight:700;color:#111;">😕 No job found for your search.<br><span style="font-weight:400;">Handyman Services can do it - just ask him!</span><br><button onclick="openAskVictor()" style="background:#FFB800;border:none;padding:10px 20px;border-radius:20px;font-weight:700;cursor:pointer;margin-top:10px;font-size:15px;">💬 Ask Handyman Services</button></p>
+<div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+<button class="btn btn-green" onclick="openAskVictor()">💬 WhatsApp</button>
+<a class="btn btn-yellow" href="tel:+27646000005">📞 Call</a>
+<button class="btn btn-blue" onclick="openAskVictor()">📧 Email</button>
+</div></div>
+
+<section id="services">
+
+<section style="padding:0;margin-bottom:30px;">
+<div class="message-box">
+<img class="message-logo" src="https://i.ibb.co/VWCRm4w2/logo.png" alt="Handyman Services Logo" onerror="this.style.display='none'">
+<h3>Your Home Deserves The Best</h3>
+<p>Thank you for choosing Handyman Services. Every job we do is done with care, honesty and pride. We arrive on time, we work clean, and we leave your home better than we found it. No stress, no hidden costs - just quality work you can trust.<br><br>Book today and experience the difference. Your home is in good hands.</p>
+<button class="all-prices-btn" onclick="openFolder('alljobs')">💰 All Prices - See All Jobs</button>
+</div>
+</section>
+
+<h2>Open Service</h2>
+<p class="sub">Tap a service to see its jobs and prices. Tap View to see full details, or BOOK NOW to book.</p>
+<div class="labour-note">⚠️ IMPORTANT: All prices shown are LABOUR ONLY. Materials, parts, and transport are NOT included. We will give you a full quote before we start.</div>
+<div class="grid" id="folders"></div>
+</section>
+
+<section id="folderOpenSection" style="display:none;padding-top:0;">
+<button class="btn btn-outline" onclick="backToFolders()">← Back to All Services</button><br><br>
+<h2 id="folderOpenTitle">Service - OPEN</h2>
+<p class="sub" id="folderOpenDesc"></p>
+<div class="labour-note">⚠️ IMPORTANT: All prices shown are LABOUR ONLY. Materials, parts, and transport are NOT included. We will give you a full quote before we start.</div>
+<div id="folderSearchWrap" style="display:none;margin-bottom:15px;">
+<input id="folderSearchInput" class="folder-search" placeholder="🔍 Search any job... e.g. leak, tap, laundry, cupboard..." oninput="filterFolderJobs(this.value)">
+<p id="folderSearchCount" style="font-size:13px;color:#666;margin-top:2px;"></p>
+</div>
+<div id="folderJobsList"></div>
+<p id="folderNoResult" style="display:none;text-align:center;color:#999;margin-top:15px;">No job found - <button onclick="openAskVictor()" style="background:#FFB800;border:none;padding:8px 16px;border-radius:20px;font-weight:700;cursor:pointer;">💬 Ask Handyman Services</button></p>
+<button class="btn btn-yellow" onclick="backToFolders()" style="width:100%;margin-top:15px;">← Back to Services</button>
+</section>
+
+<h2>🎥 Our Work Videos</h2><p class="sub">Watch real work we have done in Cape Town</p><div class="grid">
+<section id="videos">
+<!-- ===== VIDEO SECTION - PRESSURE WASHING - WITH BOOKING FORM ===== -->
+<div style="max-width:800px;margin:24px auto;padding:0 12px;font-family:Arial,sans-serif;">
+<h3 style="text-align:center;margin:0 0 12px 0;font-size:22px;">💦 Pressure Washing - Before & After</h3>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;background:#000;box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+<iframe src="https://streamable.com/e/qluw4v" frameborder="0" allowfullscreen allow="autoplay" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+</div>
+<p style="text-align:center;margin:14px 0 6px 0;font-weight:700;font-size:16px;color:#111;">Pressure Washing - Driveway, Patio & Walls</p>
+<p style="text-align:center;margin:0 0 14px 0;color:#555;font-size:14px;">We wash away dirt, moss & stains. Clean & neat. Labour Only - materials not included.</p>
+<button onclick="openPressureBook()" style="background:#FFB800;color:#111;border:none;padding:15px 20px;border-radius:30px;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin:6px 0;display:block;">📅 BOOK NOW →</button>
+<a href="https://wa.me/27646000005?text=Hello%20Handyman%20Services,%20I%20want%20a%20free%20quote%20for%20Pressure%20Washing" target="_blank" style="background:#25D366;color:#fff;border:none;padding:15px 20px;border-radius:30px;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin:6px 0;display:block;text-align:center;text-decoration:none;">💬 WhatsApp for FREE Quote</a>
+</div>
+<div id="pressureBookModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;overflow:auto;"><div style="background:#fff;max-width:500px;margin:40px auto;padding:20px;border-radius:16px;position:relative;"><button onclick="closePressureBook()" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:24px;cursor:pointer;">✕</button><h3>📅 Book: Pressure Washing</h3><div id="pressureStep1"><input id="prName" placeholder="Your Name" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="prPhone" placeholder="Phone" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="prEmail" placeholder="Email" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="prHouse" placeholder="House Number" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="prStreet" placeholder="Street Name" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="prCode" placeholder="Area Code" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><button onclick="goPressureStep2()" style="background:#FFB800;color:#111;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;cursor:pointer;">Continue →</button></div><div id="pressureStep2" style="display:none;"><p id="pressureSummary" style="background:#FFF8E1;padding:12px;border-radius:10px;"></p><button onclick="sendPressureWhatsApp()" style="background:#25D366;color:#fff;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">💬 Send via WhatsApp</button><button onclick="sendPressureEmail()" style="background:#111;color:#fff;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">✉️ Send via Email</button><button onclick="backPressureStep1()" style="background:none;border:none;color:#666;width:100%;padding:10px;cursor:pointer;">← Back</button></div></div></div>
+<script>
+function openPressureBook(){document.getElementById('pressureBookModal').style.display='block';document.getElementById('pressureStep1').style.display='block';document.getElementById('pressureStep2').style.display='none';}
+function closePressureBook(){document.getElementById('pressureBookModal').style.display='none';}
+function getPressureData(){var n=document.getElementById('prName').value.trim();var p=document.getElementById('prPhone').value.trim();var e=document.getElementById('prEmail').value.trim();var h=document.getElementById('prHouse').value.trim();var s=document.getElementById('prStreet').value.trim();var c=document.getElementById('prCode').value.trim();if(!n||!p||!e||!h||!s||!c){alert('Please enter Name, Phone, Email, House Number, Street Name, Area Code');return null;}return{name:n,phone:p,email:e,house:h,street:s,code:c};}
+function goPressureStep2(){var d=getPressureData();if(!d)return;document.getElementById('pressureSummary').innerText="Pressure Washing • "+d.name+" • House "+d.house+", "+d.street+", "+d.code;document.getElementById('pressureStep1').style.display='none';document.getElementById('pressureStep2').style.display='block';}
+function backPressureStep1(){document.getElementById('pressureStep2').style.display='none';document.getElementById('pressureStep1').style.display='block';}
+function sendPressureWhatsApp(){var d=getPressureData();if(!d)return;var msg="Hello Handyman Services, I want to book:%0A%0AService: Pressure Washing%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code;window.open("https://wa.me/27646000005?text="+msg,"_blank");}
+function sendPressureEmail(){var d=getPressureData();if(!d)return;var subject="New Booking - Pressure Washing";var body="Hello Handyman Services,%0A%0AI want to book:%0A%0AService: Pressure Washing%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code;window.location.href="mailto:veerwisskes2@gmail.com?subject="+encodeURIComponent(subject)+"&body="+body;}
+</script>
+<!-- ===== END VIDEO SECTION ===== -->
+
+<!-- ===== VIDEO SECTION - POOL PAVING - WITH BOOKING FORM ===== -->
+<div style="max-width:800px;margin:24px auto;padding:0 12px;font-family:Arial,sans-serif;">
+<h3 style="text-align:center;margin:0 0 12px 0;font-size:22px;">🏊 Pool Paving - Before & After</h3>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;background:#000;box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+<iframe src="https://streamable.com/e/r0q8um" frameborder="0" allowfullscreen allow="autoplay" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+</div>
+<p style="text-align:center;margin:14px 0 6px 0;font-weight:700;font-size:16px;color:#111;">Pool Paving - Labour Only</p>
+<p style="text-align:center;margin:0 0 14px 0;color:#555;font-size:14px;">We pave around your pool, repair broken paving & finish neat. Clean & neat.</p>
+<button onclick="openPoolBook()" style="background:#FFB800;color:#111;border:none;padding:15px 20px;border-radius:30px;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin:6px 0;display:block;">📅 BOOK NOW →</button>
+<a href="https://wa.me/27646000005?text=Hello%20Handyman%20Services,%20I%20want%20a%20free%20quote%20for%20Pool%20Paving" target="_blank" style="background:#25D366;color:#fff;border:none;padding:15px 20px;border-radius:30px;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin:6px 0;display:block;text-align:center;text-decoration:none;">💬 WhatsApp for FREE Quote</a>
+</div>
+<div id="poolBookModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;overflow:auto;"><div style="background:#fff;max-width:500px;margin:40px auto;padding:20px;border-radius:16px;position:relative;"><button onclick="closePoolBook()" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:24px;cursor:pointer;">✕</button><h3>📅 Book: Pool Paving</h3><div id="poolStep1"><input id="poolName" placeholder="Your Name" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="poolPhone" placeholder="Phone" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="poolEmail" placeholder="Email" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="poolHouse" placeholder="House Number" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="poolStreet" placeholder="Street Name" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="poolCode" placeholder="Area Code" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><button onclick="goPoolStep2()" style="background:#FFB800;color:#111;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;cursor:pointer;">Continue →</button></div><div id="poolStep2" style="display:none;"><p id="poolSummary" style="background:#FFF8E1;padding:12px;border-radius:10px;"></p><button onclick="sendPoolWhatsApp()" style="background:#25D366;color:#fff;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">💬 Send via WhatsApp</button><button onclick="sendPoolEmail()" style="background:#111;color:#fff;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">✉️ Send via Email</button><button onclick="backPoolStep1()" style="background:none;border:none;color:#666;width:100%;padding:10px;cursor:pointer;">← Back</button></div></div></div>
+<script>
+function openPoolBook(){document.getElementById('poolBookModal').style.display='block';document.getElementById('poolStep1').style.display='block';document.getElementById('poolStep2').style.display='none';}
+function closePoolBook(){document.getElementById('poolBookModal').style.display='none';}
+function getPoolData(){var n=document.getElementById('poolName').value.trim();var p=document.getElementById('poolPhone').value.trim();var e=document.getElementById('poolEmail').value.trim();var h=document.getElementById('poolHouse').value.trim();var s=document.getElementById('poolStreet').value.trim();var c=document.getElementById('poolCode').value.trim();if(!n||!p||!e||!h||!s||!c){alert('Please enter Name, Phone, Email, House Number, Street Name, Area Code');return null;}return{name:n,phone:p,email:e,house:h,street:s,code:c};}
+function goPoolStep2(){var d=getPoolData();if(!d)return;document.getElementById('poolSummary').innerText="Pool Paving • "+d.name+" • House "+d.house+", "+d.street+", "+d.code;document.getElementById('poolStep1').style.display='none';document.getElementById('poolStep2').style.display='block';}
+function backPoolStep1(){document.getElementById('poolStep2').style.display='none';document.getElementById('poolStep1').style.display='block';}
+function sendPoolWhatsApp(){var d=getPoolData();if(!d)return;var msg="Hello Handyman Services, I want to book:%0A%0AService: Pool Paving%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code;window.open("https://wa.me/27646000005?text="+msg,"_blank");}
+function sendPoolEmail(){var d=getPoolData();if(!d)return;var subject="New Booking - Pool Paving";var body="Hello Handyman Services,%0A%0AI want to book:%0A%0AService: Pool Paving%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code;window.location.href="mailto:veerwisskes2@gmail.com?subject="+encodeURIComponent(subject)+"&body="+body;}
+</script>
+<!-- ===== END VIDEO SECTION ===== -->
+
+<!-- ===== VIDEO SECTION - CEILING PLASTERING - mirt02 ===== -->
+<div style="max-width:800px;margin:24px auto;padding:0 12px;font-family:Arial,sans-serif;">
+<h3 style="text-align:center;margin:0 0 12px 0;font-size:22px;">🏠 Ceiling Plastering & Repair</h3>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;background:#000;box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+<iframe src="https://streamable.com/e/mirt02" frameborder="0" allowfullscreen allow="autoplay" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+</div>
+<p style="text-align:center;margin:14px 0 6px 0;font-weight:700;font-size:16px;color:#111;">Ceiling Plastering in Parklands - All Cape Town</p>
+<p style="text-align:center;margin:0 0 14px 0;color:#555;font-size:14px;">We plaster, repair & paint ceilings. Clean & neat. Labour Only - materials not included.</p>
+<button onclick="openCeilingBook2()" style="background:#FFB800;color:#111;border:none;padding:15px 20px;border-radius:30px;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin:6px 0;display:block;">📅 BOOK NOW →</button>
+<a href="https://wa.me/27646000005?text=Hello%20Handyman%20Services,%20I%20want%20a%20free%20quote%20for%20Ceiling%20Plastering" target="_blank" style="background:#25D366;color:#fff;border:none;padding:15px 20px;border-radius:30px;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin:6px 0;display:block;text-align:center;text-decoration:none;">💬 WhatsApp for FREE Quote</a>
+</div>
+<div id="ceilingBookModal2" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;overflow:auto;"><div style="background:#fff;max-width:500px;margin:40px auto;padding:20px;border-radius:16px;position:relative;"><button onclick="closeCeilingBook2()" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:24px;cursor:pointer;">✕</button><h3>📅 Book: Ceiling Plastering</h3><div id="ceilingStep1_2"><input id="c2Name" placeholder="Your Name" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="c2Phone" placeholder="Phone" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="c2Email" placeholder="Email" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="c2House" placeholder="House Number" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="c2Street" placeholder="Street Name" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="c2Code" placeholder="Area Code" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><button onclick="goCeilingStep2_2()" style="background:#FFB800;color:#111;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;cursor:pointer;">Continue →</button></div><div id="ceilingStep2_2" style="display:none;"><p id="ceilingSummary2" style="background:#FFF8E1;padding:12px;border-radius:10px;"></p><button onclick="sendCeilingWhatsApp2()" style="background:#25D366;color:#fff;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">💬 Send via WhatsApp</button><button onclick="sendCeilingEmail2()" style="background:#111;color:#fff;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">✉️ Send via Email</button><button onclick="backCeilingStep1_2()" style="background:none;border:none;color:#666;width:100%;padding:10px;cursor:pointer;">← Back</button></div></div></div>
+<script>
+function openCeilingBook2(){document.getElementById('ceilingBookModal2').style.display='block';document.getElementById('ceilingStep1_2').style.display='block';document.getElementById('ceilingStep2_2').style.display='none';}
+function closeCeilingBook2(){document.getElementById('ceilingBookModal2').style.display='none';}
+function getCeilingData2(){var n=document.getElementById('c2Name').value.trim();var p=document.getElementById('c2Phone').value.trim();var e=document.getElementById('c2Email').value.trim();var h=document.getElementById('c2House').value.trim();var s=document.getElementById('c2Street').value.trim();var c=document.getElementById('c2Code').value.trim();if(!n||!p||!e||!h||!s||!c){alert('Please enter Name, Phone, Email, House Number, Street Name, Area Code');return null;}return{name:n,phone:p,email:e,house:h,street:s,code:c};}
+function goCeilingStep2_2(){var d=getCeilingData2();if(!d)return;document.getElementById('ceilingSummary2').innerText="Ceiling Plastering • "+d.name+" • House "+d.house+", "+d.street+", "+d.code;document.getElementById('ceilingStep1_2').style.display='none';document.getElementById('ceilingStep2_2').style.display='block';}
+function backCeilingStep1_2(){document.getElementById('ceilingStep2_2').style.display='none';document.getElementById('ceilingStep1_2').style.display='block';}
+function sendCeilingWhatsApp2(){var d=getCeilingData2();if(!d)return;var msg="Hello Handyman Services, I want to book:%0A%0AService: Ceiling Plastering & Repair%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code;window.open("https://wa.me/27646000005?text="+msg,"_blank");}
+function sendCeilingEmail2(){var d=getCeilingData2();if(!d)return;var subject="New Booking - Ceiling Plastering";var body="Hello Handyman Services,%0A%0AI want to book:%0A%0AService: Ceiling Plastering & Repair%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code;window.location.href="mailto:veerwisskes2@gmail.com?subject="+encodeURIComponent(subject)+"&body="+body;}
+</script>
+<!-- ===== END ===== -->
+
+<!-- ===== VIDEO SECTION - PAVING REPAIR - w5cxx6 ===== -->
+<div style="max-width:800px;margin:24px auto;padding:0 12px;font-family:Arial,sans-serif;">
+<h3 style="text-align:center;margin:0 0 12px 0;font-size:22px;">🧱 Paving Repair & Concrete Patch</h3>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;background:#000;box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+<iframe src="https://streamable.com/e/w5cxx6" frameborder="0" allowfullscreen allow="autoplay" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+</div>
+<p style="text-align:center;margin:14px 0 6px 0;font-weight:700;font-size:16px;color:#111;">Paving Repair & Concrete Patching</p>
+<p style="text-align:center;margin:0 0 14px 0;color:#555;font-size:14px;">We remove broken paving, repair around water meter boxes, pour concrete & finish level. Clean & neat. Labour Only - materials not included.</p>
+<button onclick="openPavingBook()" style="background:#FFB800;color:#111;border:none;padding:15px 20px;border-radius:30px;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin:6px 0;display:block;">📅 BOOK NOW →</button>
+<a href="https://wa.me/27646000005?text=Hello%20Handyman%20Services,%20I%20want%20a%20free%20quote%20for%20Paving%20Repair" target="_blank" style="background:#25D366;color:#fff;border:none;padding:15px 20px;border-radius:30px;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin:6px 0;display:block;text-align:center;text-decoration:none;">💬 WhatsApp for FREE Quote</a>
+</div>
+<div id="pavingBookModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;overflow:auto;"><div style="background:#fff;max-width:500px;margin:40px auto;padding:20px;border-radius:16px;position:relative;"><button onclick="closePavingBook()" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:24px;cursor:pointer;">✕</button><h3>📅 Book: Paving Repair</h3><div id="pavingStep1"><input id="pvName" placeholder="Your Name" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="pvPhone" placeholder="Phone" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="pvEmail" placeholder="Email" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="pvHouse" placeholder="House Number" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="pvStreet" placeholder="Street Name" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="pvCode" placeholder="Area Code" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><button onclick="goPavingStep2()" style="background:#FFB800;color:#111;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;cursor:pointer;">Continue →</button></div><div id="pavingStep2" style="display:none;"><p id="pavingSummary" style="background:#FFF8E1;padding:12px;border-radius:10px;"></p><button onclick="sendPavingWhatsApp()" style="background:#25D366;color:#fff;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">💬 Send via WhatsApp</button><button onclick="sendPavingEmail()" style="background:#111;color:#fff;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">✉️ Send via Email</button><button onclick="backPavingStep1()" style="background:none;border:none;color:#666;width:100%;padding:10px;cursor:pointer;">← Back</button></div></div></div>
+<script>
+function openPavingBook(){document.getElementById('pavingBookModal').style.display='block';document.getElementById('pavingStep1').style.display='block';document.getElementById('pavingStep2').style.display='none';}
+function closePavingBook(){document.getElementById('pavingBookModal').style.display='none';}
+function getPavingData(){var n=document.getElementById('pvName').value.trim();var p=document.getElementById('pvPhone').value.trim();var e=document.getElementById('pvEmail').value.trim();var h=document.getElementById('pvHouse').value.trim();var s=document.getElementById('pvStreet').value.trim();var c=document.getElementById('pvCode').value.trim();if(!n||!p||!e||!h||!s||!c){alert('Please enter Name, Phone, Email, House Number, Street Name, Area Code');return null;}return{name:n,phone:p,email:e,house:h,street:s,code:c};}
+function goPavingStep2(){var d=getPavingData();if(!d)return;document.getElementById('pavingSummary').innerText="Paving Repair • "+d.name+" • House "+d.house+", "+d.street+", "+d.code;document.getElementById('pavingStep1').style.display='none';document.getElementById('pavingStep2').style.display='block';}
+function backPavingStep1(){document.getElementById('pavingStep2').style.display='none';document.getElementById('pavingStep1').style.display='block';}
+function sendPavingWhatsApp(){var d=getPavingData();if(!d)return;var msg="Hello Handyman Services, I want to book:%0A%0AService: Paving Repair & Concrete Patch%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code;window.open("https://wa.me/27646000005?text="+msg,"_blank");}
+function sendPavingEmail(){var d=getPavingData();if(!d)return;var subject="New Booking - Paving Repair";var body="Hello Handyman Services,%0A%0AI want to book:%0A%0AService: Paving Repair & Concrete Patch%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code;window.location.href="mailto:veerwisskes2@gmail.com?subject="+encodeURIComponent(subject)+"&body="+body;}
+</script>
+<!-- ===== END VIDEO SECTION ===== -->
+
+<!-- ===== VIDEO SECTION - BATHROOM & WARDROBE - n2bqdf ===== -->
+<div style="max-width:800px;margin:24px auto;padding:0 12px;font-family:Arial,sans-serif;">
+<h3 style="text-align:center;margin:0 0 12px 0;font-size:22px;">🚿 Bathroom Tiling & Wardrobes</h3>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;background:#000;box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+<iframe src="https://streamable.com/e/n2bqdf" frameborder="0" allowfullscreen allow="autoplay" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+</div>
+<p style="text-align:center;margin:14px 0 6px 0;font-weight:700;font-size:16px;color:#111;">Bathroom Tiling, Glass Shower & Built-in Wardrobes</p>
+<p style="text-align:center;margin:0 0 14px 0;color:#555;font-size:14px;">We tile bathrooms, install glass shower, vanity & toilet, and build custom wardrobes to fit your room. Clean & neat. Labour Only - materials not included.</p>
+<button onclick="openBathBook()" style="background:#FFB800;color:#111;border:none;padding:15px 20px;border-radius:30px;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin:6px 0;display:block;">📅 BOOK NOW →</button>
+<a href="https://wa.me/27646000005?text=Hello%20Handyman%20Services,%20I%20want%20a%20free%20quote%20for%20Bathroom%20Tiling%20and%20Wardrobes" target="_blank" style="background:#25D366;color:#fff;border:none;padding:15px 20px;border-radius:30px;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin:6px 0;display:block;text-align:center;text-decoration:none;">💬 WhatsApp for FREE Quote</a>
+</div>
+<div id="bathBookModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;overflow:auto;"><div style="background:#fff;max-width:500px;margin:40px auto;padding:20px;border-radius:16px;position:relative;"><button onclick="closeBathBook()" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:24px;cursor:pointer;">✕</button><h3>📅 Book: Bathroom & Wardrobes</h3><div id="bathStep1"><input id="bName" placeholder="Your Name" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="bPhone" placeholder="Phone" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="bEmail" placeholder="Email" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="bHouse" placeholder="House Number" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="bStreet" placeholder="Street Name" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><input id="bCode" placeholder="Area Code" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;"><button onclick="goBathStep2()" style="background:#FFB800;color:#111;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;cursor:pointer;">Continue →</button></div><div id="bathStep2" style="display:none;"><p id="bathSummary" style="background:#FFF8E1;padding:12px;border-radius:10px;"></p><button onclick="sendBathWhatsApp()" style="background:#25D366;color:#fff;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">💬 Send via WhatsApp</button><button onclick="sendBathEmail()" style="background:#111;color:#fff;border:none;padding:14px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">✉️ Send via Email</button><button onclick="backBathStep1()" style="background:none;border:none;color:#666;width:100%;padding:10px;cursor:pointer;">← Back</button></div></div></div>
+<script>
+function openBathBook(){document.getElementById('bathBookModal').style.display='block';document.getElementById('bathStep1').style.display='block';document.getElementById('bathStep2').style.display='none';}
+function closeBathBook(){document.getElementById('bathBookModal').style.display='none';}
+function getBathData(){var n=document.getElementById('bName').value.trim();var p=document.getElementById('bPhone').value.trim();var e=document.getElementById('bEmail').value.trim();var h=document.getElementById('bHouse').value.trim();var s=document.getElementById('bStreet').value.trim();var c=document.getElementById('bCode').value.trim();if(!n||!p||!e||!h||!s||!c){alert('Please enter Name, Phone, Email, House Number, Street Name, Area Code');return null;}return{name:n,phone:p,email:e,house:h,street:s,code:c};}
+function goBathStep2(){var d=getBathData();if(!d)return;document.getElementById('bathSummary').innerText="Bathroom & Wardrobes • "+d.name+" • House "+d.house+", "+d.street+", "+d.code;document.getElementById('bathStep1').style.display='none';document.getElementById('bathStep2').style.display='block';}
+function backBathStep1(){document.getElementById('bathStep2').style.display='none';document.getElementById('bathStep1').style.display='block';}
+function sendBathWhatsApp(){var d=getBathData();if(!d)return;var msg="Hello Handyman Services, I want to book:%0A%0AService: Bathroom Tiling & Wardrobes%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code;window.open("https://wa.me/27646000005?text="+msg,"_blank");}
+function sendBathEmail(){var d=getBathData();if(!d)return;var subject="New Booking - Bathroom & Wardrobes";var body="Hello Handyman Services,%0A%0AI want to book:%0A%0AService: Bathroom Tiling & Wardrobes%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code;window.location.href="mailto:veerwisskes2@gmail.com?subject="+encodeURIComponent(subject)+"&body="+body;}
+</script>
+<!-- ===== END VIDEO SECTION ===== -->
+<div class="video-card"><video controls poster="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600"><source src="https://streamable.com/PASTE_YOUR_LINK_19" type="video/mp4"></video><div class="video-body"><h3>⬜ Ceiling - Repair</h3><p>Ceiling repair & cornice</p></div></div>
+<div class="video-card"><video controls poster="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600"><source src="https://streamable.com/PASTE_YOUR_LINK_20" type="video/mp4"></video><div class="video-body"><h3>⚡ Electricity - DB Board</h3><p>DB board & breaker installation</p></div></div>
+</div>
+
+<section id="about" style="background:#fff;border-radius:20px;"><h2>About Handyman Services</h2><p style="text-align:center;margin-top:10px;color:#555;line-height:1.7;max-width:700px;margin-left:auto;margin-right:auto;">At Handyman Services, we believe every home deserves quality work at a fair price. From Parklands to all Cape Town areas, we are proud to serve our community with honesty, skill and care. When you book with us, you are not just hiring a handyman - you are welcoming a trusted partner into your home.</p><p style="text-align:center;margin-top:10px;">✅ Fast Response &nbsp; ✅ Fair Prices &nbsp; ✅ Quality Work &nbsp; ✅ Serving All Cape Town</p><p style="text-align:center;margin-top:10px;color:#666;">84 Parklands Main Rd, Parklands, Cape Town, 7441 • +27 64 600 0005 • veerwisskes2@gmail.com</p></section>
+
+<section id="reviews"><h2>⭐ Reviews</h2><p class="sub">Trusted in Parklands & surrounding areas</p><div class="grid">
+<div style="background:#fff;padding:20px;border-radius:16px;text-align:center;"><div class="review-avatar">S</div><div style="color:#FFB800;">★★★★★</div><p>"Handyman Services fixed my leaking tap same day. Very professional."</p><b>- Sarah, Parklands</b></div>
+<div style="background:#fff;padding:20px;border-radius:16px;text-align:center;"><div class="review-avatar">M</div><div style="color:#FFB800;">★★★★★</div><p>"My new laundry cupboards are beautiful! My laundry room looks like a new house."</p><b>- Michelle, Table View</b></div>
+<div style="background:#fff;padding:20px;border-radius:16px;text-align:center;"><div class="review-avatar">A</div><div style="color:#FFB800;">★★★★★</div><p>"Best handyman in Cape Town. Tiling + plumbing perfect!"</p><b>- Ayesha, Blouberg</b></div>
+<div style="background:#fff;padding:20px;border-radius:16px;text-align:center;"><div class="review-avatar">J</div><div style="color:#FFB800;">★★★★★</div><p>"Handyman Services repaired my pavement and fixed my water meter in one day. Very neat work, fair price!"</p><b>- Johan, West Beach</b></div>
+<div style="background:#fff;padding:20px;border-radius:16px;text-align:center;"><div class="review-avatar">T</div><div style="color:#FFB800;">★★★★★</div><p>"He installed my ceiling and fixed my door lock. On time, clean, and very professional. Highly recommended!"</p><b>- Thandi, Parow</b></div>
+<div style="background:#fff;padding:20px;border-radius:16px;text-align:center;"><div class="review-avatar">D</div><div style="color:#FFB800;">★★★★★</div><p>"My bathroom tiling looks amazing! Handyman Services is the best handyman in Sea Point. Will book again!"</p><b>- David, Sea Point</b></div>
+<div style="background:#fff;padding:20px;border-radius:16px;text-align:center;"><div class="review-avatar">F</div><div style="color:#FFB800;">★★★★★</div><p>"Handyman Services painted my whole flat and fixed my leaking tap. Honest price, great quality. Thank you!"</p><b>- Fatima, Woodstock</b></div>
+</div></section>
+
+<section id="contact" style="background:#111;color:#fff;border-radius:20px;text-align:center;"><h2 style="color:#fff;">Contact Us</h2><p style="margin-top:15px;">📍 84 Parklands Main Rd, Parklands, Cape Town, 7441<br>📞 +27 64 600 0005<br>📧 veerwisskes2@gmail.com</p><p style="margin-top:12px;color:#bbb;font-size:13px;">We would love to hear from you. Send us a message today and let us take care of your home.</p><br><a class="btn btn-green" href="https://wa.me/27646000005">💬 WhatsApp</a> <a class="btn btn-yellow" href="tel:+27646000005">📞 Call Now</a> <a class="btn btn-blue" href="mailto:veerwisskes2@gmail.com">📧 Email</a></section>
+
+<footer><img src="https://i.ibb.co/VWCRm4w2/logo.png" alt="Handyman Services" style="height:70px;width:auto;border-radius:12px;background:#fff;padding:6px;" onerror="this.style.display='none'"><br><br><h3>HANDYMAN SERVICES</h3><p>© 2026 Handyman Services • Parklands, Cape Town</p></footer>
+
+<div class="modal" id="jobDetailModal"><div class="modal-box"><div class="modal-head"><h3 id="jobDetailTitle">Job</h3><button onclick="closeModal('jobDetailModal')">X</button></div><div class="modal-body">
+<img id="jobDetailImg" class="job-detail-img" src="">
+<h3 id="jobDetailName" style="margin-top:12px;">Job Name</h3>
+<div class="job-detail-meta"><b>Price: <span id="jobDetailPrice" style="color:#FF8A00;">R250</span></b> <span class="labour-badge">LABOUR ONLY</span><br><b>Category:</b> <span id="jobDetailCat">Plumbing</span> • <b>Working Hours:</b> Mon - Sat 07:00 - 18:00<br><b>Area:</b> <span id="jobDetailArea">Parklands - All Cape Town</span><br><br><span id="jobDetailDesc"></span><br><br><b>Note:</b> Price shown is Labour Only. Materials / parts are NOT included. We will give you a full quote before we start.</div>
+<button class="btn btn-dark" onclick="openBookFromJobDetail()" style="width:100%;">BOOK NOW →</button><br><br>
+<button class="btn btn-outline" onclick="closeModal('jobDetailModal')" style="width:100%;">Close</button></div></div></div>
+
+<div class="modal" id="bookModal"><div class="modal-box"><div class="modal-head"><h3 id="bookTitle">Book Now</h3><button onclick="closeModal('bookModal')">X</button></div><div class="modal-body"><div id="bookStep1" class="step-box active"><p><b>Step 1:</b> Choose your job</p><select id="jobSelect"></select><label>Full Name:</label><input type="text" id="custName" placeholder="Enter your full name"><label>Phone:</label><input type="tel" id="custPhone" placeholder="Enter your phone number"><label>Email:</label><input type="email" id="custEmail" placeholder="Enter your email address"><label>Full Address:</label><textarea id="custAddress" placeholder="e.g. 84 Parklands Main Rd, Parklands, Cape Town" rows="2"></textarea><label>Date:</label><input type="date" id="custDate"><label>Time:</label><input type="time" id="custTime"><label>Notes:</label><textarea id="custNotes" placeholder="e.g. Gate code, parking..." rows="3"></textarea><button class="btn btn-yellow" onclick="goToBookStep2()" style="width:100%;">CONTINUE →</button><br><br><button class="btn btn-outline" onclick="closeModal('bookModal')" style="width:100%;">CLOSE</button></div><div id="bookStep2" class="step-box"><p style="text-align:center;">✅ You selected:</p><p id="bookSummary" style="text-align:center;font-weight:700;background:#FFF3CD;padding:12px;border-radius:12px;margin:10px 0;"></p><p><b>Step 2:</b> Choose how to book:</p><button class="btn btn-green" onclick="sendBookingWhatsApp()" style="width:100%;margin-bottom:10px;">💬 Book via WhatsApp</button><button class="btn btn-dark" onclick="sendBookingEmail()" style="width:100%;">📧 Book via Email</button><br><br><button class="btn btn-outline" onclick="backToBookStep1()" style="width:100%;">← Back</button><br><br><button class="btn btn-outline" onclick="closeModal('bookModal')" style="width:100%;">CLOSE</button></div></div></div></div>
+
+<div class="modal" id="askVictorModal"><div class="modal-box"><div class="modal-head"><h3>💬 Ask Handyman Services</h3><button onclick="closeModal('askVictorModal')">X</button></div><div class="modal-body"><p style="text-align:center;color:#555;margin-bottom:15px;">Didn't find the job you need? Tell Handyman Services what is wrong - he will reply quickly.</p><label>Your Full Name:</label><input type="text" id="askName" placeholder="Enter your full name"><label>Phone:</label><input type="tel" id="askPhone" placeholder="Enter your phone number"><label>Email:</label><input type="email" id="askEmail" placeholder="Enter your email address"><label>House Number:</label><input type="text" id="askHouse" placeholder="e.g. 84"><label>Street Name:</label><input type="text" id="askStreet" placeholder="e.g. Parklands Main Rd"><label>Area Code:</label><input type="text" id="askCode" placeholder="e.g. 7441"><label>What do you want?</label><textarea id="askWant" placeholder="e.g. I need a leaking tap fixed..." rows="4"></textarea><button class="btn btn-yellow" onclick="goToAskStep2()" style="width:100%;">SEND →</button><br><br><button class="btn btn-outline" onclick="closeModal('askVictorModal')" style="width:100%;">CLOSE</button><div id="askStep2" style="display:none;margin-top:15px;"><p id="askSummary" style="text-align:center;font-weight:700;background:#FFF3CD;padding:12px;border-radius:12px;"></p><p><b>Choose how to send:</b></p><button class="btn btn-green" onclick="sendAskWhatsApp()" style="width:100%;margin-bottom:10px;">💬 Send via WhatsApp</button><button class="btn btn-dark" onclick="sendAskEmail()" style="width:100%;">📧 Send via Email</button><br><br><button class="btn btn-outline" onclick="closeModal('askVictorModal')" style="width:100%;">CLOSE</button></div></div></div></div>
+
+<script>
+// ===== WELCOME + MENU =====
+function closeWelcome(){document.getElementById('welcomePopup').style.display='none';}
+let welcomeCount=3;let welcomeTimer=setInterval(function(){let el=document.getElementById('welcomeCountdown');if(el){el.innerText="This message will close automatically in "+welcomeCount+" seconds...";}welcomeCount--;if(welcomeCount<0){clearInterval(welcomeTimer);closeWelcome();}},1000);
+function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('menuOverlay').classList.add('show');}
+function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('menuOverlay').classList.remove('show');}
+function menuGoHome(){closeMenu();document.getElementById('folderOpenSection').style.display='none';document.getElementById('services').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+function menuGoSection(id){closeMenu();document.getElementById('folderOpenSection').style.display='none';document.getElementById('services').style.display='block';setTimeout(function(){document.getElementById(id).scrollIntoView({behavior:'smooth'});},100);}
+function menuOpenFolder(id){closeMenu();openFolder(id);}
+
+// ===== SERVICES YONSE =====
+const SERVICES=[
+
+{id:"plumbing",icon:"🔧",name:"Plumbing",img:"https://i.postimg.cc/VvfwJrWv/Bathroom-Renovation-Plumbing.jpg",desc:"All plumbing - leaks, taps, toilets, geysers.",jobs:[
+{icon:"🔧",name:"Fix Leak",price:"R250",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Fix leak - leaking pipe / tap"},
+{icon:"🔧",name:"Fix Tap",price:"R250",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Fix tap - leaking tap"},
+{icon:"🔧",name:"Fix Toilet",price:"R250",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Fix toilet - leaking toilet"},
+{icon:"🔧",name:"Unblock Toilet",price:"R250",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Unblock toilet"},
+{icon:"🔧",name:"Unblock Kitchen Sink",price:"R250",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Unblock kitchen sink"},
+{icon:"🔧",name:"Drain Cleaning - Unblock",price:"R250",link:"https://i.postimg.cc/Wbrdd7Hg/Drain-Cleaning-Unblock.jpg",desc:"Drain cleaning - unblock drains fast"},
+{icon:"🔧",name:"Fix Burst Pipe",price:"R400",link:"https://i.postimg.cc/C5cgkhcf/Fix-Burst-Pipe.jpg",desc:"Fix burst pipe"},
+{icon:"🔧",name:"Fix Burst Geyser Pipe",price:"R500",link:"https://i.postimg.cc/VvK8nfKJ/Fix-Burst-Geyser-Pipe.jpg",desc:"Fix burst geyser pipe"},
+{icon:"🔧",name:"Fix Bath Leak / Waste",price:"R350",link:"https://i.postimg.cc/gr9rMwnX/Fix-Bath-Leak-Waste.jpg",desc:"Fix bath leak"},
+{icon:"🔧",name:"Fix Shower Mixer / Tap",price:"R300",link:"https://i.postimg.cc/MK0kLcFC/Fix-Shower-Mixer-Tap.jpg",desc:"Fix shower mixer"},
+{icon:"🔧",name:"Fix Toilet Flush",price:"R300",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Fix toilet flush"},
+{icon:"🔧",name:"Replace Toilet Cistern",price:"R300",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Replace toilet cistern"},
+{icon:"🔧",name:"Fix Toilet Seat / Replace",price:"R200",link:"https://i.postimg.cc/85YZDWD5/Plumbing-Fix-Toilet.jpg",desc:"Fix toilet seat"},
+{icon:"🔧",name:"Fix Low Water Pressure",price:"R300",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Fix low water pressure"},
+{icon:"🔧",name:"Fix Stopcock",price:"R300",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Fix stopcock"},
+{icon:"🔧",name:"Fix Valve",price:"R300",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Fix valve"},
+{icon:"🔧",name:"Fix Water Meter Leak",price:"R350",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Fix water meter leak"},
+{icon:"🔧",name:"Fix Drain Blockage - Bathroom",price:"R350",link:"https://i.postimg.cc/PrjNgwS8/222.jpg",desc:"Fix drain blockage bathroom"},
+{icon:"🔧",name:"Fix Outside Drain / Gully",price:"R350",link:"https://i.postimg.cc/hv2BTD2T/Fix-Outside-Drain-Gully.jpg",desc:"Fix outside drain"},
+{icon:"🔧",name:"Fix Geyser Leak / Element",price:"R450",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Fix geyser leak"},
+{icon:"🔧",name:"Install New Tap",price:"R350",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Install new tap"},
+{icon:"🔧",name:"Install New Toilet",price:"R350",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Install new toilet"},
+{icon:"🔧",name:"Install New Basin",price:"R350",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Install new basin"},
+{icon:"🔧",name:"Install New Shower",price:"R400",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Install new shower"},
+{icon:"🔧",name:"Install New Shower Head",price:"R250",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Install new shower head"},
+{icon:"🔧",name:"Install Geyser",price:"R850",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Install geyser"},
+{icon:"🔧",name:"Install Solar Geyser",price:"R1,200",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Install solar geyser"},
+{icon:"🔧",name:"Install Water Tank",price:"R900",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Install water tank"},
+{icon:"🔧",name:"Install JoJo Tank",price:"R900",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Install JoJo tank"},
+{icon:"🔧",name:"Install Pressure Pump",price:"R600",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Install pressure pump"},
+{icon:"🔧",name:"Install Water Filter",price:"R400",link:"https://i.postimg.cc/ZYVpxjby/Install-Water-Filter.jpg",desc:"Install water filter"},
+{icon:"🔧",name:"Install Bidet",price:"R400",link:"https://i.postimg.cc/bJPN7XTz/Install-Bidet.jpg",desc:"Install bidet"},
+{icon:"🔧",name:"Install Urinal",price:"R500",link:"https://i.postimg.cc/9FPMBQtp/Install-Urinal.jpg",desc:"Install urinal"},
+{icon:"🔧",name:"Install Bath / Bathtub",price:"R600",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Install bath"},
+{icon:"🔧",name:"Install Kitchen Sink",price:"R400",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Install kitchen sink"},
+{icon:"🔧",name:"Install Dishwasher Connection",price:"R350",link:"https://i.postimg.cc/rsfkxVf9/Install-Dishwasher-Connection.jpg",desc:"Install dishwasher connection"},
+{icon:"🔧",name:"Install Washing Machine Connection",price:"R350",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Install washing machine connection"},
+{icon:"🔧",name:"Install Outside Tap",price:"R300",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Install outside tap"},
+{icon:"🔧",name:"Install Hose Bib / Garden Pipe",price:"R300",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Install hose bib"},
+{icon:"🔧",name:"Emergency Plumbing Call-Out",price:"R400",link:"https://i.postimg.cc/vTYy4gt6/Emergency-Plumbing-Call-Out.jpg",desc:"Emergency plumbing call-out"},
+{icon:"🔧",name:"Leak Detection",price:"R350",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Leak detection"},
+{icon:"🔧",name:"Replace Pipes / Repiping",price:"R450",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Replace pipes"},
+{icon:"🔧",name:"Bathroom Renovation Plumbing",price:"R1,500",link:"https://i.postimg.cc/VvfwJrWv/Bathroom-Renovation-Plumbing.jpg",desc:"Bathroom renovation plumbing"}
+],photos:[]},
+{id:"painting",icon:"🎨",name:"Painting",img:"https://i.postimg.cc/1t5M4wjR/Painting.jpg",desc:"Interior, exterior, roof & waterproof painting.",jobs:[
+{icon:"🎨",name:"Single room painting",price:"From R1,200",link:"https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600",desc:"Single room painting"},
+{icon:"🎨",name:"2 bedroom flat painting",price:"From R3,500",link:"https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600",desc:"2 bedroom flat painting"},
+{icon:"🎨",name:"Full house painting (3 bed)",price:"From R8,500",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Full house painting"},
+{icon:"🎨",name:"Exterior wall painting",price:"From R65 / m²",link:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600",desc:"Exterior wall painting"},
+{icon:"🎨",name:"Interior wall painting",price:"From R55 / m²",link:"https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600",desc:"Interior wall painting"},
+{icon:"🎨",name:"Roof painting",price:"From R95 / m²",link:"https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600",desc:"Roof painting"},
+{icon:"🎨",name:"Door / window painting",price:"R350 each",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Door / window painting"},
+{icon:"🎨",name:"Gate painting",price:"From R650",link:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600",desc:"Gate painting"},
+{icon:"🎨",name:"Damp proofing / waterproofing",price:"From R750",link:"https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600",desc:"Damp proofing"},
+{icon:"🎨",name:"Plastering & skimming",price:"From R180 / m²",link:"https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600",desc:"Plastering & skimming"},
+{icon:"🎨",name:"Wallpaper removal / installation",price:"From R450",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Wallpaper"},
+{icon:"🎨",name:"Ceiling painting",price:"From R45 / m²",link:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600",desc:"Ceiling painting"}
+],photos:[]},
+{id:"paving",icon:"🧱",name:"Paving",img:"https://i.postimg.cc/WpHyWYJt/Patio-paving.jpg",desc:"Driveways, walkways, patios & repairs.",jobs:[
+{icon:"🧱",name:"New paving installation",price:"From R280 / m²",link:"https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=600",desc:"New paving"},
+{icon:"🧱",name:"Paving repair",price:"From R350",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Paving repair"},
+{icon:"🧱",name:"Driveway paving",price:"From R300 / m²",link:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600",desc:"Driveway paving"},
+{icon:"🧱",name:"Paving cleaning & sealing",price:"From R45 / m²",link:"https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600",desc:"Paving cleaning"},
+{icon:"🧱",name:"Patio paving",price:"From R280 / m²",link:"https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=600",desc:"Patio paving"},
+{icon:"🧱",name:"Brick paving",price:"From R260 / m²",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Brick paving"},
+{icon:"🧱",name:"Cobble paving",price:"From R350 / m²",link:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600",desc:"Cobble paving"},
+{icon:"🧱",name:"Kerbing / edging",price:"From R120 / m",link:"https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600",desc:"Kerbing"}
+],photos:[]},
+{id:"tiling",icon:"🔲",name:"Tiling",img:"https://i.postimg.cc/CKyPKyw4/Tiling.jpg",desc:"Bathroom, kitchen, floors & splashbacks.",jobs:[
+{icon:"🔲",name:"Bathroom tiling",price:"From R320 / m²",link:"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600",desc:"Bathroom tiling"},
+{icon:"🔲",name:"Kitchen tiling",price:"From R300 / m²",link:"https://images.unsplash.com/photo-1620626011761-996317b8d101?w=600",desc:"Kitchen tiling"},
+{icon:"🔲",name:"Floor tiling",price:"From R280 / m²",link:"https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=600",desc:"Floor tiling"},
+{icon:"🔲",name:"Wall tiling",price:"From R300 / m²",link:"https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=600",desc:"Wall tiling"},
+{icon:"🔲",name:"Splashback tiling",price:"From R450",link:"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600",desc:"Splashback tiling"},
+{icon:"🔲",name:"Re-grouting",price:"From R150 / m²",link:"https://images.unsplash.com/photo-1620626011761-996317b8d101?w=600",desc:"Re-grouting"},
+{icon:"🔲",name:"Replace broken tiles",price:"From R350",link:"https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=600",desc:"Replace broken tiles"},
+{icon:"🔲",name:"Tile removal",price:"From R120 / m²",link:"https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=600",desc:"Tile removal"}
+],photos:[]},
+{id:"electricity",icon:"⚡",name:"Electricity",img:"https://i.postimg.cc/BZ1fvRLQ/ELECTRICITY.jpg",desc:"Plugs, lights, DB boards, inverters.",jobs:[
+{icon:"⚡",name:"Install plug point",price:"R350",link:"https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600",desc:"Install plug point"},
+{icon:"⚡",name:"Install light switch",price:"R300",link:"https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600",desc:"Install light switch"},
+{icon:"⚡",name:"Install light fitting",price:"R350",link:"https://images.unsplash.com/photo-1558002038-1055907df827?w=600",desc:"Install light fitting"},
+{icon:"⚡",name:"Install ceiling fan",price:"R550",link:"https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600",desc:"Install ceiling fan"},
+{icon:"⚡",name:"Fix power tripping",price:"From R450",link:"https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600",desc:"Fix power tripping"},
+{icon:"⚡",name:"Outdoor / security lights",price:"R450",link:"https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600",desc:"Outdoor lights"},
+{icon:"⚡",name:"Install DB board / breaker",price:"From R850",link:"https://images.unsplash.com/photo-1558002038-1055907df827?w=600",desc:"Install DB board"},
+{icon:"⚡",name:"Install inverter / backup power",price:"From R2,500",link:"https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600",desc:"Install inverter"},
+{icon:"⚡",name:"Install solar geyser",price:"From R8,500",link:"https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600",desc:"Install solar geyser"},
+{icon:"⚡",name:"Install gate motor",price:"From R1,800",link:"https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600",desc:"Install gate motor"},
+{icon:"⚡",name:"Install intercom / video intercom",price:"From R1,500",link:"https://images.unsplash.com/photo-1558002038-1055907df827?w=600",desc:"Install intercom"},
+{icon:"⚡",name:"Fault finding",price:"From R450",link:"https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600",desc:"Fault finding"}
+],photos:[]},
+{id:"ceiling",icon:"⬜",name:"Ceiling",img:"https://i.postimg.cc/h4r3S3Jw/Ceiling.jpg",desc:"New ceilings, repairs & insulation.",jobs:[
+{icon:"⬜",name:"New ceiling installation",price:"From R220 / m²",link:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600",desc:"New ceiling"},
+{icon:"⬜",name:"Ceiling repair",price:"From R450",link:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600",desc:"Ceiling repair"},
+{icon:"⬜",name:"Rhino board ceiling",price:"From R240 / m²",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Rhino board"},
+{icon:"⬜",name:"PVC ceiling",price:"From R280 / m²",link:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600",desc:"PVC ceiling"},
+{icon:"⬜",name:"Cornice installation",price:"From R95 / m",link:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600",desc:"Cornice"},
+{icon:"⬜",name:"Ceiling insulation",price:"From R120 / m²",link:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600",desc:"Ceiling insulation"},
+{icon:"⬜",name:"Downlights installation",price:"R250 each",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Downlights"},
+{icon:"⬜",name:"Trapdoor installation",price:"R650",link:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600",desc:"Trapdoor"}
+],photos:[]},
+{id:"cleaning",icon:"🧹",name:"Deep Clean and General Cleaning",img:"https://i.postimg.cc/s2Y4Tv5d/Deep-Clean.jpg",desc:"Deep clean, move-in/out, carpets & couches.",jobs:[
+{icon:"🧹",name:"Deep clean 1 bed flat",price:"From R850",link:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600",desc:"Deep clean 1 bed"},
+{icon:"🧹",name:"Deep clean 2 bed house",price:"From R1,250",link:"https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=600",desc:"Deep clean 2 bed"},
+{icon:"🧹",name:"Deep clean 3 bed house",price:"From R1,650",link:"https://images.unsplash.com/photo-1585421514738-01798e348b17?w=600",desc:"Deep clean 3 bed"},
+{icon:"🧹",name:"Deep clean 4 bed house",price:"From R2,200",link:"https://images.unsplash.com/photo-1563453392212-326f5e854473?w=600",desc:"Deep clean 4 bed"},
+{icon:"🧹",name:"Move-in / Move-out clean",price:"From R1,500",link:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600",desc:"Move-in clean"},
+{icon:"🧹",name:"After builder clean",price:"From R1,500",link:"https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=600",desc:"After builder"},
+{icon:"🧹",name:"General cleaning (per day)",price:"R650",link:"https://images.unsplash.com/photo-1585421514738-01798e348b17?w=600",desc:"General cleaning"},
+{icon:"🧹",name:"Carpet deep clean",price:"From R450",link:"https://images.unsplash.com/photo-1563453392212-326f5e854473?w=600",desc:"Carpet clean"},
+{icon:"🧹",name:"Couch deep clean",price:"From R550",link:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600",desc:"Couch clean"},
+{icon:"🧹",name:"Mattress deep clean",price:"From R350",link:"https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=600",desc:"Mattress clean"},
+{icon:"🧹",name:"Window cleaning",price:"From R350",link:"https://images.unsplash.com/photo-1585421514738-01798e348b17?w=600",desc:"Window cleaning"},
+{icon:"🧹",name:"Oven / stove deep clean",price:"From R400",link:"https://images.unsplash.com/photo-1563453392212-326f5e854473?w=600",desc:"Oven clean"},
+{icon:"🧹",name:"Office cleaning",price:"From R850",link:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600",desc:"Office cleaning"}
+],photos:[]},
+
+
+{id:"general",icon:"🛠️",name:"General work",img:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"All general handyman jobs - small repairs & maintenance.",jobs:[
+{icon:"🛠️",name:"Door lock repair / replace",price:"R350",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Door lock repair / replace"},
+{icon:"🛠️",name:"Door handle repair",price:"R300",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Door handle repair"},
+{icon:"🛠️",name:"Door installation / repair",price:"From R650",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Door installation / repair"},
+{icon:"🛠️",name:"TV mounting",price:"R450",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"TV mounting"},
+{icon:"🛠️",name:"TV bracket - Large TV",price:"R550",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"TV bracket - Large TV"},
+{icon:"🛠️",name:"Furniture assembly",price:"From R450",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Furniture assembly"},
+{icon:"🛠️",name:"Gate repair",price:"From R550",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Gate repair"},
+{icon:"🛠️",name:"Hinge / door alignment",price:"R350",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Hinge / door alignment"},
+{icon:"🛠️",name:"Curtain rail installation",price:"R350",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Curtain rail installation"},
+{icon:"🛠️",name:"Install curtain rails",price:"R350",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install curtain rails"},
+{icon:"🛠️",name:"Install blinds",price:"R400",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install blinds"},
+{icon:"🛠️",name:"Shelves installation",price:"R400",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Shelves installation"},
+{icon:"🛠️",name:"Install shelf brackets",price:"R300",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install shelf brackets"},
+{icon:"🛠️",name:"Mirror / picture hanging",price:"R250",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Mirror / picture hanging"},
+{icon:"🛠️",name:"Install towel rail / bathroom accessories",price:"R250",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install towel rail / bathroom accessories"},
+{icon:"🛠️",name:"Fix sliding door / gate",price:"From R550",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Fix sliding door / gate"},
+{icon:"🛠️",name:"Install security gate",price:"From R1,200",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install security gate"},
+{icon:"🛠️",name:"Install door lock - security",price:"R450",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install door lock - security"},
+{icon:"🛠️",name:"Install door closer",price:"R350",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install door closer"},
+{icon:"🛠️",name:"Install gate lock",price:"R400",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install gate lock"},
+{icon:"🛠️",name:"Fix window handle / lock",price:"R300",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Fix window handle / lock"},
+{icon:"🛠️",name:"Install window lock",price:"R350",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install window lock"},
+{icon:"🛠️",name:"Install door peephole",price:"R250",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install door peephole"},
+{icon:"🛠️",name:"Install door chain / latch",price:"R300",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install door chain / latch"},
+{icon:"🛠️",name:"Install coat hooks / wall hooks",price:"R250",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install coat hooks / wall hooks"},
+{icon:"🛠️",name:"Install toilet paper holder",price:"R250",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install toilet paper holder"},
+{icon:"🛠️",name:"Install shower curtain rail",price:"R300",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install shower curtain rail"},
+{icon:"🛠️",name:"Install bathroom mirror",price:"R350",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install bathroom mirror"},
+{icon:"🛠️",name:"Install kitchen splashback - small",price:"From R450",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install kitchen splashback - small"},
+{icon:"🛠️",name:"Install skirting boards - small area",price:"From R350",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install skirting boards - small area"},
+{icon:"🛠️",name:"Fix squeaky door / floor",price:"R300",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Fix squeaky door / floor"},
+{icon:"🛠️",name:"Fix loose door handle",price:"R250",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Fix loose door handle"},
+{icon:"🛠️",name:"Fix broken hinge",price:"R300",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Fix broken hinge"},
+{icon:"🛠️",name:"Fix gate wheel / track",price:"From R450",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Fix gate wheel / track"},
+{icon:"🛠️",name:"Install gate motor - small",price:"From R1,800",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install gate motor - small"},
+{icon:"🛠️",name:"Install intercom - small",price:"From R1,500",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install intercom - small"},
+{icon:"🛠️",name:"General maintenance (per hour)",price:"R350 / hour",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"General maintenance (per hour)"},
+{icon:"🛠️",name:"Small repairs - per hour",price:"R350 / hour",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Small repairs - per hour"},
+{icon:"🛠️",name:"Handyman - half day",price:"From R1,200",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Handyman - half day"},
+{icon:"🛠️",name:"Handyman - full day",price:"From R2,200",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Handyman - full day"},
+{icon:"🛠️",name:"Install curtain rods",price:"R350",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install curtain rods"},
+{icon:"🛠️",name:"Install picture frames",price:"R250",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install picture frames"},
+{icon:"🛠️",name:"Install wall clock",price:"R250",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install wall clock"},
+{icon:"🛠️",name:"Install towel hooks",price:"R250",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install towel hooks"},
+{icon:"🛠️",name:"Install soap dish / holder",price:"R250",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install soap dish / holder"},
+{icon:"🛠️",name:"Install toilet seat - replace",price:"R250",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install toilet seat - replace"},
+{icon:"🛠️",name:"Fix toilet seat",price:"R200",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Fix toilet seat"},
+{icon:"🛠️",name:"Install shower head - replace",price:"R250",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install shower head - replace"},
+{icon:"🛠️",name:"Install tap - replace",price:"R350",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install tap - replace"},
+{icon:"🛠️",name:"Fix tap - leaking",price:"R250",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Fix tap - leaking"},
+{icon:"🛠️",name:"Fix toilet - leaking",price:"R250",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Fix toilet - leaking"},
+{icon:"🛠️",name:"Unblock drain - small",price:"R250",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Unblock drain - small"},
+{icon:"🛠️",name:"Install plug point - small",price:"R350",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install plug point - small"},
+{icon:"🛠️",name:"Install light switch - replace",price:"R300",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install light switch - replace"},
+{icon:"🛠️",name:"Install light fitting - replace",price:"R350",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install light fitting - replace"},
+{icon:"🛠️",name:"Install ceiling fan - replace",price:"R550",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install ceiling fan - replace"},
+{icon:"🛠️",name:"Fix power tripping - small",price:"From R450",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Fix power tripping - small"},
+{icon:"🛠️",name:"Install outdoor light",price:"R450",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install outdoor light"},
+{icon:"🛠️",name:"Install security light",price:"R450",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install security light"},
+{icon:"🛠️",name:"Install doorbell",price:"R350",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install doorbell"},
+{icon:"🛠️",name:"Install doorbell - wireless",price:"R400",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install doorbell - wireless"},
+{icon:"🛠️",name:"Install smoke detector",price:"R350",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install smoke detector"},
+{icon:"🛠️",name:"Install carbon monoxide detector",price:"R400",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install carbon monoxide detector"},
+{icon:"🛠️",name:"Install wall-mounted shelf",price:"R400",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install wall-mounted shelf"},
+{icon:"🛠️",name:"Install floating shelves",price:"R450",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install floating shelves"},
+{icon:"🛠️",name:"Install wardrobe - small",price:"From R850",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install wardrobe - small"},
+{icon:"🛠️",name:"Install kitchen cupboard - small",price:"From R850",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install kitchen cupboard - small"},
+{icon:"🛠️",name:"Fix cupboard door",price:"R350",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Fix cupboard door"},
+{icon:"🛠️",name:"Fix drawer",price:"R300",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Fix drawer"},
+{icon:"🛠️",name:"Install drawer slides",price:"R350",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install drawer slides"},
+{icon:"🛠️",name:"Install cupboard handle",price:"R250",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install cupboard handle"},
+{icon:"🛠️",name:"Install cupboard lock",price:"R300",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install cupboard lock"},
+{icon:"🛠️",name:"Install gate - small",price:"From R850",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install gate - small"},
+{icon:"🛠️",name:"Install fence - small section",price:"From R650",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install fence - small section"},
+{icon:"🛠️",name:"Fix fence - small",price:"From R550",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Fix fence - small"},
+{icon:"🛠️",name:"Install garden gate",price:"From R850",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install garden gate"},
+{icon:"🛠️",name:"Install letterbox / mailbox",price:"R350",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install letterbox / mailbox"},
+{icon:"🛠️",name:"Install house number",price:"R250",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install house number"},
+{icon:"🛠️",name:"Install door number",price:"R250",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install door number"},
+{icon:"🛠️",name:"Install door knocker",price:"R250",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install door knocker"},
+{icon:"🛠️",name:"Install door stopper",price:"R250",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install door stopper"},
+{icon:"🛠️",name:"Install door sweep / seal",price:"R300",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install door sweep / seal"},
+{icon:"🛠️",name:"Install draft stopper",price:"R300",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install draft stopper"},
+{icon:"🛠️",name:"Install weather strip",price:"R300",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install weather strip"},
+{icon:"🛠️",name:"Install fly screen",price:"R350",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install fly screen"},
+{icon:"🛠️",name:"Install fly screen door",price:"R450",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install fly screen door"},
+{icon:"🛠️",name:"Install mosquito net",price:"R350",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install mosquito net"},
+{icon:"🛠️",name:"Install blinds - small window",price:"R350",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install blinds - small window"},
+{icon:"🛠️",name:"Install roller blinds",price:"R400",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install roller blinds"},
+{icon:"🛠️",name:"Install venetian blinds",price:"R450",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install venetian blinds"},
+{icon:"🛠️",name:"Install curtain - small",price:"R300",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install curtain - small"},
+{icon:"🛠️",name:"Install curtain - large",price:"R450",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install curtain - large"},
+{icon:"🛠️",name:"Install curtain tie-backs",price:"R250",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install curtain tie-backs"},
+{icon:"🛠️",name:"Install curtain pelmet",price:"R400",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install curtain pelmet"},
+{icon:"🛠️",name:"Install curtain track",price:"R400",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install curtain track"},
+{icon:"🛠️",name:"Install curtain rod - large",price:"R450",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install curtain rod - large"},
+{icon:"🛠️",name:"Install picture rail",price:"R350",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install picture rail"},
+{icon:"🛠️",name:"Install wall-mounted TV - small",price:"R450",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install wall-mounted TV - small"},
+{icon:"🛠️",name:"Install wall-mounted TV - large",price:"R650",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install wall-mounted TV - large"},
+{icon:"🛠️",name:"Install soundbar",price:"R400",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install soundbar"},
+{icon:"🛠️",name:"Install speaker - wall mount",price:"R400",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install speaker - wall mount"},
+{icon:"🛠️",name:"Install WiFi router - wall mount",price:"R350",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install WiFi router - wall mount"},
+{icon:"🛠️",name:"Install cable management",price:"R350",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install cable management"},
+{icon:"🛠️",name:"Install cable trunking",price:"R400",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install cable trunking"},
+{icon:"🛠️",name:"Install cable clips",price:"R250",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install cable clips"},
+{icon:"🛠️",name:"Install cable cover",price:"R300",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install cable cover"},
+{icon:"🛠️",name:"Install power strip - wall mount",price:"R350",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install power strip - wall mount"},
+{icon:"🛠️",name:"Install surge protector",price:"R400",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install surge protector"},
+{icon:"🛠️",name:"Install UPS - small",price:"From R850",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install UPS - small"},
+{icon:"🛠️",name:"Install inverter - small",price:"From R2,500",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install inverter - small"},
+{icon:"🛠️",name:"Install solar panel - small",price:"From R3,500",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install solar panel - small"},
+{icon:"🛠️",name:"Install battery - small",price:"From R1,500",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install battery - small"},
+{icon:"🛠️",name:"Install gate motor - small",price:"From R1,800",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install gate motor - small"},
+{icon:"🛠️",name:"Install gate remote",price:"R450",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install gate remote"},
+{icon:"🛠️",name:"Install gate receiver",price:"R550",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install gate receiver"},
+{icon:"🛠️",name:"Install gate sensor",price:"R450",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install gate sensor"},
+{icon:"🛠️",name:"Install gate light",price:"R350",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install gate light"},
+{icon:"🛠️",name:"Install gate intercom",price:"From R1,500",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install gate intercom"},
+{icon:"🛠️",name:"Install video intercom",price:"From R1,800",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install video intercom"},
+{icon:"🛠️",name:"Install door intercom",price:"From R1,200",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install door intercom"},
+{icon:"🛠️",name:"Install access control",price:"From R2,500",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install access control"},
+{icon:"🛠️",name:"Install keypad lock",price:"From R850",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install keypad lock"},
+{icon:"🛠️",name:"Install smart lock",price:"From R1,200",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install smart lock"},
+{icon:"🛠️",name:"Install smart doorbell",price:"From R950",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install smart doorbell"},
+{icon:"🛠️",name:"Install smart light",price:"R450",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install smart light"},
+{icon:"🛠️",name:"Install smart plug",price:"R400",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install smart plug"},
+{icon:"🛠️",name:"Install smart switch",price:"R450",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install smart switch"},
+{icon:"🛠️",name:"Install smart thermostat",price:"From R850",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install smart thermostat"},
+{icon:"🛠️",name:"Install smart thermostat - small",price:"R650",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install smart thermostat - small"},
+{icon:"🛠️",name:"Install smart thermostat - large",price:"From R1,200",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install smart thermostat - large"},
+{icon:"🛠️",name:"Install smart thermostat - wifi",price:"From R950",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install smart thermostat - wifi"},
+{icon:"🛠️",name:"Install smart thermostat - voice",price:"From R1,200",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install smart thermostat - voice"}
+],photos:["https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600"]},
+
+{id:"gardening",icon:"🌿",name:"Gardening",img:"https://i.postimg.cc/Cx7q5XTK/Gardening.png",desc:"Garden clean-up, lawn, trees & irrigation.",jobs:[
+{icon:"🌿",name:"Garden clean-up",price:"From R550",link:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600",desc:"Garden clean-up"},
+{icon:"🌿",name:"Lawn mowing (small yard)",price:"R300",link:"https://images.unsplash.com/photo-1558904541-efa843a96f01?w=600",desc:"Lawn mowing small"},
+{icon:"🌿",name:"Lawn mowing (big yard)",price:"From R450",link:"https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?w=600",desc:"Lawn mowing big"},
+{icon:"🌿",name:"Tree cutting / trimming",price:"From R850",link:"https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600",desc:"Tree cutting"},
+{icon:"🌿",name:"Hedge trimming",price:"From R450",link:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600",desc:"Hedge trimming"},
+{icon:"🌿",name:"Remove garden waste / rubble",price:"From R550",link:"https://images.unsplash.com/photo-1558904541-efa843a96f01?w=600",desc:"Garden waste"},
+{icon:"🌿",name:"Install irrigation / sprinklers",price:"From R1,800",link:"https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?w=600",desc:"Irrigation"},
+{icon:"🌿",name:"Planting flowers / new lawn",price:"From R650",link:"https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600",desc:"Planting"},
+{icon:"🌿",name:"Pest control for garden",price:"From R450",link:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600",desc:"Pest control"},
+{icon:"🌿",name:"Pool cleaning (weekly)",price:"From R650",link:"https://images.unsplash.com/photo-1558904541-efa843a96f01?w=600",desc:"Pool cleaning"}
+],photos:[]},
+{id:"carpentry",icon:"🪵",name:"Carpentry",img:"https://i.postimg.cc/QxqS36t0/Carpentry.jpg",desc:"Built-in cupboards, doors, decking.",jobs:[
+{icon:"🪵",name:"Built-in cupboards",price:"From R2,500",link:"https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600",desc:"Built-in cupboards"},
+{icon:"🪵",name:"Kitchen cupboards repair",price:"From R850",link:"https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=600",desc:"Kitchen cupboards"},
+{icon:"🪵",name:"Door installation / repair",price:"From R650",link:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600",desc:"Door"},
+{icon:"🪵",name:"Wooden decking",price:"From R650 / m²",link:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600",desc:"Decking"},
+{icon:"🪵",name:"Wooden fence repair",price:"From R550",link:"https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600",desc:"Fence"},
+{icon:"🪵",name:"Wardrobe repair",price:"From R550",link:"https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=600",desc:"Wardrobe"},
+{icon:"🪵",name:"Table / chair repair",price:"From R350",link:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600",desc:"Table repair"},
+{icon:"🪵",name:"Skirting boards",price:"From R95 / m",link:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600",desc:"Skirting"}
+],photos:[]},
+{id:"roofing",icon:"🏠",name:"Roofing & Waterproofing",img:"https://i.postimg.cc/bv7rGkR6/Roofing-Waterproofing.jpg",desc:"Roof leaks are #1 problem!",jobs:[
+{icon:"🏠",name:"Roof leak repair",price:"From R750",link:"https://images.unsplash.com/photo-1632759145351-1d592919f522?w=600",desc:"Roof leak"},
+{icon:"🏠",name:"Roof waterproofing",price:"From R120 / m²",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Roof waterproofing"},
+{icon:"🏠",name:"Gutter cleaning",price:"From R450",link:"https://images.unsplash.com/photo-1600047509358-9dc75507daeb?w=600",desc:"Gutter cleaning"},
+{icon:"🏠",name:"Gutter repair / replace",price:"From R650",link:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600",desc:"Gutter repair"},
+{icon:"🏠",name:"Roof tile replacement",price:"From R550",link:"https://images.unsplash.com/photo-1632759145351-1d592919f522?w=600",desc:"Roof tile"},
+{icon:"🏠",name:"Flat roof waterproofing",price:"From R150 / m²",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Flat roof"},
+{icon:"🏠",name:"Chimney waterproofing",price:"From R850",link:"https://images.unsplash.com/photo-1600047509358-9dc75507daeb?w=600",desc:"Chimney"},
+{icon:"🏠",name:"Damp repair",price:"From R750",link:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600",desc:"Damp repair"}
+],photos:[]},
+{id:"moving",icon:"🚚",name:"Rubble Removal",img:"https://i.postimg.cc/JhXP9RBh/Rubble-Removal.png",desc:"Moving houses, furniture & rubble.",jobs:[
+{icon:"🚚",name:"Small move (bakkie load)",price:"From R850",link:"https://images.unsplash.com/photo-1600518464441-9154a4dea21b?w=600",desc:"Small move"},
+{icon:"🚚",name:"House move (1 bed)",price:"From R1,800",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"House move 1 bed"},
+{icon:"🚚",name:"House move (2-3 bed)",price:"From R3,500",link:"https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600",desc:"House move 2-3 bed"},
+{icon:"🚚",name:"Furniture delivery",price:"From R650",link:"https://images.unsplash.com/photo-1553413077-190dd305871c?w=600",desc:"Furniture delivery"},
+{icon:"🚚",name:"Rubble removal",price:"From R750",link:"https://images.unsplash.com/photo-1600518464441-9154a4dea21b?w=600",desc:"Rubble removal"},
+{icon:"🚚",name:"Garden waste removal",price:"From R550",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Garden waste"},
+{icon:"🚚",name:"Old furniture removal",price:"From R450",link:"https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600",desc:"Old furniture"},
+{icon:"🚚",name:"Office move",price:"From R2,500",link:"https://images.unsplash.com/photo-1553413077-190dd305871c?w=600",desc:"Office move"}
+],photos:[]},
+{id:"carwash",icon:"🚗",name:"Car Wash & Detailing",img:"https://i.postimg.cc/4N0gNZP8/Car-Wash-Detailing.jpg",desc:"Car wash at your home.",jobs:[
+{icon:"🚗",name:"Full car wash (at your home)",price:"R180",link:"https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=600",desc:"Full car wash"},
+{icon:"🚗",name:"Interior + exterior wash",price:"R250",link:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600",desc:"Interior + exterior"},
+{icon:"🚗",name:"Full car detailing",price:"From R650",link:"https://images.unsplash.com/photo-1605559424843-9e4c228f358a?w=600",desc:"Full detailing"},
+{icon:"🚗",name:"Engine wash",price:"R250",link:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600",desc:"Engine wash"},
+{icon:"🚗",name:"Headlight restoration",price:"R350",link:"https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=600",desc:"Headlight"},
+{icon:"🚗",name:"Carpet / seat shampoo",price:"From R450",link:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600",desc:"Carpet shampoo"},
+{icon:"🚗",name:"Polish & wax",price:"From R550",link:"https://images.unsplash.com/photo-1605559424843-9e4c228f358a?w=600",desc:"Polish & wax"},
+{icon:"🚗",name:"Bakkie / SUV wash",price:"R220",link:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600",desc:"Bakkie wash"}
+],photos:[]}
+];
+let currentService=null,currentJob=null,currentJobServiceId=null,currentFolderId="";
+function getAllJobsList(){let all=[];SERVICES.forEach(s=>{if(s.id==="alljobs")return;s.jobs.forEach(j=>{all.push({serviceId:s.id,serviceName:s.name,serviceImg:j.link,jobName:j.name,price:j.price,desc:j.desc,icon:j.icon});});});return all;}
+function renderFolders(list){let data=(list||SERVICES).filter(s=>s.id!=="alljobs");document.getElementById('folders').innerHTML=data.map(s=>{return `<div class="folder"><img src="${s.img}"><div class="folder-body"><h3>${s.icon} ${s.name}</h3><p>${s.jobs.length} Jobs • ${s.desc}</p><button class="open-btn" onclick="openFolder('${s.id}')">Open Service</button></div></div>`;}).join('');}
+function searchJobs(q){q=(q||"").trim();let top=document.getElementById('searchTopResults');let nr=document.getElementById('noResult');if(!q){if(top)top.innerHTML="";if(nr)nr.style.display='none';renderFolders();return;}let ql=q.toLowerCase();let matched=[];SERVICES.forEach(s=>{if(s.id==="alljobs")return;s.jobs.forEach(j=>{if(j.name.toLowerCase().includes(ql)||j.desc.toLowerCase().includes(ql)||s.name.toLowerCase().includes(ql)){matched.push({serviceId:s.id,serviceName:s.name,serviceImg:j.link,jobName:j.name,price:j.price,desc:j.desc,icon:j.icon});}});});let f=SERVICES.filter(s=>s.id!=="alljobs"&&(s.name.toLowerCase().includes(ql)||s.jobs.some(j=>j.name.toLowerCase().includes(ql))));renderFolders(f);if(top){if(matched.length===0){top.innerHTML="";}else{top.innerHTML='<p style="font-weight:700;margin:8px 0;">✅ '+matched.length+' job(s) found:</p>'+matched.slice(0,20).map(item=>{let realIdx=getAllJobsList().findIndex(a=>a.serviceId===item.serviceId&&a.jobName===item.jobName);return '<div class="job-row"><img src="'+item.serviceImg+'"><div class="job-info"><b>'+item.icon+' '+item.serviceName+' - '+item.jobName+'</b><small>'+item.desc+'</small></div><div class="job-actions"><span class="price">'+item.price+' <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button class="mini mini-view" onclick="openJobDetailAll('+realIdx+')">👁️ View</button><button class="mini mini-book" onclick="openBookJobAll('+realIdx+')">BOOK NOW →</button></div></div></div>';}).join('');}}if(nr)nr.style.display=matched.length===0?'block':'none';if(top)top.scrollIntoView({behavior:'smooth',block:'start'});}
+function renderAllJobsList(list){document.getElementById('folderJobsList').innerHTML=list.map((item,idx)=>{let realIdx=getAllJobsList().findIndex(a=>a.serviceId===item.serviceId&&a.jobName===item.jobName);return `<div class="job-row"><img src="${item.serviceImg}"><div class="job-info"><b>${item.icon} ${item.serviceName} - ${item.jobName}</b><small>${item.desc}</small></div><div class="job-actions"><span class="price">${item.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button class="mini mini-view" onclick="openJobDetailAll(${realIdx})">👁️ View</button><button class="mini mini-book" onclick="openBookJobAll(${realIdx})">BOOK NOW →</button></div></div></div>`;}).join('');document.getElementById('folderNoResult').style.display=list.length===0?'block':'none';let c=document.getElementById('folderSearchCount');if(c)c.innerText=list.length+" jobs found";}
+function filterFolderJobs(q){q=(q||"").toLowerCase().trim();if(currentFolderId==="alljobs"){let all=getAllJobsList();if(!q){renderAllJobsList(all);return;}let f=all.filter(i=>i.jobName.toLowerCase().includes(q)||i.serviceName.toLowerCase().includes(q));renderAllJobsList(f);}else if(currentFolderId){let s=SERVICES.find(x=>x.id===currentFolderId);if(!s)return;let jobs=!q?s.jobs:s.jobs.filter(j=>j.name.toLowerCase().includes(q));document.getElementById('folderJobsList').innerHTML=jobs.map((j,idx)=>{let ri=s.jobs.findIndex(x=>x.name===j.name);return `<div class="job-row"><img src="${j.link}"><div class="job-info"><b>${j.icon} ${s.name} - ${j.name}</b><small>${j.desc}</small></div><div class="job-actions"><span class="price">${j.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button class="mini mini-view" onclick="openJobDetail('${s.id}',${ri})">👁️ View</button><button class="mini mini-book" onclick="openBookJob('${s.id}',${ri})">BOOK NOW →</button></div></div></div>`;}).join('');document.getElementById('folderNoResult').style.display=jobs.length===0?'block':'none';let c=document.getElementById('folderSearchCount');if(c)c.innerText=jobs.length+" jobs found";}}
+function openFolder(id){currentFolderId=id;document.getElementById('folderNoResult').style.display='none';let w=document.getElementById('folderSearchWrap');let inp=document.getElementById('folderSearchInput');if(inp)inp.value="";if(id==="alljobs"){let all=getAllJobsList();document.getElementById('folderOpenTitle').innerText="All Jobs - OPEN - "+all.length+" Jobs & Prices";document.getElementById('folderOpenDesc').innerText="All jobs from all services in one place.";if(w)w.style.display='block';renderAllJobsList(all);document.getElementById('services').style.display='none';document.getElementById('folderOpenSection').style.display='block';document.getElementById('folderOpenSection').scrollIntoView({behavior:'smooth'});return;}if(w)w.style.display='block';currentService=SERVICES.find(s=>s.id===id);document.getElementById('folderOpenTitle').innerText=currentService.name+" - OPEN - "+currentService.jobs.length+" Jobs & Prices";document.getElementById('folderOpenDesc').innerText=currentService.desc;document.getElementById('folderJobsList').innerHTML=currentService.jobs.map((j,idx)=>`<div class="job-row"><img src="${j.link}"><div class="job-info"><b>${j.icon} ${currentService.name} - ${j.name}</b><small>${j.desc}</small></div><div class="job-actions"><span class="price">${j.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button class="mini mini-view" onclick="openJobDetail('${currentService.id}',${idx})">👁️ View</button><button class="mini mini-book" onclick="openBookJob('${currentService.id}',${idx})">BOOK NOW →</button></div></div></div>`).join('');document.getElementById('services').style.display='none';document.getElementById('folderOpenSection').style.display='block';document.getElementById('folderOpenSection').scrollIntoView({behavior:'smooth'});}
+function backToFolders(){document.getElementById('folderOpenSection').style.display='none';document.getElementById('services').style.display='block';document.getElementById('services').scrollIntoView({behavior:'smooth'});}
+function openJobDetailAll(idx){let all=getAllJobsList();let item=all[idx];currentService=SERVICES.find(s=>s.id===item.serviceId);currentJob={name:item.jobName,price:item.price,link:item.serviceImg,desc:item.desc,icon:item.icon};currentJobServiceId=item.serviceId;document.getElementById('jobDetailTitle').innerText=item.serviceName+" - "+item.jobName;document.getElementById('jobDetailName').innerText=item.icon+" "+item.serviceName+" - "+item.jobName;document.getElementById('jobDetailImg').src=item.serviceImg;document.getElementById('jobDetailPrice').innerText=item.price;document.getElementById('jobDetailCat').innerText=item.serviceName;document.getElementById('jobDetailArea').innerText="Parklands - All Cape Town";document.getElementById('jobDetailDesc').innerText="What we do: "+item.desc+". Duration: 1 hour. Guarantee: 30 days. Price: "+item.price+" (Labour Only).";document.getElementById('jobDetailModal').style.display='block';}
+function openJobDetail(serviceId,idx){currentService=SERVICES.find(s=>s.id===serviceId);currentJob=currentService.jobs[idx];currentJobServiceId=serviceId;document.getElementById('jobDetailTitle').innerText=currentService.name+" - "+currentJob.name;document.getElementById('jobDetailName').innerText=currentJob.icon+" "+currentService.name+" - "+currentJob.name;document.getElementById('jobDetailImg').src=currentJob.link;document.getElementById('jobDetailPrice').innerText=currentJob.price;document.getElementById('jobDetailCat').innerText=currentService.name;document.getElementById('jobDetailArea').innerText="Parklands - All Cape Town";let desc="";if(serviceId==="laundry"){desc="What we do: We design, build and install a beautiful "+currentJob.name.toLowerCase()+". We measure your space, build the cupboard to fit your washing machine, install the countertop, sink and plumbing, and leave your laundry room clean and organised. Duration: 1-2 days. Guarantee: 12 Months. Price: "+currentJob.price+" (Labour Only - materials not included).";}else{desc="What we do: "+currentJob.desc+". For "+currentJob.name+", we come to your house, fix it properly, test it and clean up. Duration: 1 hour. Guarantee: 30 days. Price: "+currentJob.price+" (Labour Only - materials not included).";}document.getElementById('jobDetailDesc').innerText=desc;document.getElementById('jobDetailModal').style.display='block';}
+function openBookJobAll(idx){let all=getAllJobsList();let item=all[idx];currentService=SERVICES.find(s=>s.id===item.serviceId);let ji=currentService.jobs.findIndex(j=>j.name===item.jobName);openBook(item.serviceId,ji);}
+function openBookJob(serviceId,idx){currentService=SERVICES.find(s=>s.id===serviceId);currentJob=currentService.jobs[idx];openBook(serviceId,idx);}
+function openBookFromJobDetail(){closeModal('jobDetailModal');let sid=currentJobServiceId||currentService.id;let ji=SERVICES.find(s=>s.id===sid).jobs.findIndex(j=>j.name===currentJob.name);openBook(sid,ji);}
+function openBook(id,preselectIdx){currentService=SERVICES.find(s=>s.id===id);document.getElementById('bookTitle').innerText="Book: "+currentService.name;document.getElementById('jobSelect').innerHTML=currentService.jobs.map((j,i)=>`<option ${i===(preselectIdx||0)?'selected':''}>${j.name} - ${j.price} (Labour Only)</option>`).join('');document.getElementById('bookStep1').classList.add('active');document.getElementById('bookStep2').classList.remove('active');document.getElementById('bookModal').style.display='block';}
+function getBookingData(){var n=document.getElementById('custName').value.trim();var p=document.getElementById('custPhone').value.trim();var e=document.getElementById('custEmail').value.trim();var a=document.getElementById('custAddress').value.trim();var d=document.getElementById('custDate').value;var t=document.getElementById('custTime').value;var no=document.getElementById('custNotes').value.trim();var s=document.getElementById('jobSelect').value;if(!n||!p||!e||!a||!d||!t){alert('Please enter Full Name, Phone, Email, Full Address, Date and Time');return null;}return{name:n,phone:p,email:e,address:a,date:d,time:t,notes:no,service:s};}
+function goToBookStep2(){var data=getBookingData();if(!data)return;document.getElementById('bookSummary').innerText=data.service+" • "+data.name+" • "+data.address+" • "+data.date+" "+data.time;document.getElementById('bookStep1').classList.remove('active');document.getElementById('bookStep2').classList.add('active');}
+function sendBookingWhatsApp(){var d=getBookingData();if(!d)return;var m="Hello Handyman Services, I want to book:%0A%0AService: "+d.service+"%0AFull Name: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AFull Address: "+d.address+"%0ADate: "+d.date+"%0ATime: "+d.time+"%0ANotes: "+(d.notes||"");window.open("https://wa.me/27646000005?text="+m,"_blank");}
+function sendBookingEmail(){var d=getBookingData();if(!d)return;window.location.href="mailto:veerwisskes2@gmail.com?subject="+encodeURIComponent("New Booking - "+d.service)+"&body=Hello Handyman Services,%0A%0AI want to book:%0A%0AService: "+d.service+"%0AFull Name: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AFull Address: "+d.address+"%0ADate: "+d.date+"%0ATime: "+d.time+"%0ANotes: "+(d.notes||"");}
+function backToBookStep1(){document.getElementById('bookStep2').classList.remove('active');document.getElementById('bookStep1').classList.add('active');}
+function openAskVictor(){document.getElementById('askVictorModal').style.display='block';document.getElementById('askStep2').style.display='none';}
+function getAskData(){var n=document.getElementById('askName').value;var p=document.getElementById('askPhone').value;var e=document.getElementById('askEmail').value;var h=document.getElementById('askHouse').value;var s=document.getElementById('askStreet').value;var c=document.getElementById('askCode').value;var w=document.getElementById('askWant').value;if(!n||!p||!e||!h||!s||!c){alert('Please enter Name, Phone, Email, House Number, Street Name, Area Code');return null;}return{name:n,phone:p,email:e,house:h,street:s,code:c,want:w};}
+function goToAskStep2(){var d=getAskData();if(!d)return;document.getElementById('askSummary').innerText=d.name+" • House "+d.house+", "+d.street+", "+d.code+(d.want?" • "+d.want:"");document.getElementById('askStep2').style.display='block';}
+function sendAskWhatsApp(){var d=getAskData();if(!d)return;var m="Hello Handyman Services, I need help:%0A%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code+"%0AWhat I want: "+(d.want||"");window.open("https://wa.me/27646000005?text="+m,"_blank");}
+function sendAskEmail(){var d=getAskData();if(!d)return;window.location.href="mailto:veerwisskes2@gmail.com?subject="+encodeURIComponent("Ask Handyman Services")+"&body=Hello Handyman Services,%0A%0AI need help:%0A%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code+"%0AWhat I want: "+(d.want||"");}
+function closeModal(id){document.getElementById(id).style.display='none';}
+window.onclick=e=>{if(e.target.classList.contains('modal'))e.target.style.display='none';}
+renderFolders();
+</script>
+
+<!-- ===== FLOATING WHATSAPP BUTTON - PAKONA PANSI KUMANJA - DAIREKITI KU WHATSAPP ===== -->
+<style>
+.float-wa{position:fixed;bottom:20px;right:16px;z-index:9999;background:#22C55E;color:#fff;border:none;padding:14px 20px;border-radius:50px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 25px rgba(34,197,94,.5);display:flex;align-items:center;gap:8px;}
+.float-wa:active{transform:scale(.96);}
+.wa-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:10000;overflow:auto;}
+.wa-box{background:#fff;max-width:480px;margin:40px auto;padding:22px;border-radius:18px;position:relative;}
+.wa-box h3{margin-bottom:4px;}
+.wa-box p{color:#666;font-size:13px;margin-bottom:14px;}
+.wa-box label{font-weight:700;font-size:14px;display:block;margin-bottom:4px;}
+.wa-box input,.wa-box textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;font-size:15px;box-sizing:border-box;}
+.wa-close{position:absolute;top:10px;right:14px;background:none;border:none;font-size:24px;cursor:pointer;}
+</style>
+
+<button class="float-wa" onclick="openFloatWa()">💬 WhatsApp Us</button>
+
+<div class="wa-modal" id="floatWaModal">
+<div class="wa-box">
+<button class="wa-close" onclick="closeFloatWa()">✕</button>
+<h3>💬 WhatsApp Us</h3>
+<p>Tell us what you need. We reply within 30 minutes.</p>
+
+<label>Your Full Name *</label>
+<input type="text" id="fwName" placeholder="Your Name *">
+
+<label>Phone Number *</label>
+<input type="tel" id="fwPhone" placeholder="Phone Number *">
+
+<label>Your Email</label>
+<input type="email" id="fwEmail" placeholder="Your Email">
+
+<label>Full Address *</label>
+<input type="text" id="fwAddress" placeholder="e.g. 84 Parklands Main Rd, Parklands, Cape Town, 7441">
+
+<label>What do you want us to help you with? *</label>
+<textarea id="fwWant" rows="4" placeholder="Tell us what needs fixing... e.g. My tap is leaking, I need ceiling repair..."></textarea>
+
+<button onclick="sendFloatWaWhatsApp()" style="background:#22C55E;color:#fff;border:none;padding:15px;width:100%;border-radius:30px;font-weight:800;font-size:16px;cursor:pointer;">💬 SEND TO WHATSAPP →</button>
+<br><br>
+<button onclick="closeFloatWa()" style="background:none;border:none;color:#666;width:100%;padding:10px;cursor:pointer;">Close</button>
+</div>
+</div>
+
+<script>
+function openFloatWa(){document.getElementById('floatWaModal').style.display='block';}
+function closeFloatWa(){document.getElementById('floatWaModal').style.display='none';}
+function sendFloatWaWhatsApp(){
+var n=document.getElementById('fwName').value.trim();
+var p=document.getElementById('fwPhone').value.trim();
+var e=document.getElementById('fwEmail').value.trim();
+var a=document.getElementById('fwAddress').value.trim();
+var w=document.getElementById('fwWant').value.trim();
+if(!n||!p||!a||!w){alert('Please enter Your Name, Phone, Full Address and What you want us to help you with');return;}
+var m="Hello Handyman Services, I need help:%0A%0AName: "+n+"%0APhone: "+p+"%0AEmail: "+(e||"")+"%0AFull Address: "+a+"%0AWhat I want: "+w;
+window.open("https://wa.me/27646000005?text="+m,"_blank");
+}
+</script>
+</body>
+</html>
