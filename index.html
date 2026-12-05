@@ -94,12 +94,12 @@ footer{background:#111;color:#fff;text-align:center;padding:30px 20px} footer a{
 <span class="wave">👋</span>
 <h2>Welcome to <span>GET HANDYMAN!</span></h2>
 <p class="tagline">Thank you for visiting us! We fix, repair & transform homes in Cape Town.</p>
-<p class="services" style="font-size:15px;line-height:1.9;">✅ Same-Day Service<br>✅ Affordable Prices<br><span style="background:#FFF3CD;color:#111;padding:4px 10px;border-radius:20px;font-weight:800;display:inline-block;margin-top:4px;">⭐ Rated 4.9 by 500+ Happy Customers</span></p>
+<p class="services" style="font-size:15px;line-height:1.9;">✅ Same-Day Service<br>✅ Affordable Prices<br><span style="background:#FFF3CD;color:#111;padding:4px 10px;border-radius:20px;font-weight:800;display:inline-block;margin-top:4px;">⭐ Rated 4.9 by 20+ Happy Customers</span></p>
 <br>
 <a class="btn btn-green" href="https://wa.me/27646000005?text=Hi%20Get%20Handyman,%20I%20want%20a%20FREE%20Quote" style="width:100%;background:#22C55E;font-size:16px;padding:14px;">Get FREE Quote on WhatsApp</a>
 <br><br>
 <button onclick="closeWelcome()" style="background:none;border:none;color:#29B6F6;font-weight:700;cursor:pointer;font-size:14px;">Continue Browsing →</button>
-<p class="countdown" id="welcomeCountdown">This message will close automatically in 10 seconds...</p>
+<p class="countdown" id="welcomeCountdown">This message will close automatically in 5 seconds...</p>
 </div>
 </div>
 
@@ -147,7 +147,7 @@ footer{background:#111;color:#fff;text-align:center;padding:30px 20px} footer a{
 <a class="btn btn-yellow" href="tel:+27646000005">📞 Call</a>
 <button class="btn btn-blue" onclick="openAskVictor()">📧 Email</button>
 </div><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;max-width:700px;margin-left:auto;margin-right:auto;">
-<div style="background:#fff;color:#111;border-radius:16px;padding:18px 20px;min-width:160px;flex:1;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.25);"><div style="font-size:32px;font-weight:800;color:#FF8A00;">500+</div><div style="font-size:14px;font-weight:600;">Jobs Completed</div></div>
+<div style="background:#fff;color:#111;border-radius:16px;padding:18px 20px;min-width:160px;flex:1;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.25);"><div style="font-size:32px;font-weight:800;color:#FF8A00;">20+</div><div style="font-size:14px;font-weight:600;">Jobs Completed in Cape Town </div></div>
 <div style="background:#fff;color:#111;border-radius:16px;padding:18px 20px;min-width:160px;flex:1;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.25);"><div style="font-size:32px;font-weight:800;color:#FF8A00;">4.9 ★</div><div style="font-size:14px;font-weight:600;">Average Rating</div></div>
 <div style="background:#fff;color:#111;border-radius:16px;padding:18px 20px;min-width:160px;flex:1;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.25);"><div style="font-size:32px;font-weight:800;color:#FF8A00;">24/7</div><div style="font-size:14px;font-weight:600;">Emergency Service</div></div>
 </div></div>
@@ -333,7 +333,7 @@ function sendBathEmail(){var d=getBathData();if(!d)return;var subject="New Booki
 <script>
 // ===== WELCOME + MENU =====
 function closeWelcome(){document.getElementById('welcomePopup').style.display='none';}
-let welcomeCount=10;let welcomeTimer=setInterval(function(){let el=document.getElementById('welcomeCountdown');if(el){el.innerText="This message will close automatically in "+welcomeCount+" seconds...";}welcomeCount--;if(welcomeCount<0){clearInterval(welcomeTimer);closeWelcome();}},1000);
+let welcomeCount=10;let welcomeTimer=setInterval(function(){let el=document.getElementById('welcomeCountdown');if(el){el.innerText="This message will close automatically in "+welcomeCount+" seconds...";}welcomeCount--;if(welcomeCount<0){clearInterval(welcomeTimer);closeWelcome();}},500);
 function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('menuOverlay').classList.add('show');}
 function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('menuOverlay').classList.remove('show');}
 function menuGoHome(){closeMenu();document.getElementById('folderOpenSection').style.display='none';document.getElementById('services').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
@@ -344,63 +344,63 @@ function menuOpenFolder(id){closeMenu();openFolder(id);}
 const SERVICES=[
 
 {id:"plumbing",icon:"🔧",name:"Plumbing",img:"https://i.postimg.cc/VvfwJrWv/Bathroom-Renovation-Plumbing.jpg",desc:"All plumbing - leaks, taps, toilets, geysers.",jobs:[
-{icon:"🔧",name:"Fix Leak",price:"R250",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Fix leak - leaking pipe / tap"},
-{icon:"🔧",name:"Fix Tap",price:"R250",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Fix tap - leaking tap"},
-{icon:"🔧",name:"Fix Toilet",price:"R250",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Fix toilet - leaking toilet"},
-{icon:"🔧",name:"Unblock Toilet",price:"R250",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Unblock toilet"},
-{icon:"🔧",name:"Unblock Kitchen Sink",price:"R250",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Unblock kitchen sink"},
+{icon:"🔧",name:"Fix Leak",price:"R250",link:"https://i.postimg.cc/br1GT3KM/Fix-Leak.jpg",desc:"Fix leak - leaking pipe / tap"},
+{icon:"🔧",name:"Fix Tap",price:"R250",link:"https://i.postimg.cc/8zfCByML/Fix-Tap.webp",desc:"Fix tap - leaking tap"},
+{icon:"🔧",name:"Fix Toilet",price:"R250",link:"https://i.postimg.cc/Z5jhNpDd/Fix-Toilet.jpg",desc:"Fix toilet - leaking toilet"},
+{icon:"🔧",name:"Unblock Toilet",price:"R250",link:"https://i.postimg.cc/SKzD4p8N/694147558d0cd7c3481410bd-f731012c6bcf02eb7db60866e5985e265f9c0182.jpg",desc:"Unblock toilet"},
+{icon:"🔧",name:"Unblock Kitchen Sink",price:"R250",link:"https://i.postimg.cc/C5fFH5fL/Unblock-Kitchen-Sink.jpg",desc:"Unblock kitchen sink"},
 {icon:"🔧",name:"Drain Cleaning - Unblock",price:"R250",link:"https://i.postimg.cc/Wbrdd7Hg/Drain-Cleaning-Unblock.jpg",desc:"Drain cleaning - unblock drains fast"},
 {icon:"🔧",name:"Fix Burst Pipe",price:"R400",link:"https://i.postimg.cc/C5cgkhcf/Fix-Burst-Pipe.jpg",desc:"Fix burst pipe"},
 {icon:"🔧",name:"Fix Burst Geyser Pipe",price:"R500",link:"https://i.postimg.cc/VvK8nfKJ/Fix-Burst-Geyser-Pipe.jpg",desc:"Fix burst geyser pipe"},
 {icon:"🔧",name:"Fix Bath Leak / Waste",price:"R350",link:"https://i.postimg.cc/gr9rMwnX/Fix-Bath-Leak-Waste.jpg",desc:"Fix bath leak"},
 {icon:"🔧",name:"Fix Shower Mixer / Tap",price:"R300",link:"https://i.postimg.cc/MK0kLcFC/Fix-Shower-Mixer-Tap.jpg",desc:"Fix shower mixer"},
-{icon:"🔧",name:"Fix Toilet Flush",price:"R300",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Fix toilet flush"},
-{icon:"🔧",name:"Replace Toilet Cistern",price:"R300",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Replace toilet cistern"},
+{icon:"🔧",name:"Fix Toilet Flush",price:"R300",link:"https://i.postimg.cc/bJSJL3KK/Fix-Toilet-Flush.jpg",desc:"Fix toilet flush"},
+{icon:"🔧",name:"Replace Toilet Cistern",price:"R300",link:"https://i.postimg.cc/D0CMZPwR/Replace-Toilet-Cistern.jpg",desc:"Replace toilet cistern"},
 {icon:"🔧",name:"Fix Toilet Seat / Replace",price:"R200",link:"https://i.postimg.cc/85YZDWD5/Plumbing-Fix-Toilet.jpg",desc:"Fix toilet seat"},
-{icon:"🔧",name:"Fix Low Water Pressure",price:"R300",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Fix low water pressure"},
-{icon:"🔧",name:"Fix Stopcock",price:"R300",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Fix stopcock"},
-{icon:"🔧",name:"Fix Valve",price:"R300",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Fix valve"},
-{icon:"🔧",name:"Fix Water Meter Leak",price:"R350",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Fix water meter leak"},
+{icon:"🔧",name:"Fix Low Water Pressure",price:"R300",link:"https://i.postimg.cc/RV4tVzrN/plumber-adjusting-brass-valve.webp",desc:"Fix low water pressure"},
+{icon:"🔧",name:"Fix Stopcock",price:"R300",link:"https://i.postimg.cc/L4bdmmg6/Fix-Stopcock.avif",desc:"Fix stopcock"},
+{icon:"🔧",name:"Fix Valve",price:"R300",link:"https://i.postimg.cc/3wR6s6rB/Fix-Valve.webp",desc:"Fix valve"},
+{icon:"🔧",name:"Fix Water Meter Leak",price:"R350",link:"https://i.postimg.cc/YqN11zKN/images.jpg",desc:"Fix water meter leak"},
 {icon:"🔧",name:"Fix Drain Blockage - Bathroom",price:"R350",link:"https://i.postimg.cc/PrjNgwS8/222.jpg",desc:"Fix drain blockage bathroom"},
 {icon:"🔧",name:"Fix Outside Drain / Gully",price:"R350",link:"https://i.postimg.cc/hv2BTD2T/Fix-Outside-Drain-Gully.jpg",desc:"Fix outside drain"},
-{icon:"🔧",name:"Fix Geyser Leak / Element",price:"R450",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Fix geyser leak"},
-{icon:"🔧",name:"Install New Tap",price:"R350",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Install new tap"},
-{icon:"🔧",name:"Install New Toilet",price:"R350",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Install new toilet"},
-{icon:"🔧",name:"Install New Basin",price:"R350",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Install new basin"},
-{icon:"🔧",name:"Install New Shower",price:"R400",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Install new shower"},
-{icon:"🔧",name:"Install New Shower Head",price:"R250",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Install new shower head"},
-{icon:"🔧",name:"Install Geyser",price:"R850",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Install geyser"},
+{icon:"🔧",name:"Fix Geyser Leak / Element",price:"R450",link:"https://i.postimg.cc/y87KpsJc/Fix-Geyser-Leak-Element.webp",desc:"Fix geyser leak"},
+{icon:"🔧",name:"Install New Tap",price:"R350",link:"https://i.postimg.cc/KjmQSqt5/Install-New-Tap.avif",desc:"Install new tap"},
+{icon:"🔧",name:"Install New Toilet",price:"R350",link:"https://i.postimg.cc/R0yVD252/Install-New-Toilet.avif",desc:"Install new toilet"},
+{icon:"🔧",name:"Install New Basin",price:"R350",link:"https://i.postimg.cc/XY525CNy/Install-New-Basin.jpg",desc:"Install new basin"},
+{icon:"🔧",name:"Install New Shower",price:"R400",link:"https://i.postimg.cc/5jdsK4n8/Install-New-Shower.png",desc:"Install new shower"},
+{icon:"🔧",name:"Install New Shower Head",price:"R250",link:"https://i.postimg.cc/kXHSmYmw/Install-New-Shower-Head.jpg",desc:"Install new shower head"},
+{icon:"🔧",name:"Install Geyser",price:"R850",link:"https://i.postimg.cc/85FB87XV/Install-Geyser.jpg",desc:"Install geyser"},
 {icon:"🔧",name:"Install Solar Geyser",price:"R1,200",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Install solar geyser"},
-{icon:"🔧",name:"Install Water Tank",price:"R900",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Install water tank"},
-{icon:"🔧",name:"Install JoJo Tank",price:"R900",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Install JoJo tank"},
-{icon:"🔧",name:"Install Pressure Pump",price:"R600",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Install pressure pump"},
+{icon:"🔧",name:"Install Water Tank",price:"R900",link:"https://i.postimg.cc/vB8k5tmn/Install-Water-Tank.jpg",desc:"Install water tank"},
+{icon:"🔧",name:"Install JoJo Tank",price:"R900",link:"https://i.postimg.cc/qqM6mD9f/Plumbing-Install-Water-Tank.jpg",desc:"Install JoJo tank"},
+{icon:"🔧",name:"Install Pressure Pump",price:"R600",link:"https://i.postimg.cc/mZKRWKD6/11.jpg",desc:"Install pressure pump"},
 {icon:"🔧",name:"Install Water Filter",price:"R400",link:"https://i.postimg.cc/ZYVpxjby/Install-Water-Filter.jpg",desc:"Install water filter"},
 {icon:"🔧",name:"Install Bidet",price:"R400",link:"https://i.postimg.cc/bJPN7XTz/Install-Bidet.jpg",desc:"Install bidet"},
 {icon:"🔧",name:"Install Urinal",price:"R500",link:"https://i.postimg.cc/9FPMBQtp/Install-Urinal.jpg",desc:"Install urinal"},
-{icon:"🔧",name:"Install Bath / Bathtub",price:"R600",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Install bath"},
-{icon:"🔧",name:"Install Kitchen Sink",price:"R400",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Install kitchen sink"},
+{icon:"🔧",name:"Install Bath / Bathtub",price:"R600",link:"https://i.postimg.cc/d1zfgPBQ/Install-Bath-Bathtub.jpg",desc:"Install bath"},
+{icon:"🔧",name:"Install Kitchen Sink",price:"R400",link:"https://i.postimg.cc/dtFHC9SL/Install-Kitchen-Sink.jpg",desc:"Install kitchen sink"},
 {icon:"🔧",name:"Install Dishwasher Connection",price:"R350",link:"https://i.postimg.cc/rsfkxVf9/Install-Dishwasher-Connection.jpg",desc:"Install dishwasher connection"},
-{icon:"🔧",name:"Install Washing Machine Connection",price:"R350",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Install washing machine connection"},
-{icon:"🔧",name:"Install Outside Tap",price:"R300",link:"https://i.postimg.cc/dV069H7S/Install-Solar-Geyser.jpg",desc:"Install outside tap"},
-{icon:"🔧",name:"Install Hose Bib / Garden Pipe",price:"R300",link:"https://i.postimg.cc/HxmBbpb4/7.jpg",desc:"Install hose bib"},
+{icon:"🔧",name:"Install Washing Machine Connection",price:"R350",link:"https://i.postimg.cc/QCCMY7fM/Install-Washing-Machine-Connection.jpg",desc:"Install washing machine connection"},
+{icon:"🔧",name:"Install Outside Tap",price:"R300",link:"https://i.postimg.cc/yYqdyDFq/Install-Outside-Tap.jpg",desc:"Install outside tap"},
+{icon:"🔧",name:"Install Hose Bib / Garden Pipe",price:"R300",link:"https://i.postimg.cc/Bbf0H1Rz/Install-Hose-Bib-Garden-Pipe.jpg",desc:"Install hose bib"},
 {icon:"🔧",name:"Emergency Plumbing Call-Out",price:"R400",link:"https://i.postimg.cc/vTYy4gt6/Emergency-Plumbing-Call-Out.jpg",desc:"Emergency plumbing call-out"},
 {icon:"🔧",name:"Leak Detection",price:"R350",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Leak detection"},
-{icon:"🔧",name:"Replace Pipes / Repiping",price:"R450",link:"https://i.postimg.cc/1zB9ZzRT/Plumbing-Install-Pressure-Pump.jpg",desc:"Replace pipes"},
+{icon:"🔧",name:"Replace Pipes / Repiping",price:"R450",link:"https://i.postimg.cc/Wz1799RM/Replace-Pipes-Repiping.jpg",desc:"Replace pipes"},
 {icon:"🔧",name:"Bathroom Renovation Plumbing",price:"R1,500",link:"https://i.postimg.cc/VvfwJrWv/Bathroom-Renovation-Plumbing.jpg",desc:"Bathroom renovation plumbing"}
 ],photos:[]},
 {id:"painting",icon:"🎨",name:"Painting",img:"https://i.postimg.cc/1t5M4wjR/Painting.jpg",desc:"Interior, exterior, roof & waterproof painting.",jobs:[
-{icon:"🎨",name:"Single room painting",price:"From R1,200",link:"https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600",desc:"Single room painting"},
-{icon:"🎨",name:"2 bedroom flat painting",price:"From R3,500",link:"https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600",desc:"2 bedroom flat painting"},
-{icon:"🎨",name:"Full house painting (3 bed)",price:"From R8,500",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Full house painting"},
-{icon:"🎨",name:"Exterior wall painting",price:"From R65 / m²",link:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600",desc:"Exterior wall painting"},
-{icon:"🎨",name:"Interior wall painting",price:"From R55 / m²",link:"https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600",desc:"Interior wall painting"},
-{icon:"🎨",name:"Roof painting",price:"From R95 / m²",link:"https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600",desc:"Roof painting"},
-{icon:"🎨",name:"Door / window painting",price:"R350 each",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Door / window painting"},
-{icon:"🎨",name:"Gate painting",price:"From R650",link:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600",desc:"Gate painting"},
-{icon:"🎨",name:"Damp proofing / waterproofing",price:"From R750",link:"https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600",desc:"Damp proofing"},
-{icon:"🎨",name:"Plastering & skimming",price:"From R180 / m²",link:"https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600",desc:"Plastering & skimming"},
-{icon:"🎨",name:"Wallpaper removal / installation",price:"From R450",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Wallpaper"},
-{icon:"🎨",name:"Ceiling painting",price:"From R45 / m²",link:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600",desc:"Ceiling painting"}
+{icon:"🎨",name:"Single room painting",price:"From R1,200",link:"https://i.postimg.cc/pXnj2NBp/Single-room-painting.jpg",desc:"Single room painting"},
+{icon:"🎨",name:"2 bedroom flat painting",price:"From R3,500",link:"https://i.postimg.cc/nhhCC64c/2-bedroom-flat-painting.jpg",desc:"2 bedroom flat painting"},
+{icon:"🎨",name:"Full house painting (3 bed)",price:"From R8,500",link:"https://i.postimg.cc/66hWnM5c/Full-house-painting-(3-bed).jpg",desc:"Full house painting"},
+{icon:"🎨",name:"Exterior wall painting",price:"From R65 / m²",link:"https://i.postimg.cc/pXywrC9d/Exterior-wall-paintin.jpg",desc:"Exterior wall painting"},
+{icon:"🎨",name:"Interior wall painting",price:"From R55 / m²",link:"https://i.postimg.cc/ZRBfZ7sR/Interior-wall-painting.jpg",desc:"Interior wall painting"},
+{icon:"🎨",name:"Roof painting",price:"From R95 / m²",link:"https://i.postimg.cc/WzDcBwgP/Roof-painting.jpg",desc:"Roof painting"},
+{icon:"🎨",name:"Door / window painting",price:"R350 each",link:"https://i.postimg.cc/wxs6b9VR/Door-window-painting.jpg",desc:"Door / window painting"},
+{icon:"🎨",name:"Gate painting",price:"From R650",link:"https://i.postimg.cc/MTVFV371/Gate-painting.jpg",desc:"Gate painting"},
+{icon:"🎨",name:"Damp proofing / waterproofing",price:"From R750",link:"https://i.postimg.cc/vZ7T2GGk/Damp-proofing-waterproofing.jpg",desc:"Damp proofing"},
+{icon:"🎨",name:"Plastering & skimming",price:"From R180 / m²",link:"https://i.postimg.cc/wvNjJz4N/Plastering-skimming.jpg",desc:"Plastering & skimming"},
+{icon:"🎨",name:"Wallpaper removal / installation",price:"From R450",link:"https://i.postimg.cc/bNJ4Fgps/Wallpaper-removal-installation.webp",desc:"Wallpaper"},
+{icon:"🎨",name:"Ceiling painting",price:"From R45 / m²",link:"https://i.postimg.cc/05tBmSmY/Ceiling-painting.jpg",desc:"Ceiling painting"}
 ],photos:[]},
 {id:"paving",icon:"🧱",name:"Paving",img:"https://i.postimg.cc/WpHyWYJt/Patio-paving.jpg",desc:"Driveways, walkways, patios & repairs.",jobs:[
 {icon:"🧱",name:"New paving installation",price:"From R280 / m²",link:"https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=600",desc:"New paving"},
