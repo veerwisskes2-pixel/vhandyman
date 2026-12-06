@@ -187,7 +187,7 @@ footer{background:#111;color:#fff;text-align:center;padding:30px 20px} footer a{
 <section id="videos">
 <!-- ===== VIDEO SECTION - PRESSURE WASHING - WITH BOOKING FORM ===== -->
 <div style="max-width:800px;margin:24px auto;padding:0 12px;font-family:Arial,sans-serif;">
-            <h3 style="text-align:center;margin:0 0 12px 0;font-size:22px;">💦 Pressure Washing - Before & After</h3>
+        <h3 style="text-align:center;margin:0 0 12px 0;font-size:22px;">💦 Pressure Washing - Before & After</h3>
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;background:#000;box-shadow:0 4px 20px rgba(0,0,0,0.15);">
 <iframe src="https://streamable.com/e/qluw4v" frameborder="0" allowfullscreen allow="autoplay" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
 </div>
@@ -557,7 +557,7 @@ const SERVICES=[
 {icon:"🛠️",name:"Install curtain - large",price:"R450",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install curtain - large"},
 {icon:"🛠️",name:"Install curtain tie-backs",price:"R250",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install curtain tie-backs"},
 {icon:"🛠️",name:"Install curtain pelmet",price:"R400",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install curtain pelmet"},
-{icon:"🛠️",name:"Install curtain track",price:"R400",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install curtain track"},
+{icon:"🛠️",name:"Install curtain track",price:"R400",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install curtain track"},
 {icon:"🛠️",name:"Install curtain rod - large",price:"R450",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install curtain rod - large"},
 {icon:"🛠️",name:"Install picture rail",price:"R350",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install picture rail"},
 {icon:"🛠️",name:"Install wall-mounted TV - small",price:"R450",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Install wall-mounted TV - small"},
@@ -620,7 +620,7 @@ const SERVICES=[
 {icon:"🪵",name:"Skirting boards",price:"From R95 / m",link:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600",desc:"Skirting"}
 ],photos:[]},
 {id:"roofing",icon:"🏠",name:"Roofing & Waterproofing",img:"https://i.postimg.cc/bv7rGkR6/Roofing-Waterproofing.jpg",desc:"Roof leaks are #1 problem!",jobs:[
-            {icon:"🏠",name:"Roof leak repair",price:"From R750",link:"https://images.unsplash.com/photo-1632759145351-1d592919f522?w=600",desc:"Roof leak"},
+        {icon:"🏠",name:"Roof leak repair",price:"From R750",link:"https://images.unsplash.com/photo-1632759145351-1d592919f522?w=600",desc:"Roof leak"},
 {icon:"🏠",name:"Roof waterproofing",price:"From R120 / m²",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Roof waterproofing"},
 {icon:"🏠",name:"Gutter cleaning",price:"From R450",link:"https://images.unsplash.com/photo-1600047509358-9dc75507daeb?w=600",desc:"Gutter cleaning"},
 {icon:"🏠",name:"Gutter repair / replace",price:"From R650",link:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600",desc:"Gutter repair"},
@@ -674,9 +674,9 @@ let askPhotoName="";let askVideoName="";
 function previewAskPhoto(input){var f=input.files&&input.files[0];if(!f)return;askPhotoName=f.name;var p=document.getElementById('askPhotoPreview');if(p){p.src=URL.createObjectURL(f);p.style.display='block';}var n=document.getElementById('askPhotoName');if(n)n.innerText="📸 "+f.name;}
 function previewAskVideo(input){var f=input.files&&input.files[0];if(!f)return;askVideoName=f.name;var v=document.getElementById('askVideoPreview');if(v){v.src=URL.createObjectURL(f);v.style.display='block';}var n=document.getElementById('askVideoName');if(n)n.innerText="🎥 "+f.name;}
 function getAskData(){var n=document.getElementById('askName').value;var p=document.getElementById('askPhone').value;var e=document.getElementById('askEmail').value;var h=document.getElementById('askHouse').value;var s=document.getElementById('askStreet').value;var c=document.getElementById('askCode').value;var fa=document.getElementById('askFullAddress')?document.getElementById('askFullAddress').value:"";var w=document.getElementById('askWant').value;if(!n||!p||!e||!h||!s||!c){alert('Please enter Name, Phone, Email, House Number, Street Name, Area Code');return null;}return{name:n,phone:p,email:e,house:h,street:s,code:c,fullAddress:fa,want:w,photo:askPhotoName,video:askVideoName};}
-function goToAskStep2(){var d=getAskData();if(!d)return;document.getElementById('askSummary').innerText=d.name+" • House "+d.house+", "+d.street+", "+d.code+(d.fullAddress?" • "+d.fullAddress:"")+(d.want?" • "+d.want:"")+(d.photo?" • Photo: "+d.photo:"")+(d.video?" • Video: "+d.video:"");}
-function sendAskWhatsApp(){var d=getAskData();if(!d)return;var m="Hello Get Handyman, I need help:%0A%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code+"%0AFull Address: "+(d.fullAddress||"")+"%0AWhat I want: "+(d.want||"")+"%0A%0AI have a photo/video - I will attach it here in WhatsApp now.";window.open("https://wa.me/27646000005?text="+m,"_blank");}
-function sendAskEmail(){var d=getAskData();if(!d)return;window.location.href="mailto:veerwisskes2@gmail.com?subject="+encodeURIComponent("Ask Get Handyman")+"&body=Hello Get Handyman,%0A%0AI need help:%0A%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code+"%0AFull Address: "+(d.fullAddress||"")+"%0AWhat I want: "+(d.want||"")+"%0A%0AI have a photo/video - I will attach it here in email now.";}
+function goToAskStep2(){var d=getAskData();if(!d)return;document.getElementById('askSummary').innerText=d.name+" • House "+d.house+", "+d.street+", "+d.code+(d.fullAddress?" • "+d.fullAddress:"")+(d.want?" • "+d.want:"")+(d.photo?" • Photo: "+d.photo:"")+(d.video?" • Video: "+d.video:"");document.getElementById('askStep2').style.display='block';}
+function sendAskWhatsApp(){var d=getAskData();if(!d)return;var m="Hello Get Handyman, I need help:%0A%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code+"%0AFull Address: "+(d.fullAddress||"")+"%0AWhat I want: "+(d.want||"")+"%0APhoto: "+(d.photo||"No photo")+"%0AVideo: "+(d.video||"No video")+"%0A(Please attach photo/video in WhatsApp)";window.open("https://wa.me/27646000005?text="+m,"_blank");}
+function sendAskEmail(){var d=getAskData();if(!d)return;window.location.href="mailto:veerwisskes2@gmail.com?subject="+encodeURIComponent("Ask Get Handyman")+"&body=Hello Get Handyman,%0A%0AI need help:%0A%0AName: "+d.name+"%0APhone: "+d.phone+"%0AEmail: "+d.email+"%0AHouse Number: "+d.house+"%0AStreet Name: "+d.street+"%0AArea Code: "+d.code+"%0AFull Address: "+(d.fullAddress||"")+"%0AWhat I want: "+(d.want||"")+"%0APhoto: "+(d.photo||"No photo")+"%0AVideo: "+(d.video||"No video")+"%0A(Please attach photo/video in email)";}
 function closeModal(id){document.getElementById(id).style.display='none';}
 window.onclick=e=>{if(e.target.classList.contains('modal'))e.target.style.display='none';}
 renderFolders();
