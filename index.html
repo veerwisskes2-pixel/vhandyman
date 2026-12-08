@@ -102,7 +102,7 @@ footer{background:#111;color:#fff;text-align:center;padding:30px 20px} footer a{
 <a class="btn btn-green" href="https://wa.me/27646000005?text=Hi%20Get%20Handyman,%20I%20want%20a%20FREE%20Quote" style="width:100%;background:#22C55E;font-size:16px;padding:14px;">Get FREE Quote on WhatsApp</a>
 <br><br>
 <button onclick="closeWelcome()" style="background:none;border:none;color:#29B6F6;font-weight:700;cursor:pointer;font-size:14px;">Continue Browsing →</button>
-<p class="countdown" id="welcomeCountdown">This message will close automatically in 3 seconds...</p>
+<p class="countdown" id="welcomeCountdown">This message will close automatically in 5 seconds...</p>
 </div>
 </div>
 
@@ -703,6 +703,17 @@ function openBook(id,preselectIdx){currentService=SERVICES.find(s=>s.id===id);do
 function getBookingData(){var n=document.getElementById('custName').value.trim();var p=document.getElementById('custPhone').value.trim();var e=document.getElementById('custEmail').value.trim();var a=document.getElementById('custAddress').value.trim();var d=document.getElementById('custDate').value;var t2=document.getElementById('custTime').value;var no=document.getElementById('custNotes').value.trim();var s=document.getElementById('jobSelect').value;if(!n||!p||!e||!a||!d||!t2){alert('Please complete all steps');return null;}return{name:n,phone:p,email:e,address:a,date:d,time:t2,notes:no,service:s};}
 function goToBookStep2(){var data=getBookingData();if(!data)return;document.getElementById('bookSummary').innerText=data.service+' - '+data.name+' - '+data.phone+' - '+data.address+' - '+data.date+' '+data.time;showBookStep(8);}
 function backToBookStep1(){showBookStep(7);}
+function sendBookingWhatsApp(){
+  var d=getBookingData();if(!d)return;
+  var text="Hello Get Handyman, I want to book:\n\nService: "+d.service+"\nFull Name: "+d.name+"\nPhone: "+d.phone+"\nEmail: "+d.email+"\nFull Address: "+d.address+"\nDate: "+d.date+"\nTime: "+d.time+"\nNotes: "+(d.notes||"");
+  window.open("https://wa.me/27646000005?text="+encodeURIComponent(text),"_blank");
+}
+function sendBookingEmail(){
+  var d=getBookingData();if(!d)return;
+  var subject="New Booking - "+d.service;
+  var body="Hello Get Handyman,\n\nI want to book:\n\nService: "+d.service+"\nFull Name: "+d.name+"\nPhone: "+d.phone+"\nEmail: "+d.email+"\nFull Address: "+d.address+"\nDate: "+d.date+"\nTime: "+d.time+"\nNotes: "+(d.notes||"");
+  window.location.href="mailto:veerwisskes2@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+}
 function openAskVictor(){document.getElementById('askVictorModal').style.display='block';document.getElementById('askStep2').style.display='none';}
 let askPhotoName="";let askVideoName="";let askPhotoFile=null;let askVideoFile=null;
 function previewAskPhoto(input){var f=input.files&&input.files[0];if(!f)return;askPhotoFile=f;askPhotoName=f.name;var p=document.getElementById('askPhotoPreview');if(p){p.src=URL.createObjectURL(f);p.style.display='block';}var n=document.getElementById('askPhotoName');if(n)n.innerText="Photo: "+f.name+" - Ready, it will be sent.";}
