@@ -506,7 +506,7 @@ const SERVICES=[
 {icon:"🛠️",name:"Install skirting boards - small area",price:"From R350",link:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600",desc:"Install skirting boards - small area"},
 {icon:"🛠️",name:"Fix squeaky door / floor",price:"From R300",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Fix squeaky door / floor"},
 {icon:"🛠️",name:"Fix loose door handle",price:"From R250",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Fix loose door handle"},
-{icon:"🛠️",name:"Fix broken hinge",price:"From R300",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Fix broken hinge"},
+{icon:"🛠️",name:"Fix broken hinge",price:"From R300",link:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",desc:"Fix broken hinge"},
 {icon:"🛠️",name:"Fix gate wheel / track",price:"From R450",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Fix gate wheel / track"},
 {icon:"🛠️",name:"Install gate motor - small",price:"From R1,800",link:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600",desc:"Install gate motor - small"},
 {icon:"🛠️",name:"Install intercom - small",price:"From R1,500",link:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600",desc:"Install intercom - small"},
@@ -632,8 +632,8 @@ const SERVICES=[
 {icon:"🪵",name:"Table / chair repair",price:"From R350",link:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600",desc:"Table repair"},
 {icon:"🪵",name:"Skirting boards",price:"From R95 / m",link:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600",desc:"Skirting"}
 ],photos:[]},
-{id:"From Roofing",icon:"🏠",name:"From Roofing & Waterproofing",img:"https://i.postimg.cc/bv7rGkR6/Roofing-Waterproofing.jpg",desc:"From Roof leaks are #1 problem!",jobs:[
-        {icon:"🏠",name:"From Roof leak repair",price:"From R750",link:"https://images.unsplash.com/photo-1632759145351-1d592919f522?w=600",desc:"From Roof leak"},
+{id:"roofing",icon:"🏠",name:"Roofing & Waterproofing",img:"https://i.postimg.cc/bv7rGkR6/Roofing-Waterproofing.jpg",desc:"From Roof leaks are #1 problem!",jobs:[
+{icon:"🏠",name:"From Roof leak repair",price:"From R750",link:"https://images.unsplash.com/photo-1632759145351-1d592919f522?w=600",desc:"From Roof leak"},
 {icon:"🏠",name:"From Roof waterproofing",price:"From R120 / m²",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"From Roof waterproofing"},
 {icon:"🏠",name:"Gutter cleaning",price:"From R450",link:"https://images.unsplash.com/photo-1600047509358-9dc75507daeb?w=600",desc:"Gutter cleaning"},
 {icon:"🏠",name:"Gutter repair / replace",price:"From R650",link:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600",desc:"Gutter repair"},
@@ -686,13 +686,13 @@ function goToBookStep2(){var data=getBookingData();if(!data)return;document.getE
 function backToBookStep1(){showBookStep(7);}
 function sendBookingWhatsApp(){
   var d=getBookingData();if(!d)return;
-  var text="Hello Get Handyman, I want to book:\n\nService: "+d.service+"\nFull Name: "+d.name+"\nPhone: "+d.phone+"\nEmail: "+d.email+"\nFull Address: "+d.address+"\nDate: "+d.date+"\nTime: "+d.time+"\nNotes: "+(d.notes||"");
+  var text="Hello  Handyman, I want to book:\n\nService: "+d.service+"\nFull Name: "+d.name+"\nPhone: "+d.phone+"\nEmail: "+d.email+"\nFull Address: "+d.address+"\nDate: "+d.date+"\nTime: "+d.time+"\nNotes: "+(d.notes||"");
   window.open("https://wa.me/27646000005?text="+encodeURIComponent(text),"_blank");
 }
 function sendBookingEmail(){
   var d=getBookingData();if(!d)return;
   var subject="New Booking - "+d.service;
-  var body="Hello Get Handyman,\n\nI want to book:\n\nService: "+d.service+"\nFull Name: "+d.name+"\nPhone: "+d.phone+"\nEmail: "+d.email+"\nFull Address: "+d.address+"\nDate: "+d.date+"\nTime: "+d.time+"\nNotes: "+(d.notes||"");
+  var body="Hello  Handyman,\n\nI want to book:\n\nService: "+d.service+"\nFull Name: "+d.name+"\nPhone: "+d.phone+"\nEmail: "+d.email+"\nFull Address: "+d.address+"\nDate: "+d.date+"\nTime: "+d.time+"\nNotes: "+(d.notes||"");
   window.location.href="mailto:veerwisskes2@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
 }
 let currentAskStep=1;
@@ -768,6 +768,7 @@ var w=document.getElementById('fwWant').value.trim();
 if(!n||!p||!a||!w){alert('Please enter Your Name, Phone, Full Address and What you want us to help you with');return;}
 var m="Hello  Handyman, I need help:%0A%0AName: "+n+"%0APhone: "+p+"%0AEmail: "+(e||"")+"%0AFull Address: "+a+"%0AWhat I want: "+w;
 window.open("https://wa.me/27646000005?text="+m,"_blank");
+}
 </script>
 </body>
 </html>
