@@ -587,16 +587,6 @@ const SERVICES=[
 {icon:"🚚",name:"Old furniture removal",price:"From R450",link:"https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600",desc:"Old furniture"},
 {icon:"🚚",name:"Office move",price:"From R2,500",link:"https://images.unsplash.com/photo-1553413077-190dd305871c?w=600",desc:"Office move"}
 ],photos:[]},
-{id:"carwash",icon:"🚗",name:"Car Wash & Detailing",img:"https://i.postimg.cc/4N0gNZP8/Car-Wash-Detailing.jpg",desc:"Car wash at your home.",jobs:[
-{icon:"🚗",name:"Full car wash (at your home)",price:"From R180",link:"https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=600",desc:"Full car wash"},
-{icon:"🚗",name:"Interior + exterior wash",price:"From R250",link:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600",desc:"Interior + exterior"},
-{icon:"🚗",name:"Full car detailing",price:"From R650",link:"https://images.unsplash.com/photo-1605559424843-9e4c228f358a?w=600",desc:"Full detailing"},
-{icon:"🚗",name:"Engine wash",price:"From R250",link:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600",desc:"Engine wash"},
-{icon:"🚗",name:"Headlight restoration",price:"From R350",link:"https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=600",desc:"Headlight"},
-{icon:"🚗",name:"Carpet / seat shampoo",price:"From R450",link:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600",desc:"Carpet shampoo"},
-{icon:"🚗",name:"Polish & wax",price:"From R550",link:"https://images.unsplash.com/photo-1605559424843-9e4c228f358a?w=600",desc:"Polish & wax"},
-{icon:"🚗",name:"Bakkie / SUV wash",price:"From R220",link:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600",desc:"Bakkie wash"}
-],photos:[]}
 ];
 let currentService=null,currentJob=null,currentJobServiceId=null,currentFolderId="";
 function getAllJobsList(){let all=[];SERVICES.forEach(s=>{if(s.id==="alljobs")return;s.jobs.forEach(j=>{all.push({serviceId:s.id,serviceName:s.name,serviceImg:j.link,jobName:j.name,price:j.price,desc:j.desc,icon:j.icon});});});return all;}
