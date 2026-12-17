@@ -46,8 +46,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',Arial,sans-serif}
-html{scroll-behavior:smooth}
-body{background:#f5f6f8;color:#111}
+html{overflow-x:clip}
+body{background:#f5f6f8;color:#111;overflow-x:clip}
 a{text-decoration:none}
 
 /* Navigation */
@@ -187,16 +187,24 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
 .close-menu{background:#FFB800;color:#111;border:none;padding:9px 14px;border-radius:50px;font-weight:800;cursor:pointer;margin-bottom:18px;width:100%}
 
 /* Welcome Modal */
-.welcome-overlay{display:flex;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;align-items:center;justify-content:center;padding:20px}
-.welcome-box{background:#fff;width:100%;max-width:420px;border-radius:20px;overflow:hidden;text-align:center;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:pop .35s ease;padding:30px 24px 24px}
+.welcome-overlay{display:flex;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:2000;align-items:center;justify-content:center;padding:20px}
+.welcome-box{background:#fff;width:100%;max-width:420px;border-radius:22px;overflow:hidden;text-align:center;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.38);animation:pop .35s ease;padding:28px 24px 22px;border-top:5px solid #FFB800}
 @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
-.welcome-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;color:#6b7280;cursor:pointer;line-height:1}
-.welcome-box h2{font-size:23px;line-height:1.2;color:#111}
+.welcome-close{position:absolute;top:12px;right:14px;background:#f3f4f6;border:none;width:30px;height:30px;border-radius:50%;font-size:15px;color:#374151;cursor:pointer;line-height:1;font-weight:700;transition:background .15s ease}
+.welcome-close:hover{background:#e5e7eb;color:#111}
+.welcome-logo{width:92px;height:92px;object-fit:contain;border-radius:50%;display:block;margin:0 auto 12px;background:#fff;border:3px solid #FFB800;padding:5px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.welcome-box h2{font-size:22px;font-weight:800;line-height:1.2;color:#111}
 .welcome-box h2 span{color:#d97706}
-.welcome-box .tagline{font-weight:700;font-size:14px;color:#374151;margin:10px 0 12px}
-.welcome-box .services{color:#4b5563;font-size:14px;line-height:1.8}
-.welcome-box .countdown{font-size:11px;color:#9ca3af;margin-top:12px}
-.welcome-logo{width:104px;height:104px;object-fit:contain;border-radius:50%;display:block;margin:0 auto 10px;background:#fff;border:3px solid #FFB800;padding:5px}
+.welcome-box .tagline{font-weight:700;font-size:14.5px;color:#111;margin:8px 0 6px}
+.welcome-box .welcome-sub{font-size:13px;color:#4b5563;line-height:1.5;margin:0 auto 14px;max-width:340px}
+.welcome-list{list-style:none;text-align:left;background:#f9fafb;border:1px solid #e5e7eb;border-radius:14px;padding:12px 14px;margin:0 0 18px;display:flex;flex-direction:column;gap:8px}
+.welcome-list li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#1f2937;font-weight:600;line-height:1.4}
+.welcome-list .w-icon{flex-shrink:0;font-size:14px}
+.welcome-wa-btn{display:block;width:100%;background:#22C55E;color:#fff;padding:14px 20px;border-radius:50px;font-size:15px;font-weight:800;box-shadow:0 8px 20px rgba(34,197,94,.35);transition:background .15s ease,transform .15s ease}
+.welcome-wa-btn:hover{background:#16a34a;transform:translateY(-1px)}
+.welcome-browse-btn{background:none;border:none;color:#374151;font-weight:700;cursor:pointer;font-size:13.5px;margin-top:12px;display:inline-block}
+.welcome-browse-btn:hover{color:#111;text-decoration:underline}
+.welcome-box .countdown{font-size:11px;color:#9ca3af;margin-top:10px}
 
 /* Corner Photo Prompt Toast */
 .corner-photo-toast{display:none;position:fixed;bottom:20px;left:16px;width:calc(100% - 32px);max-width:320px;background:#111;color:#fff;border:2px solid #FFB800;border-radius:18px;padding:16px 18px;z-index:9996;box-shadow:0 14px 36px rgba(0,0,0,.35);animation:pop .3s ease}
@@ -240,14 +248,21 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
     <button class="welcome-close" onclick="closeWelcome()" aria-label="Close welcome">✕</button>
     <img class="welcome-logo" src="https://i.postimg.cc/HsLgXg1T/gethandyman-logo.png" alt="Get Handyman Logo" onerror="this.style.display='none'">
     <h2>Welcome to <span>GET HANDYMAN</span></h2>
-   
-<p class="tagline">Something broken at home? We fix it today!</p>
-<p class="services">✅ Same-Day Service Available<br> ✅ FREE Quote in 30 Minutes - You Don't Pay to Ask<br> ✅ Clear Labour-Only Pricing - No Hidden Fees<br> ⭐ Rated 4.9 by Local Customers<br></p>
-    <br>
-    <a class="btn btn-green" href="https://wa.me/27646000005?text=Hi%20Get%20Handyman,%20I%20want%20a%20FREE%20Quote"><span style="background:none;border:none;color:#02081d;font-weight:700;cursor:pointer">[ Get a FREE Quote on WhatsApp ]</span></a>
-    <br><br>
-    <button onclick="closeWelcome()" style="background:none;border:none;color:#02081d;font-weight:700;cursor:pointer;font-size:14px;">Continue Browsing →</button>
-    <p class="countdown" id="welcomeCountdown">Closing automatically in 3 seconds...</p>
+    <p class="tagline"><em>Something broken at home? We fix it today!</em></p>
+    <p class="welcome-sub">Fast, honest &amp; neat home repairs in Parklands &amp; across Cape Town.</p>
+
+    <ul class="welcome-list">
+      <li><span class="w-icon">✅</span><span>Same-Day Service Available</span></li>
+      <li><span class="w-icon">✅</span><span>FREE Quote in 30 Minutes - You Don't Pay to Ask</span></li>
+      <li><span class="w-icon">✅</span><span>Clear Labour-Only Pricing - No Hidden Fees</span></li>
+      <li><span class="w-icon">⭐</span><span>Rated 4.9 by Local Customers</span></li>
+    </ul>
+
+    <a class="welcome-wa-btn" href="https://wa.me/27646000005?text=Hi%20Get%20Handyman,%20I%20want%20a%20FREE%20Quote" target="_blank" rel="noopener">
+      [Get a FREE Quote on WhatsApp]
+    </a>
+    <button class="welcome-browse-btn" onclick="closeWelcome()">Continue Browsing →</button>
+    <p class="countdown" id="welcomeCountdown">Closing automatically in 3...</p>
   </div>
 </div>
 
@@ -780,13 +795,23 @@ function closeWelcome(){
 }
 
 let welcomeCount=3;
-let welcomeTimer=setInterval(function(){
-  welcomeCount--;
+function updateWelcomeCountdownText(){
   let el=document.getElementById('welcomeCountdown');
+  if(!el)return;
+  el.innerText="Closing automatically in "+welcomeCount+"...";
+}
+updateWelcomeCountdownText();
+let welcomeTimer=setInterval(function(){
+  if(welcomeCount>0){
+    welcomeCount--;
+    updateWelcomeCountdownText();
+  }
   if(welcomeCount<=0){
-    closeWelcome();
-  }else if(el){
-    el.innerText="Closing automatically in "+welcomeCount+" seconds...";
+    clearInterval(welcomeTimer);
+    welcomeTimer=null;
+    setTimeout(function(){
+      closeWelcome();
+    },300);
   }
 },1000);
 
@@ -799,7 +824,7 @@ function menuGoSection(id){
   document.getElementById('services').style.display='block';
   setTimeout(function(){
     var target=document.getElementById(id);
-    if(target)target.scrollIntoView({behavior:'smooth'});
+    if(target)target.scrollIntoView({behavior:'auto'});
   },100);
 }
 function menuOpenFolder(id){closeMenu();openFolder(id);}
@@ -816,7 +841,7 @@ function goHomePage(){
   renderFolders();
   if(sec)sec.style.display='none';
   if(srv)srv.style.display='block';
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0,0);
 }
 
 // ===== VIDEO BOOKING =====
@@ -1186,7 +1211,7 @@ function openFolder(id){
   }
   document.getElementById('services').style.display='none';
   document.getElementById('folderOpenSection').style.display='block';
-  document.getElementById('folderOpenSection').scrollIntoView({behavior:'smooth'});
+  document.getElementById('folderOpenSection').scrollIntoView({behavior:'auto'});
 }
 
 function backToFolders(){goHomePage();}
