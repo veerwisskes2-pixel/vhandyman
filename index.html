@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Get Handyman - Handyman Services in Parklands, Cape Town | Plumbing, Electrical, Painting</title>
-<meta name="description" content="Get Handyman in Parklands, Cape Town. Plumbing, electrical, painting, carpentry, tiling, cleaning, gardening, roofing, moving & car wash. Book on WhatsApp. Labour Only prices.">
+<title>Get Handyman | Handyman, Plumbing &amp; Painting in Parklands, Cape Town</title>
+<meta name="description" content="Get Handyman in Parklands, Cape Town. Reliable handyman services, plumbing repairs, and interior or exterior painting. Fast WhatsApp quotes. Labour Only prices.">
 <meta name="keywords" content="handyman, handyman near me, handyman Parklands, handyman Cape Town, plumber Parklands, electrician Cape Town, painter Parklands, carpenter Cape Town, tiling, cleaning, gardening, roofing">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="Get Handyman - Parklands, Cape Town">
-<meta property="og:description" content="Plumbing, electrical, painting, carpentry, tiling, cleaning, gardening & more. Book on WhatsApp.">
+<meta property="og:title" content="Get Handyman | Handyman, Plumbing &amp; Painting in Parklands, Cape Town">
+<meta property="og:description" content="Reliable handyman services, plumbing repairs, and interior or exterior painting in Parklands, Table View &amp; Blouberg. Book on WhatsApp.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://www.gethandyman.co.za/">
+<meta property="og:image" content="https://i.postimg.cc/Cxh2STdn/Get-Handyman.png">
 
 <script type="application/ld+json">
 {
@@ -27,6 +29,16 @@
     "postalCode": "7441",
     "addressCountry": "ZA"
   },
+  "url": "https://www.gethandyman.co.za/",
+  "image": "https://i.postimg.cc/Cxh2STdn/Get-Handyman.png",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "07:00",
+      "closes": "18:00"
+    }
+  ],
   "areaServed": "Parklands, Cape Town",
   "priceRange": "R180 - R8500"
 }
@@ -89,7 +101,7 @@ h2{font-size:28px;color:#111}
 /* Service Folders */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .folder{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06);border:1px solid #e5e7eb;display:flex;flex-direction:column}
-.folder img{width:100%;height:155px;object-fit:cover}
+.folder img{width:100%;height:155px;object-fit:cover;background:#e5e7eb}
 .folder-body{padding:16px;display:flex;flex-direction:column;flex:1}
 .folder-body h3{font-size:16px;color:#111}
 .folder-body p{font-size:12px;color:#555;margin:6px 0 14px;flex:1;line-height:1.5}
@@ -98,7 +110,7 @@ h2{font-size:28px;color:#111}
 
 /* Job Rows */
 .job-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;padding:13px 15px;border-radius:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);border:1px solid #e5e7eb}
-.job-row img{width:58px;height:58px;object-fit:cover;border-radius:10px;flex-shrink:0}
+.job-row img{width:58px;height:58px;object-fit:cover;border-radius:10px;flex-shrink:0;background:#e5e7eb}
 .job-row .job-info{flex:1}
 .job-row b{font-size:14px;display:block;color:#111}
 .job-row small{color:#666;font-size:12px}
@@ -148,12 +160,12 @@ footer p{margin-top:14px;font-size:13px;color:#9ca3af}
 .modal-head button{background:#FFB800;color:#111;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800}
 .modal-body{padding:20px}
 .swipe-stage{position:relative;touch-action:pan-y;user-select:none;border-radius:14px;overflow:hidden}
-.job-detail-img{width:100%;height:220px;object-fit:cover;border-radius:14px;display:block}
+.job-detail-img{width:100%;height:220px;object-fit:cover;border-radius:14px;display:block;background:#e5e7eb}
 .swipe-hint-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#FFF3CD;color:#111;border:1px solid #FFB800;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:12px;font-weight:700}
 .swipe-nav-btns{display:flex;gap:6px;align-items:center}
 .swipe-nav-btn{background:#111;color:#FFB800;border:none;border-radius:50%;width:28px;height:28px;font-weight:800;cursor:pointer;font-size:13px;line-height:1}
 .job-detail-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.job-detail-thumbs img{width:100%;height:75px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid #eee}
+.job-detail-thumbs img{width:100%;height:75px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid #eee;background:#e5e7eb}
 .job-detail-thumbs img.active-thumb{border-color:#FFB800}
 .job-detail-meta{margin:12px 0;font-size:13px;color:#4b5563;line-height:1.7}
 
@@ -168,8 +180,8 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
 /* Side Menu */
 .side-menu{position:fixed;top:0;left:-300px;width:280px;height:100%;background:#111;color:#fff;z-index:5000;padding:25px;transition:0.3s;overflow-y:auto}
 .side-menu.open{left:0}
-.side-menu a{display:block;color:#fff;padding:12px;border-radius:10px;font-weight:600;margin-bottom:6px;background:#1f2937;cursor:pointer;font-size:14px}
-.side-menu a:hover{background:#374151}
+.side-menu a.menu-item,.side-menu button.menu-item{display:block;width:100%;text-align:left;border:none;color:#fff;padding:12px;border-radius:10px;font-weight:600;margin-bottom:6px;background:#1f2937;cursor:pointer;font-size:14px}
+.side-menu a.menu-item:hover,.side-menu button.menu-item:hover{background:#374151}
 .menu-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:4999}
 .menu-overlay.show{display:block}
 .close-menu{background:#FFB800;color:#111;border:none;padding:9px 14px;border-radius:50px;font-weight:800;cursor:pointer;margin-bottom:18px;width:100%}
@@ -186,7 +198,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
 .welcome-box .countdown{font-size:11px;color:#9ca3af;margin-top:12px}
 .welcome-logo{width:104px;height:104px;object-fit:contain;border-radius:50%;display:block;margin:0 auto 10px;background:#fff;border:3px solid #FFB800;padding:5px}
 
-/* Corner Photo Prompt Toast (Bottom Left so it never blocks WhatsApp button) */
+/* Corner Photo Prompt Toast */
 .corner-photo-toast{display:none;position:fixed;bottom:20px;left:16px;width:calc(100% - 32px);max-width:320px;background:#111;color:#fff;border:2px solid #FFB800;border-radius:18px;padding:16px 18px;z-index:9996;box-shadow:0 14px 36px rgba(0,0,0,.35);animation:pop .3s ease}
 .corner-photo-toast.show{display:block}
 .corner-photo-toast-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
@@ -234,7 +246,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
     <a class="btn btn-green" href="https://wa.me/27646000005?text=Hi%20Get%20Handyman,%20I%20want%20a%20FREE%20Quote" target="_blank" rel="noopener" style="width:100%;background:#22C55E;font-size:15px;padding:13px;">Get a FREE Quote on WhatsApp</a>
     <br><br>
     <button onclick="closeWelcome()" style="background:none;border:none;color:#2563EB;font-weight:700;cursor:pointer;font-size:14px;">Continue Browsing →</button>
-    <p class="countdown" id="welcomeCountdown">Closing automatically in 4 seconds...</p>
+    <p class="countdown" id="welcomeCountdown">Closing automatically in 3 seconds...</p>
   </div>
 </div>
 
@@ -264,29 +276,29 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   <img src="https://i.postimg.cc/Cxh2STdn/Get-Handyman.png" alt="Get Handyman" style="width:96px;height:96px;object-fit:contain;border-radius:50%;display:block;margin:0 auto 10px;background:#fff;padding:5px;border:3px solid #FFB800;" onerror="this.style.display='none'">
   <h3 style="text-align:center;">GET <span style="color:#FFB800;">HANDYMAN</span></h3>
   <p style="font-size:12px;opacity:.7;text-align:center;margin-bottom:14px;">Parklands • Cape Town • +27 64 600 0005</p>
-  <a onclick="menuGoHome()">🏠 Home</a>
-  <a onclick="menuOpenFolder('alljobs')">📁 All Jobs &amp; Prices</a>
-  <a onclick="menuOpenFolder('plumbing')">🔧 Plumbing</a>
-  <a onclick="menuOpenFolder('painting')">🎨 Painting</a>
-  <a onclick="menuOpenFolder('paving')">🧱 Paving</a>
-  <a onclick="menuOpenFolder('tiling')">🔲 Tiling</a>
-  <a onclick="menuOpenFolder('electricity')">⚡ Electricity</a>
-  <a onclick="menuOpenFolder('ceiling')">⬜ Ceiling</a>
-  <a onclick="menuOpenFolder('cleaning')">🧹 Deep &amp; General Clean</a>
-  <a onclick="menuOpenFolder('general')">🛠️ General Work</a>
-  <a onclick="menuOpenFolder('gardening')">🌿 Gardening</a>
-  <a onclick="menuOpenFolder('carpentry')">🪵 Carpentry</a>
-  <a onclick="menuOpenFolder('roofing')">🏠 Roofing &amp; Waterproofing</a>
-  <a onclick="menuOpenFolder('moving')">🚚 Moving &amp; Rubble</a>
-  <a onclick="menuOpenFolder('carwash')">🚗 Car Wash &amp; Detailing</a>
-  <a onclick="menuGoSection('videos')">🎥 Work Videos</a>
-  <a onclick="menuGoSection('about')">👤 About Us</a>
-  <a onclick="menuGoSection('reviews')">⭐ Reviews</a>
-  <a onclick="menuGoSection('contact')">📍 Contact Us</a>
+  <button type="button" class="menu-item" onclick="menuGoHome()">🏠 Home</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('alljobs')">📁 All Jobs &amp; Prices</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('plumbing')">🔧 Plumbing</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('painting')">🎨 Painting</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('paving')">🧱 Paving</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('tiling')">🔲 Tiling</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('electricity')">⚡ Electricity</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('ceiling')">⬜ Ceiling</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('cleaning')">🧹 Deep &amp; General Clean</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('general')">🛠️ General Work</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('gardening')">🌿 Gardening</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('carpentry')">🪵 Carpentry</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('roofing')">🏠 Roofing &amp; Waterproofing</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('moving')">🚚 Moving &amp; Rubble</button>
+  <button type="button" class="menu-item" onclick="menuOpenFolder('carwash')">🚗 Car Wash &amp; Detailing</button>
+  <button type="button" class="menu-item" onclick="menuGoSection('videos')">🎥 Work Videos</button>
+  <button type="button" class="menu-item" onclick="menuGoSection('about')">👤 About Us</button>
+  <button type="button" class="menu-item" onclick="menuGoSection('reviews')">⭐ Reviews</button>
+  <button type="button" class="menu-item" onclick="menuGoSection('contact')">📍 Contact Us</button>
   <hr style="border:1px solid #262626;margin:14px 0;">
-  <a href="https://wa.me/27646000005" target="_blank" rel="noopener" style="background:#22C55E;">💬 WhatsApp Get Handyman</a>
-  <a href="tel:+27646000005" style="background:#FFB800;color:#111;">📞 Call Get Handyman</a>
-  <a onclick="closeMenu();openAskHandyman();" style="background:#fff;color:#111;">✉️ Request a Custom Quote</a>
+  <a class="menu-item" href="https://wa.me/27646000005" target="_blank" rel="noopener" style="background:#22C55E;">💬 WhatsApp Get Handyman</a>
+  <a class="menu-item" href="tel:+27646000005" style="background:#FFB800;color:#111;">📞 Call Get Handyman</a>
+  <button type="button" class="menu-item" onclick="closeMenu();openAskHandyman();" style="background:#fff;color:#111;">✉️ Request a Custom Quote</button>
 </div>
 
 <div class="hero">
@@ -303,12 +315,12 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   <p id="noResult" style="display:none;max-width:680px;margin:12px auto 0;text-align:center;background:#FFF3CD;border:2px solid #FFB800;border-radius:12px;padding:16px;font-weight:700;color:#111;">
     No exact job found for your search.<br>
     <span style="font-weight:400;">Tell us what you need and we will give you a quote.</span><br>
-    <button onclick="openAskHandyman()" style="background:#111;color:#FFB800;border:none;padding:10px 20px;border-radius:20px;font-weight:700;cursor:pointer;margin-top:10px;font-size:14px;">💬 Ask Get Handyman</button>
+    <button type="button" onclick="openAskHandyman()" style="background:#111;color:#FFB800;border:none;padding:10px 20px;border-radius:20px;font-weight:700;cursor:pointer;margin-top:10px;font-size:14px;">💬 Ask Get Handyman</button>
   </p>
   <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
     <a class="btn btn-green" href="https://wa.me/27646000005?text=Hi%20Get%20Handyman,%20I%20want%20a%20FREE%20Quote" target="_blank" rel="noopener">💬 WhatsApp</a>
     <a class="btn btn-yellow" href="tel:+27646000005">📞 Call Now</a>
-    <button class="btn btn-blue" onclick="openAskHandyman()">✉️ Custom Quote</button>
+    <button type="button" class="btn btn-blue" onclick="openAskHandyman()">✉️ Custom Quote</button>
   </div>
   <div class="stats-row">
     <div class="stat-card"><div class="stat-num">20+</div><div class="stat-label">Jobs Completed</div></div>
@@ -322,7 +334,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
     <img class="message-logo" src="https://i.postimg.cc/Cxh2STdn/Get-Handyman.png" alt="Get Handyman Logo" onerror="this.style.display='none'">
     <h3>Quality Work You Can Count On</h3>
     <p>Every job is handled with care, clear communication, and respect for your home. We arrive on time, keep the workspace tidy, and confirm your quote clearly before starting.</p>
-    <button class="all-prices-btn" onclick="openFolder('alljobs')">💰 View All Jobs &amp; Prices</button>
+    <button type="button" class="all-prices-btn" onclick="openFolder('alljobs')">💰 View All Jobs &amp; Prices</button>
   </div>
 
   <h2>Our Services</h2>
@@ -332,7 +344,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
 </section>
 
 <section id="folderOpenSection" style="display:none;padding-top:0;">
-  <button class="btn btn-outline" onclick="backToFolders()">← Back to All Services</button><br><br>
+  <button type="button" class="btn btn-outline" onclick="backToFolders()">← Back to All Services</button><br><br>
   <h2 id="folderOpenTitle">Service</h2>
   <p class="sub" id="folderOpenDesc"></p>
   <div class="labour-note">⚠️ Note: Listed prices are <strong>LABOUR ONLY</strong>. Materials, replacement parts, and transport are quoted separately before work begins.</div>
@@ -341,8 +353,8 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
     <p id="folderSearchCount" style="font-size:13px;color:#666;margin-top:2px;"></p>
   </div>
   <div id="folderJobsList"></div>
-  <p id="folderNoResult" style="display:none;text-align:center;color:#666;margin-top:15px;">No matching job found — <button onclick="openAskHandyman()" style="background:#FFB800;color:#111;border:none;padding:8px 16px;border-radius:20px;font-weight:700;cursor:pointer;">💬 Ask Get Handyman</button></p>
-  <button class="btn btn-yellow" onclick="backToFolders()" style="width:100%;margin-top:15px;">← Back to All Services</button>
+  <p id="folderNoResult" style="display:none;text-align:center;color:#666;margin-top:15px;">No matching job found — <button type="button" onclick="openAskHandyman()" style="background:#FFB800;color:#111;border:none;padding:8px 16px;border-radius:20px;font-weight:700;cursor:pointer;">💬 Ask Get Handyman</button></p>
+  <button type="button" class="btn btn-yellow" onclick="backToFolders()" style="width:100%;margin-top:15px;">← Back to All Services</button>
 </section>
 
 <section id="videos">
@@ -351,27 +363,27 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   <div class="vid-grid">
     <div class="vid-card">
       <h3>💦 Pressure Washing</h3>
-      <div class="vid-box"><iframe src="https://streamable.com/e/qluw4v" allowfullscreen></iframe></div>
+      <div class="vid-box"><iframe src="https://streamable.com/e/qluw4v" title="Pressure Washing Work Video" allowfullscreen></iframe></div>
       <p><b>Driveways, Patios &amp; Exterior Walls</b><br>Removes built-up dirt, moss, and stains for a clean finish. Labour Only.</p>
-      <div class="vid-btns"><button class="vid-book-btn" onclick="openVideoBook('Pressure Washing')">📅 Book Pressure Washing →</button></div>
+      <div class="vid-btns"><button type="button" class="vid-book-btn" onclick="openVideoBook('Pressure Washing')">📅 Book Pressure Washing →</button></div>
     </div>
     <div class="vid-card">
       <h3>🏊 Pool Paving</h3>
-      <div class="vid-box"><iframe src="https://streamable.com/e/r0q8um" allowfullscreen></iframe></div>
+      <div class="vid-box"><iframe src="https://streamable.com/e/r0q8um" title="Pool Paving Work Video" allowfullscreen></iframe></div>
       <p><b>Pool Surround &amp; Paving Repairs</b><br>Neat paving installation and repairs around swimming pools. Labour Only.</p>
-      <div class="vid-btns"><button class="vid-book-btn" onclick="openVideoBook('Pool Paving')">📅 Book Pool Paving →</button></div>
+      <div class="vid-btns"><button type="button" class="vid-book-btn" onclick="openVideoBook('Pool Paving')">📅 Book Pool Paving →</button></div>
     </div>
     <div class="vid-card">
       <h3>🏠 Ceiling Plastering</h3>
-      <div class="vid-box"><iframe src="https://streamable.com/e/mirt02" allowfullscreen></iframe></div>
+      <div class="vid-box"><iframe src="https://streamable.com/e/mirt02" title="Ceiling Plastering Work Video" allowfullscreen></iframe></div>
       <p><b>Ceiling Repairs &amp; Plastering</b><br>Smooth plastering, ceiling repairs, and neat finishing. Labour Only.</p>
-      <div class="vid-btns"><button class="vid-book-btn" onclick="openVideoBook('Ceiling Plastering')">📅 Book Ceiling Plastering →</button></div>
+      <div class="vid-btns"><button type="button" class="vid-book-btn" onclick="openVideoBook('Ceiling Plastering')">📅 Book Ceiling Plastering →</button></div>
     </div>
     <div class="vid-card">
       <h3>🔧 Plumbing Work</h3>
-      <div class="vid-box"><iframe src="https://streamable.com/e/wt3azz" allowfullscreen></iframe></div>
+      <div class="vid-box"><iframe src="https://streamable.com/e/wt3azz" title="Plumbing Work Video" allowfullscreen></iframe></div>
       <p><b>Water Pipes, Bathrooms &amp; Drainage</b><br>Reliable pipework, installations, and drainage solutions. Labour Only.</p>
-      <div class="vid-btns"><button class="vid-book-btn" onclick="openVideoBook('Plumbing Work')">📅 Book Plumbing Work →</button></div>
+      <div class="vid-btns"><button type="button" class="vid-book-btn" onclick="openVideoBook('Plumbing Work')">📅 Book Plumbing Work →</button></div>
     </div>
   </div>
 </section>
@@ -382,7 +394,27 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
     <p style="text-align:center;margin-top:12px;color:#4b5563;line-height:1.75;max-width:740px;margin-left:auto;margin-right:auto;">
       Based in Parklands, Cape Town, Get Handyman helps homeowners and property managers solve everyday maintenance and repair needs quickly and affordably. We focus on honest pricing, tidy work, and dependable follow-through across Parklands, Table View, Blouberg, and nearby Cape Town areas.
     </p>
-    <p style="text-align:center;margin-top:14px;font-weight:700;color:#111;font-size:14px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px;text-align:left;">
+      <div style="background:#f9fafb;padding:16px;border-radius:12px;border:1px solid #e5e7eb;">
+        <h3 style="font-size:16px;color:#111;margin-bottom:6px;">🔧 Plumbing Services</h3>
+        <p style="font-size:13px;color:#4b5563;line-height:1.6;">
+          From leaking taps, burst pipes, and blocked toilets to sink unblocking, drain cleaning, and geyser repairs, our plumbing team delivers fast, neat solutions across Parklands, Table View, and Blouberg.
+        </p>
+      </div>
+      <div style="background:#f9fafb;padding:16px;border-radius:12px;border:1px solid #e5e7eb;">
+        <h3 style="font-size:16px;color:#111;margin-bottom:6px;">🎨 Painting Services</h3>
+        <p style="font-size:13px;color:#4b5563;line-height:1.6;">
+          We handle interior and exterior house painting, single rooms, boundary walls, ceilings, doors, and roof coatings with clean prep work and lasting finishes throughout Cape Town.
+        </p>
+      </div>
+      <div style="background:#f9fafb;padding:16px;border-radius:12px;border:1px solid #e5e7eb;">
+        <h3 style="font-size:16px;color:#111;margin-bottom:6px;">🛠️ General Handyman</h3>
+        <p style="font-size:13px;color:#4b5563;line-height:1.6;">
+          Need tiling, ceiling repairs, electrical fault finding, paving, or door lock fixes? Get reliable same-day handyman support with clear labour-only pricing.
+        </p>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:16px;font-weight:700;color:#111;font-size:14px;">
       ✅ Prompt Response &nbsp;•&nbsp; ✅ Fair Labour Pricing &nbsp;•&nbsp; ✅ Tidy Workmanship &nbsp;•&nbsp; ✅ Cape Town Wide
     </p>
     <p style="text-align:center;margin-top:12px;color:#6b7280;font-size:13px;">
@@ -454,7 +486,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
     <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
       <a class="btn btn-green" href="https://wa.me/27646000005" target="_blank" rel="noopener">💬 WhatsApp</a>
       <a class="btn btn-yellow" href="tel:+27646000005">📞 Call Now</a>
-      <button class="btn btn-blue" onclick="openAskHandyman()">✉️ Custom Quote</button>
+      <button type="button" class="btn btn-blue" onclick="openAskHandyman()">✉️ Custom Quote</button>
     </div>
   </div>
 </section>
@@ -485,25 +517,25 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
 <!-- Video Booking Modal -->
 <div id="videoBookModal" class="vid-modal">
   <div class="vid-modal-box">
-    <button class="vid-modal-close" onclick="closeVideoBook()">✕</button>
+    <button type="button" class="vid-modal-close" onclick="closeVideoBook()">✕</button>
     <h3 id="videoBookTitle" style="margin-bottom:4px;">📅 Book</h3>
     <p id="videoBookStepLabel" style="text-align:center;color:#666;margin:0 0 12px;font-size:13px;">Step 1 of 2</p>
     <div id="videoStep1">
       <label>Step 1: Phone Number</label>
       <input id="videoPhone" placeholder="e.g. 064 600 0005">
-      <button onclick="videoNext1()" style="background:#FFB800;color:#111;border:none;padding:13px;width:100%;border-radius:30px;font-weight:700;cursor:pointer;">CONTINUE →</button>
+      <button type="button" onclick="videoNext1()" style="background:#FFB800;color:#111;border:none;padding:13px;width:100%;border-radius:30px;font-weight:700;cursor:pointer;">CONTINUE →</button>
     </div>
     <div id="videoStep2" style="display:none;">
       <label>Step 2: Full Address</label>
       <input id="videoFullAddress" placeholder="e.g. 84 Parklands Main Rd, Parklands, Cape Town, 7441">
-      <button onclick="videoNext2()" style="background:#FFB800;color:#111;border:none;padding:13px;width:100%;border-radius:30px;font-weight:700;cursor:pointer;">CONTINUE →</button>
-      <button onclick="videoBack1()" style="background:none;border:none;color:#666;width:100%;padding:10px;cursor:pointer;">← Back</button>
+      <button type="button" onclick="videoNext2()" style="background:#FFB800;color:#111;border:none;padding:13px;width:100%;border-radius:30px;font-weight:700;cursor:pointer;">CONTINUE →</button>
+      <button type="button" onclick="videoBack1()" style="background:none;border:none;color:#666;width:100%;padding:10px;cursor:pointer;">← Back</button>
     </div>
     <div id="videoStep3" style="display:none;">
       <p id="videoSummary" style="background:#FFF3CD;padding:12px;border-radius:10px;text-align:center;font-weight:700;font-size:13px;margin-bottom:10px;"></p>
-      <button onclick="videoWhatsApp()" style="background:#22C55E;color:#fff;border:none;padding:13px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">💬 SEND via WhatsApp</button>
-      <button onclick="videoEmail()" style="background:#111;color:#fff;border:none;padding:13px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">✉️ SEND via Email</button>
-      <button onclick="videoBack2()" style="background:none;border:none;color:#666;width:100%;padding:10px;cursor:pointer;">← Back</button>
+      <button type="button" onclick="videoWhatsApp()" style="background:#22C55E;color:#fff;border:none;padding:13px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">💬 SEND via WhatsApp</button>
+      <button type="button" onclick="videoEmail()" style="background:#111;color:#fff;border:none;padding:13px;width:100%;border-radius:30px;font-weight:700;margin:6px 0;cursor:pointer;">✉️ SEND via Email</button>
+      <button type="button" onclick="videoBack2()" style="background:none;border:none;color:#666;width:100%;padding:10px;cursor:pointer;">← Back</button>
     </div>
     <div id="videoThankYouBox" class="thank-you-box">
       <h4>🎉 Thank You for Booking with Get Handyman!</h4>
@@ -518,11 +550,11 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   <div class="modal-box">
     <div class="modal-head">
       <h3 id="jobDetailTitle">Job</h3>
-      <button onclick="closeModal('jobDetailModal')">✕</button>
+      <button type="button" onclick="closeModal('jobDetailModal')">✕</button>
     </div>
     <div class="modal-body">
       <div class="swipe-stage" id="jobSwipeStage">
-        <img id="jobDetailImg" class="job-detail-img" src="" alt="Job preview">
+        <img id="jobDetailImg" class="job-detail-img" src="" alt="Job preview" onerror="handleImageFallback(this)">
       </div>
       <div class="swipe-hint-bar">
         <span>👉 Swipe or tap arrows for photos • <b id="jobPhotoCounter">1 / 3</b></span>
@@ -540,8 +572,8 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
         <span id="jobDetailDesc"></span><br><br>
         <b>Note:</b> Listed prices cover labour only. Materials, replacement parts, and transport are not included.
       </div>
-      <button class="btn btn-dark" onclick="openBookFromJobDetail()" style="width:100%;">BOOK NOW →</button><br><br>
-      <button class="btn btn-outline" onclick="closeModal('jobDetailModal')" style="width:100%;">Close</button>
+      <button type="button" class="btn btn-dark" onclick="openBookFromJobDetail()" style="width:100%;">BOOK NOW →</button><br><br>
+      <button type="button" class="btn btn-outline" onclick="closeModal('jobDetailModal')" style="width:100%;">Close</button>
     </div>
   </div>
 </div>
@@ -551,7 +583,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   <div class="modal-box">
     <div class="modal-head">
       <h3 id="bookTitle">Book Now</h3>
-      <button onclick="closeModal('bookModal')">✕</button>
+      <button type="button" onclick="closeModal('bookModal')">✕</button>
     </div>
     <div class="modal-body">
       <p id="bookProgress" style="text-align:center;font-weight:700;color:#555;margin-bottom:10px;">Step 1 of 8</p>
@@ -560,59 +592,59 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
         <select id="jobSelect"></select>
         <label>Full Name:</label>
         <input type="text" id="custName" placeholder="Enter your full name">
-        <button class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
-        <button class="btn btn-outline" onclick="closeModal('bookModal')" style="width:100%;">CLOSE</button>
+        <button type="button" class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="closeModal('bookModal')" style="width:100%;">CLOSE</button>
       </div>
       <div id="bookStep2" class="step-box">
         <p style="margin-bottom:8px;"><b>Step 2:</b> Phone Number</p>
         <label>Phone:</label>
         <input type="tel" id="custPhone" placeholder="Enter your phone number">
-        <button class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
-        <button class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button>
+        <button type="button" class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button>
       </div>
       <div id="bookStep3" class="step-box">
         <p style="margin-bottom:8px;"><b>Step 3:</b> Email Address</p>
         <label>Email:</label>
         <input type="email" id="custEmail" placeholder="Enter your email address">
-        <button class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
-        <button class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button>
+        <button type="button" class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button>
       </div>
       <div id="bookStep4" class="step-box">
         <p style="margin-bottom:8px;"><b>Step 4:</b> Full Address</p>
         <label>Full Address:</label>
         <textarea id="custAddress" placeholder="e.g. 84 Parklands Main Rd, Parklands, Cape Town" rows="2"></textarea>
-        <button class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
-        <button class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button>
+        <button type="button" class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button>
       </div>
       <div id="bookStep5" class="step-box">
         <p style="margin-bottom:8px;"><b>Step 5:</b> Preferred Date</p>
         <label>Date:</label>
         <input type="date" id="custDate">
-        <button class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
-        <button class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button>
+        <button type="button" class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button>
       </div>
       <div id="bookStep6" class="step-box">
         <p style="margin-bottom:8px;"><b>Step 6:</b> Preferred Time</p>
         <label>Time:</label>
         <input type="time" id="custTime">
-        <button class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
-        <button class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button>
+        <button type="button" class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button>
       </div>
       <div id="bookStep7" class="step-box">
         <p style="margin-bottom:8px;"><b>Step 7:</b> Extra Notes</p>
         <label>Notes:</label>
         <textarea id="custNotes" placeholder="e.g. Gate code, access instructions..." rows="3"></textarea>
-        <button class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
-        <button class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button>
+        <button type="button" class="btn btn-yellow" onclick="nextBookStep()" style="width:100%;">CONTINUE</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button>
       </div>
       <div id="bookStep8" class="step-box">
         <p style="text-align:center;">Booking summary:</p>
         <p id="bookSummary" style="text-align:center;font-weight:700;background:#FFF3CD;padding:12px;border-radius:12px;margin:10px 0;font-size:13px;"></p>
         <p style="margin-bottom:8px;"><b>Step 8:</b> Choose how to send:</p>
-        <button class="btn btn-green" onclick="sendBookingWhatsApp()" style="width:100%;margin-bottom:10px;">SEND via WhatsApp</button>
-        <button class="btn btn-dark" onclick="sendBookingEmail()" style="width:100%;">SEND via Email</button><br><br>
-        <button class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button><br><br>
-        <button class="btn btn-outline" onclick="closeModal('bookModal')" style="width:100%;">CLOSE</button>
+        <button type="button" class="btn btn-green" onclick="sendBookingWhatsApp()" style="width:100%;margin-bottom:10px;">SEND via WhatsApp</button>
+        <button type="button" class="btn btn-dark" onclick="sendBookingEmail()" style="width:100%;">SEND via Email</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="prevBookStep()" style="width:100%;">BACK</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="closeModal('bookModal')" style="width:100%;">CLOSE</button>
       </div>
       <div id="bookingThankYouBox" class="thank-you-box">
         <h4 id="bookingThankYouTitle">🎉 Thank You for Booking with Get Handyman!</h4>
@@ -628,7 +660,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   <div class="modal-box">
     <div class="modal-head">
       <h3>💬 Ask Get Handyman</h3>
-      <button onclick="closeModal('askHandymanModal')">✕</button>
+      <button type="button" onclick="closeModal('askHandymanModal')">✕</button>
     </div>
     <div class="modal-body">
       <p style="text-align:center;color:#555;margin-bottom:12px;font-size:13px;">Need a job that isn't listed? Share your details and what needs fixing.</p>
@@ -637,50 +669,58 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
         <p style="margin-bottom:8px;"><b>Step 1:</b> Full Name</p>
         <label>Your Full Name:</label>
         <input type="text" id="askName" placeholder="Enter your full name">
-        <button class="btn btn-yellow" onclick="nextAskStep()" style="width:100%;">CONTINUE →</button>
+        <button type="button" class="btn btn-yellow" onclick="nextAskStep()" style="width:100%;">CONTINUE →</button>
       </div>
       <div id="askStep2" class="step-box">
         <p style="margin-bottom:8px;"><b>Step 2:</b> Phone</p>
         <label>Phone:</label>
         <input type="tel" id="askPhone" placeholder="Enter your phone number">
-        <button class="btn btn-yellow" onclick="nextAskStep()" style="width:100%;">CONTINUE →</button><br><br>
-        <button class="btn btn-outline" onclick="prevAskStep()" style="width:100%;">← BACK</button>
+        <button type="button" class="btn btn-yellow" onclick="nextAskStep()" style="width:100%;">CONTINUE →</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="prevAskStep()" style="width:100%;">← BACK</button>
       </div>
       <div id="askStep3" class="step-box">
         <p style="margin-bottom:8px;"><b>Step 3:</b> Email</p>
         <label>Email:</label>
         <input type="email" id="askEmail" placeholder="Enter your email address">
-        <button class="btn btn-yellow" onclick="nextAskStep()" style="width:100%;">CONTINUE →</button><br><br>
-        <button class="btn btn-outline" onclick="prevAskStep()" style="width:100%;">← BACK</button>
+        <button type="button" class="btn btn-yellow" onclick="nextAskStep()" style="width:100%;">CONTINUE →</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="prevAskStep()" style="width:100%;">← BACK</button>
       </div>
       <div id="askStep4" class="step-box">
         <p style="margin-bottom:8px;"><b>Step 4:</b> Full Address</p>
         <label>Full Address:</label>
         <input type="text" id="askFullAddress" placeholder="e.g. 84 Parklands Main Rd, Parklands, Cape Town, 7441">
-        <button class="btn btn-yellow" onclick="nextAskStep()" style="width:100%;">CONTINUE →</button><br><br>
-        <button class="btn btn-outline" onclick="prevAskStep()" style="width:100%;">← BACK</button>
+        <button type="button" class="btn btn-yellow" onclick="nextAskStep()" style="width:100%;">CONTINUE →</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="prevAskStep()" style="width:100%;">← BACK</button>
       </div>
       <div id="askStep5" class="step-box">
         <p style="margin-bottom:8px;"><b>Step 5:</b> What do you need?</p>
         <label>Describe the job:</label>
         <textarea id="askWant" placeholder="Tell us what needs fixing..." rows="3"></textarea>
-        <button class="btn btn-yellow" onclick="nextAskStep()" style="width:100%;">CONTINUE →</button><br><br>
-        <button class="btn btn-outline" onclick="prevAskStep()" style="width:100%;">← BACK</button>
+        <button type="button" class="btn btn-yellow" onclick="nextAskStep()" style="width:100%;">CONTINUE →</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="prevAskStep()" style="width:100%;">← BACK</button>
       </div>
       <div id="askStep6" class="step-box">
         <p style="text-align:center;">Summary:</p>
         <p id="askSummary" style="text-align:center;font-weight:700;background:#FFF3CD;padding:12px;border-radius:12px;margin:10px 0;font-size:13px;"></p>
         <p style="margin-bottom:8px;"><b>Choose how to send:</b></p>
-        <button class="btn btn-green" onclick="sendAskWhatsApp()" style="width:100%;margin-bottom:10px;">SEND via WhatsApp</button>
-        <button class="btn btn-dark" onclick="sendAskEmail()" style="width:100%;">SEND via Email</button><br><br>
-        <button class="btn btn-outline" onclick="prevAskStep()" style="width:100%;">← BACK</button><br><br>
-        <button class="btn btn-outline" onclick="closeModal('askHandymanModal')" style="width:100%;">CLOSE</button>
+        <button type="button" class="btn btn-green" onclick="sendAskWhatsApp()" style="width:100%;margin-bottom:10px;">SEND via WhatsApp</button>
+        <button type="button" class="btn btn-dark" onclick="sendAskEmail()" style="width:100%;">SEND via Email</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="prevAskStep()" style="width:100%;">← BACK</button><br><br>
+        <button type="button" class="btn btn-outline" onclick="closeModal('askHandymanModal')" style="width:100%;">CLOSE</button>
       </div>
     </div>
   </div>
 </div>
 
 <script>
+// ===== IMAGE FALLBACK HELPER =====
+var FALLBACK_IMG = "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600";
+function handleImageFallback(imgEl){
+  if(!imgEl || imgEl.dataset.fallbackApplied)return;
+  imgEl.dataset.fallbackApplied="1";
+  imgEl.src=FALLBACK_IMG;
+}
+
 // ===== WELCOME + CORNER PHOTO PROMPT + MENU =====
 var QUICK_FIX_SHOW_MS = 15000;
 var QUICK_FIX_HIDE_MS = 80000;
@@ -732,17 +772,21 @@ function startQuickFixCycle(){
 }
 
 function closeWelcome(){
+  if(welcomeTimer){clearInterval(welcomeTimer);welcomeTimer=null;}
   var wp=document.getElementById('welcomePopup');
   if(wp)wp.style.display='none';
   startQuickFixCycle();
 }
 
-let welcomeCount=4;
+let welcomeCount=3;
 let welcomeTimer=setInterval(function(){
-  let el=document.getElementById('welcomeCountdown');
-  if(el){el.innerText="Closing automatically in "+Math.max(0,welcomeCount)+" seconds...";}
   welcomeCount--;
-  if(welcomeCount<0){clearInterval(welcomeTimer);closeWelcome();}
+  let el=document.getElementById('welcomeCountdown');
+  if(welcomeCount<=0){
+    closeWelcome();
+  }else if(el){
+    el.innerText="Closing automatically in "+welcomeCount+" seconds...";
+  }
 },1000);
 
 function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('menuOverlay').classList.add('show');}
@@ -762,6 +806,13 @@ function menuOpenFolder(id){closeMenu();openFolder(id);}
 function goHomePage(){
   var sec=document.getElementById('folderOpenSection');
   var srv=document.getElementById('services');
+  var sInput=document.getElementById('searchInput');
+  var sTop=document.getElementById('searchTopResults');
+  var noRes=document.getElementById('noResult');
+  if(sInput)sInput.value='';
+  if(sTop)sTop.innerHTML='';
+  if(noRes)noRes.style.display='none';
+  renderFolders();
   if(sec)sec.style.display='none';
   if(srv)srv.style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
@@ -818,16 +869,16 @@ function videoWhatsApp(){
   var ph=videoVal('videoPhone');var ad=videoVal('videoFullAddress');
   if(!ph||!ad){alert('Please fill in Phone and Address');return;}
   showVideoThankYou();
-  var msg='Hello Get Handyman, I want to book:%0A%0AService: '+encodeURIComponent(videoService)+'%0APhone: '+encodeURIComponent(ph)+'%0AFull Address: '+encodeURIComponent(ad);
-  window.open('https://wa.me/27646000005?text='+msg,'_blank','noopener,noreferrer');
+  var msg='Hello Get Handyman, I want to book:\n\nService: '+videoService+'\nPhone: '+ph+'\nFull Address: '+ad;
+  window.open('https://wa.me/27646000005?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
 }
 function videoEmail(){
   var ph=videoVal('videoPhone');var ad=videoVal('videoFullAddress');
   if(!ph||!ad){alert('Please fill in Phone and Address');return;}
   showVideoThankYou();
   var subject='New Booking - '+videoService;
-  var body='Hello Get Handyman,%0A%0AI want to book:%0A%0AService: '+videoService+'%0APhone: '+ph+'%0AFull Address: '+ad;
-  window.location.href='mailto:veerwisskes2@gmail.com?subject='+encodeURIComponent(subject)+'&body='+body;
+  var body='Hello Get Handyman,\n\nI want to book:\n\nService: '+videoService+'\nPhone: '+ph+'\nFull Address: '+ad;
+  window.location.href='mailto:veerwisskes2@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }
 
 // ===== SERVICES DATA =====
@@ -1051,7 +1102,7 @@ function getAllJobsList(){
 function renderFolders(list){
   let data=(list||SERVICES);
   document.getElementById('folders').innerHTML=data.map(s=>{
-    return `<div class="folder"><img src="${s.img}" alt="${s.name}"><div class="folder-body"><h3>${s.icon} ${s.name}</h3><p>${s.jobs.length} Jobs • ${s.desc}</p><button class="open-btn" onclick="openFolder('${s.id}')">Open Service</button></div></div>`;
+    return `<div class="folder"><img src="${s.img}" alt="${s.name}" onerror="handleImageFallback(this)"><div class="folder-body"><h3>${s.icon} ${s.name}</h3><p>${s.jobs.length} Jobs • ${s.desc}</p><button type="button" class="open-btn" onclick="openFolder('${s.id}')">Open Service</button></div></div>`;
   }).join('');
 }
 
@@ -1077,7 +1128,7 @@ function searchJobs(q){
     else{
       top.innerHTML='<p style="font-weight:700;margin:8px 0;color:#fff;">✅ '+matched.length+' job(s) found:</p>'+matched.slice(0,15).map(item=>{
         let realIdx=allJobs.findIndex(a=>a.serviceId===item.serviceId&&a.jobName===item.jobName);
-        return '<div class="job-row"><img src="'+item.serviceImg+'" alt="'+item.jobName+'"><div class="job-info"><b>'+item.icon+' '+item.serviceName+' - '+item.jobName+'</b><small>'+item.desc+'</small></div><div class="job-actions"><span class="price">'+item.price+' <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button class="mini mini-view" onclick="openJobDetailAll('+realIdx+')">👁️ View</button><button class="mini mini-book" onclick="openBookJobAll('+realIdx+')">BOOK NOW →</button></div></div></div>';
+        return '<div class="job-row"><img src="'+item.serviceImg+'" alt="'+item.jobName+'" onerror="handleImageFallback(this)"><div class="job-info"><b>'+item.icon+' '+item.serviceName+' - '+item.jobName+'</b><small>'+item.desc+'</small></div><div class="job-actions"><span class="price">'+item.price+' <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button type="button" class="mini mini-view" onclick="openJobDetailAll('+realIdx+')">👁️ View</button><button type="button" class="mini mini-book" onclick="openBookJobAll('+realIdx+')">BOOK NOW →</button></div></div></div>';
       }).join('');
     }
   }
@@ -1088,7 +1139,7 @@ function renderAllJobsList(list){
   let allJobs=getAllJobsList();
   document.getElementById('folderJobsList').innerHTML=list.map(item=>{
     let realIdx=allJobs.findIndex(a=>a.serviceId===item.serviceId&&a.jobName===item.jobName);
-    return `<div class="job-row"><img src="${item.serviceImg}" alt="${item.jobName}"><div class="job-info"><b>${item.icon} ${item.serviceName} - ${item.jobName}</b><small>${item.desc}</small></div><div class="job-actions"><span class="price">${item.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button class="mini mini-view" onclick="openJobDetailAll(${realIdx})">👁️ View</button><button class="mini mini-book" onclick="openBookJobAll(${realIdx})">BOOK NOW →</button></div></div></div>`;
+    return `<div class="job-row"><img src="${item.serviceImg}" alt="${item.jobName}" onerror="handleImageFallback(this)"><div class="job-info"><b>${item.icon} ${item.serviceName} - ${item.jobName}</b><small>${item.desc}</small></div><div class="job-actions"><span class="price">${item.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button type="button" class="mini mini-view" onclick="openJobDetailAll(${realIdx})">👁️ View</button><button type="button" class="mini mini-book" onclick="openBookJobAll(${realIdx})">BOOK NOW →</button></div></div></div>`;
   }).join('');
   document.getElementById('folderNoResult').style.display=list.length===0?'block':'none';
   let c=document.getElementById('folderSearchCount');if(c)c.innerText=list.length+" jobs shown";
@@ -1106,7 +1157,7 @@ function filterFolderJobs(q){
     let jobs=!q?s.jobs:s.jobs.filter(j=>j.name.toLowerCase().includes(q)||j.desc.toLowerCase().includes(q));
     document.getElementById('folderJobsList').innerHTML=jobs.map(j=>{
       let ri=s.jobs.findIndex(x=>x.name===j.name);
-      return `<div class="job-row"><img src="${j.link}" alt="${j.name}"><div class="job-info"><b>${j.icon} ${s.name} - ${j.name}</b><small>${j.desc}</small></div><div class="job-actions"><span class="price">${j.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button class="mini mini-view" onclick="openJobDetail('${s.id}',${ri})">👁️ View</button><button class="mini mini-book" onclick="openBookJob('${s.id}',${ri})">BOOK NOW →</button></div></div></div>`;
+      return `<div class="job-row"><img src="${j.link}" alt="${j.name}" onerror="handleImageFallback(this)"><div class="job-info"><b>${j.icon} ${s.name} - ${j.name}</b><small>${j.desc}</small></div><div class="job-actions"><span class="price">${j.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button type="button" class="mini mini-view" onclick="openJobDetail('${s.id}',${ri})">👁️ View</button><button type="button" class="mini mini-book" onclick="openBookJob('${s.id}',${ri})">BOOK NOW →</button></div></div></div>`;
     }).join('');
     document.getElementById('folderNoResult').style.display=jobs.length===0?'block':'none';
     let c=document.getElementById('folderSearchCount');if(c)c.innerText=jobs.length+" jobs shown";
@@ -1129,7 +1180,7 @@ function openFolder(id){
     if(!currentService)return;
     document.getElementById('folderOpenTitle').innerText=currentService.name+" ("+currentService.jobs.length+" Jobs)";
     document.getElementById('folderOpenDesc').innerText=currentService.desc;
-    document.getElementById('folderJobsList').innerHTML=currentService.jobs.map((j,idx)=>`<div class="job-row"><img src="${j.link}" alt="${j.name}"><div class="job-info"><b>${j.icon} ${currentService.name} - ${j.name}</b><small>${j.desc}</small></div><div class="job-actions"><span class="price">${j.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button class="mini mini-view" onclick="openJobDetail('${currentService.id}',${idx})">👁️ View</button><button class="mini mini-book" onclick="openBookJob('${currentService.id}',${idx})">BOOK NOW →</button></div></div></div>`).join('');
+    document.getElementById('folderJobsList').innerHTML=currentService.jobs.map((j,idx)=>`<div class="job-row"><img src="${j.link}" alt="${j.name}" onerror="handleImageFallback(this)"><div class="job-info"><b>${j.icon} ${currentService.name} - ${j.name}</b><small>${j.desc}</small></div><div class="job-actions"><span class="price">${j.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button type="button" class="mini mini-view" onclick="openJobDetail('${currentService.id}',${idx})">👁️ View</button><button type="button" class="mini mini-book" onclick="openBookJob('${currentService.id}',${idx})">BOOK NOW →</button></div></div></div>`).join('');
     let c=document.getElementById('folderSearchCount');if(c)c.innerText=currentService.jobs.length+" jobs shown";
   }
   document.getElementById('services').style.display='none';
@@ -1143,7 +1194,10 @@ function setJobPhotoIndex(idx){
   if(!currentPhotoList.length)return;
   currentPhotoIndex=(idx+currentPhotoList.length)%currentPhotoList.length;
   let mainImg=document.getElementById('jobDetailImg');
-  if(mainImg)mainImg.src=currentPhotoList[currentPhotoIndex];
+  if(mainImg){
+    delete mainImg.dataset.fallbackApplied;
+    mainImg.src=currentPhotoList[currentPhotoIndex];
+  }
   let counter=document.getElementById('jobPhotoCounter');
   if(counter)counter.innerText=(currentPhotoIndex+1)+" / "+currentPhotoList.length;
   let thumbs=document.querySelectorAll('#jobDetailThumbs img');
@@ -1159,7 +1213,7 @@ function renderJobThumbs(service, mainLink){
   while(currentPhotoList.length<3)currentPhotoList.push(baseList[currentPhotoList.length%baseList.length]);
   currentPhotoIndex=0;
   if(thumbsEl){
-    thumbsEl.innerHTML=currentPhotoList.map((u,i)=>`<img src="${u}" alt="Preview ${i+1}" class="${i===0?'active-thumb':''}" onclick="setJobPhotoIndex(${i})">`).join('');
+    thumbsEl.innerHTML=currentPhotoList.map((u,i)=>`<img src="${u}" alt="Preview ${i+1}" class="${i===0?'active-thumb':''}" onclick="setJobPhotoIndex(${i})" onerror="handleImageFallback(this)">`).join('');
   }
   setJobPhotoIndex(0);
 }
@@ -1184,7 +1238,6 @@ function openJobDetailAll(idx){
   currentJobServiceId=item.serviceId;
   document.getElementById('jobDetailTitle').innerText=item.serviceName+" - "+item.jobName;
   document.getElementById('jobDetailName').innerText=item.icon+" "+item.serviceName+" - "+item.jobName;
-  document.getElementById('jobDetailImg').src=item.serviceImg;
   renderJobThumbs(currentService,item.serviceImg);
   document.getElementById('jobDetailPrice').innerText=item.price;
   document.getElementById('jobDetailCat').innerText=item.serviceName;
@@ -1195,11 +1248,11 @@ function openJobDetailAll(idx){
 
 function openJobDetail(serviceId,idx){
   currentService=SERVICES.find(s=>s.id===serviceId);
-  currentJob=currentService.jobs[idx];
+  currentJob=currentService&&currentService.jobs?currentService.jobs[idx]:null;
+  if(!currentService||!currentJob)return;
   currentJobServiceId=serviceId;
   document.getElementById('jobDetailTitle').innerText=currentService.name+" - "+currentJob.name;
   document.getElementById('jobDetailName').innerText=currentJob.icon+" "+currentService.name+" - "+currentJob.name;
-  document.getElementById('jobDetailImg').src=currentJob.link;
   renderJobThumbs(currentService,currentJob.link);
   document.getElementById('jobDetailPrice').innerText=currentJob.price;
   document.getElementById('jobDetailCat').innerText=currentService.name;
@@ -1208,9 +1261,17 @@ function openJobDetail(serviceId,idx){
   document.getElementById('jobDetailModal').style.display='block';
 }
 
-function openBookJobAll(idx){let all=getAllJobsList();let item=all[idx];if(!item)return;currentService=SERVICES.find(s=>s.id===item.serviceId);let ji=currentService.jobs.findIndex(j=>j.name===item.jobName);openBook(item.serviceId,ji);}
-function openBookJob(serviceId,idx){currentService=SERVICES.find(s=>s.id===serviceId);currentJob=currentService.jobs[idx];openBook(serviceId,idx);}
-function openBookFromJobDetail(){closeModal('jobDetailModal');let sid=currentJobServiceId||currentService.id;let ji=SERVICES.find(s=>s.id===sid).jobs.findIndex(j=>j.name===currentJob.name);openBook(sid,ji);}
+function openBookJobAll(idx){let all=getAllJobsList();let item=all[idx];if(!item)return;currentService=SERVICES.find(s=>s.id===item.serviceId);if(!currentService)return;let ji=currentService.jobs.findIndex(j=>j.name===item.jobName);openBook(item.serviceId,ji>=0?ji:0);}
+function openBookJob(serviceId,idx){currentService=SERVICES.find(s=>s.id===serviceId);if(!currentService||!currentService.jobs[idx])return;currentJob=currentService.jobs[idx];openBook(serviceId,idx);}
+function openBookFromJobDetail(){
+  if(!currentService||!currentJob)return;
+  closeModal('jobDetailModal');
+  let sid=currentJobServiceId||currentService.id;
+  let srv=SERVICES.find(s=>s.id===sid);
+  if(!srv)return;
+  let ji=srv.jobs.findIndex(j=>j.name===currentJob.name);
+  openBook(sid,ji>=0?ji:0);
+}
 
 // ===== BOOKING FLOW =====
 let currentBookStep=1;
@@ -1256,7 +1317,9 @@ function nextBookStep(){
 }
 function prevBookStep(){if(currentBookStep>1)showBookStep(currentBookStep-1);}
 function openBook(id,preselectIdx){
-  currentService=SERVICES.find(s=>s.id===id);hideBookingThankYou();
+  currentService=SERVICES.find(s=>s.id===id);
+  if(!currentService)return;
+  hideBookingThankYou();
   document.getElementById('bookTitle').innerText='Book: '+currentService.name;
   document.getElementById('jobSelect').innerHTML=currentService.jobs.map((j,i)=>`<option ${i===(preselectIdx||0)?'selected':''}>${j.name} - ${j.price} (Labour Only)</option>`).join('');
   showBookStep(1);document.getElementById('bookModal').style.display='block';
