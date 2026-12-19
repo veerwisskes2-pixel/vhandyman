@@ -262,7 +262,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
       Get a FREE Quote on WhatsApp
     </a>
     <button class="welcome-browse-btn" onclick="closeWelcome()">Continue Browsing →</button>
-    <p class="countdown" id="welcomeCountdown">Closing automatically in 8...</p>
+    <p class="countdown" id="welcomeCountdown">Closing automatically in 5...</p>
   </div>
 </div>
 
@@ -738,8 +738,8 @@ function handleImageFallback(imgEl){
 }
 
 // ===== WELCOME + CORNER PHOTO PROMPT + MENU =====
-var QUICK_FIX_SHOW_MS = 15000;
-var QUICK_FIX_HIDE_MS = 80000;
+var QUICK_FIX_SHOW_MS = 6000;  // Ikhale 6 seconds
+var QUICK_FIX_HIDE_MS = 12000; // Ibwerenso patatha 12 seconds
 var quickFixCycleStarted = false;
 var quickFixStopped = false;
 var quickFixShowTimer = null;
@@ -784,7 +784,10 @@ function okCornerPhotoToast(){
 function startQuickFixCycle(){
   if(quickFixCycleStarted||quickFixStopped)return;
   quickFixCycleStarted=true;
-  showCornerPhotoToast();
+  // Izibwera koyamba patatha 12 seconds
+  quickFixShowTimer=setTimeout(function(){
+    showCornerPhotoToast();
+  },QUICK_FIX_HIDE_MS);
 }
 
 function closeWelcome(){
@@ -794,19 +797,22 @@ function closeWelcome(){
   startQuickFixCycle();
 }
 
-let welcomeCount=8;
+const welcomeSequence = [5, 4, 3, 3, 2, 1, 0];
+let welcomeStep = 0;
+
 function updateWelcomeCountdownText(){
   let el=document.getElementById('welcomeCountdown');
   if(!el)return;
-  el.innerText="Closing automatically in "+welcomeCount+"...";
+  el.innerText="Closing automatically in "+welcomeSequence[welcomeStep]+"...";
 }
 updateWelcomeCountdownText();
+
 let welcomeTimer=setInterval(function(){
-  if(welcomeCount>0){
-    welcomeCount--;
+  welcomeStep++;
+  if(welcomeStep < welcomeSequence.length){
     updateWelcomeCountdownText();
   }
-  if(welcomeCount<=0){
+  if(welcomeStep >= welcomeSequence.length - 1){
     clearInterval(welcomeTimer);
     welcomeTimer=null;
     setTimeout(function(){
