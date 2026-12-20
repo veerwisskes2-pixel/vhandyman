@@ -98,6 +98,17 @@ h2{font-size:28px;color:#111}
 .all-prices-btn{background:#111;color:#FFB800;border:2px solid #FFB800;padding:13px 26px;border-radius:50px;font-weight:800;font-size:15px;cursor:pointer;margin-top:18px;transition:all .15s ease}
 .all-prices-btn:hover{background:#FFB800;color:#111}
 
+/* Bathroom Renovation Showcase */
+.reno-showcase{background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 25px rgba(0,0,0,.06);border:1px solid #e5e7eb;border-top:5px solid #FFB800}
+.reno-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.reno-card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.reno-card img{width:100%;height:260px;object-fit:cover;display:block;background:#e5e7eb}
+.reno-copy{margin-top:20px;font-size:14.5px;color:#374151;line-height:1.75}
+.reno-copy h3{font-size:20px;color:#111;margin-top:14px;margin-bottom:8px}
+.reno-copy ul{margin:8px 0 14px 20px}
+.reno-copy li{margin-bottom:5px}
+.reno-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+
 /* Service Folders */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .folder{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06);border:1px solid #e5e7eb;display:flex;flex-direction:column}
@@ -164,8 +175,8 @@ footer p{margin-top:14px;font-size:13px;color:#9ca3af}
 .swipe-hint-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#FFF3CD;color:#111;border:1px solid #FFB800;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:12px;font-weight:700}
 .swipe-nav-btns{display:flex;gap:6px;align-items:center}
 .swipe-nav-btn{background:#111;color:#FFB800;border:none;border-radius:50%;width:28px;height:28px;font-weight:800;cursor:pointer;font-size:13px;line-height:1}
-.job-detail-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.job-detail-thumbs img{width:100%;height:75px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid #eee;background:#e5e7eb}
+.job-detail-thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;margin-top:10px}
+.job-detail-thumbs img{width:100%;height:68px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid #eee;background:#e5e7eb}
 .job-detail-thumbs img.active-thumb{border-color:#FFB800}
 .job-detail-meta{margin:12px 0;font-size:13px;color:#4b5563;line-height:1.7}
 
@@ -307,6 +318,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   <button type="button" class="menu-item" onclick="menuOpenFolder('roofing')">🏠 Roofing &amp; Waterproofing</button>
   <button type="button" class="menu-item" onclick="menuOpenFolder('moving')">🚚 Moving &amp; Rubble</button>
   <button type="button" class="menu-item" onclick="menuOpenFolder('carwash')">🚗 Car Wash &amp; Detailing</button>
+  <button type="button" class="menu-item" onclick="menuGoSection('bathroom-renovation')">🛁 Bathroom Renovation</button>
   <button type="button" class="menu-item" onclick="menuGoSection('videos')">🎥 Work Videos</button>
   <button type="button" class="menu-item" onclick="menuGoSection('about')">👤 About Us</button>
   <button type="button" class="menu-item" onclick="menuGoSection('reviews')">⭐ Reviews</button>
@@ -325,7 +337,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   <a class="hero-cta-wa" href="https://wa.me/27646000005?text=Hi%20Get%20Handyman,%20I%20want%20a%20FREE%20Quote" target="_blank" rel="noopener">💬 Get a FREE Quote on WhatsApp</a>
   <p>From fixing a leaking tap or burst pipe to ceiling work, tiling, painting, and general repairs, Get Handyman delivers dependable workmanship across Parklands and surrounding Cape Town suburbs.</p>
   <div class="hero-search">
-    <input id="searchInput" placeholder="🔍 Search any job... e.g. leak, tap, ceiling, tiling, paint..." oninput="searchJobs(this.value)">
+    <input id="searchInput" placeholder="🔍 Search any job... e.g. leak, tap, ceiling, tiling, paint, bathroom..." oninput="searchJobs(this.value)">
   </div>
   <div id="searchTopResults" style="max-width:680px;margin:12px auto 0;text-align:left;"></div>
   <p id="noResult" style="display:none;max-width:680px;margin:12px auto 0;text-align:center;background:#FFF3CD;border:2px solid #FFB800;border-radius:12px;padding:16px;font-weight:700;color:#111;">
@@ -357,6 +369,48 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   <p class="sub">Select a service category to browse jobs and starting prices. Tap View for details or Book Now to schedule.</p>
   <div class="labour-note">⚠️ Note: Listed prices are <strong>LABOUR ONLY</strong>. Materials, replacement parts, and transport are quoted separately before work begins.</div>
   <div class="grid" id="folders"></div>
+</section>
+
+<section id="bathroom-renovation">
+  <div class="reno-showcase">
+    <h2>Bathroom Renovation in Cape Town - Full Tiling &amp; Plumbing</h2>
+
+    <div class="reno-grid">
+      <div class="reno-card">
+        <img src="https://i.postimg.cc/9QKj5L8C/IMG-20261220-WA4763.jpg" alt="Bathroom Renovation Photo 1" onerror="handleImageFallback(this)">
+      </div>
+      <div class="reno-card">
+        <img src="https://i.postimg.cc/W1DQnMNT/IMG-20261220-WA5376.jpg" alt="Bathroom Renovation Photo 2" onerror="handleImageFallback(this)">
+      </div>
+    </div>
+
+    <div class="reno-copy">
+      <p>This project in Parklands started with bare walls and a concrete floor. No tiles. No toilet. No basin. Just pipes.</p>
+      <p style="margin-top:10px;">Our team did the complete bathroom renovation - plumbing, tiling, and fitting - so the client only had to deal with one company.</p>
+
+      <h3>Work Completed:</h3>
+      <ul>
+        <li>New plumbing - hot &amp; cold water, waste and drainage</li>
+        <li>Full wall tiling - floor to ceiling</li>
+        <li>Full floor tiling - non-slip tiles</li>
+        <li>New toilet installation</li>
+        <li>New wall-hung basin + modern mixer tap</li>
+        <li>New mirror and towel rail</li>
+        <li>Neat finishing around window, corners and pipe covers</li>
+      </ul>
+
+      <p>The result is a bright, modern bathroom that is easy to clean and built to last.</p>
+
+      <h3>Need the Same for Your Home?</h3>
+      <p>We do bathroom makeovers, tiling and plumbing in Parklands, Blouberg, Table View, Milnerton, Century City and across Cape Town.</p>
+    </div>
+
+    <div class="reno-actions">
+      <a class="btn btn-green" href="https://wa.me/27646000005?text=Hi%20Get%20Handyman,%20I%20want%20a%20FREE%20Quote%20for%20Bathroom%20Renovation" target="_blank" rel="noopener">💬 Get FREE Quote on WhatsApp</a>
+      <button type="button" class="btn btn-outline" onclick="openJobDetail('plumbing', 42)">VIEW DETAILS</button>
+      <button type="button" class="btn btn-yellow" onclick="openBook('plumbing', 42)">BOOK NOW →</button>
+    </div>
+  </div>
 </section>
 
 <section id="folderOpenSection" style="display:none;padding-top:0;">
@@ -741,8 +795,8 @@ function handleImageFallback(imgEl){
 }
 
 // ===== WELCOME + CORNER PHOTO PROMPT + MENU =====
-var QUICK_FIX_SHOW_MS = 6000;  // Ikhale 6 seconds
-var QUICK_FIX_HIDE_MS = 12000; // Ibwerenso patatha 12 seconds
+var QUICK_FIX_SHOW_MS = 6000;
+var QUICK_FIX_HIDE_MS = 12000;
 var quickFixCycleStarted = false;
 var quickFixStopped = false;
 var quickFixShowTimer = null;
@@ -787,7 +841,6 @@ function okCornerPhotoToast(){
 function startQuickFixCycle(){
   if(quickFixCycleStarted||quickFixStopped)return;
   quickFixCycleStarted=true;
-  // Izibwera koyamba patatha 12 seconds
   quickFixShowTimer=setTimeout(function(){
     showCornerPhotoToast();
   },QUICK_FIX_HIDE_MS);
@@ -916,6 +969,16 @@ function videoEmail(){
   window.location.href='mailto:veerwisskes2@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }
 
+// ===== BATHROOM RENOVATION PHOTOS =====
+const BATHROOM_RENO_PHOTOS = [
+  "https://i.postimg.cc/9QKj5L8C/IMG-20261220-WA4763.jpg",
+  "https://i.postimg.cc/TPbvRnFS/IMG-20261220-WA2869.jpg",
+  "https://i.postimg.cc/mDNx9BbF/IMG-20261220-WA8050.jpg",
+  "https://i.postimg.cc/1XJLWBV6/IMG-20261220-WA4458.jpg",
+  "https://i.postimg.cc/m2pvCdG0/IMG-20261220-WA9422.jpg",
+  "https://i.postimg.cc/W1DQnMNT/IMG-20261220-WA5376.jpg"
+];
+
 // ===== SERVICES DATA =====
 const SERVICES=[
 {id:"plumbing",icon:"🔧",name:"Plumbing",img:"https://i.postimg.cc/VvfwJrWv/Bathroom-Renovation-Plumbing.jpg",desc:"Leaks, taps, toilets, drains, geysers & installations.",jobs:[
@@ -961,7 +1024,7 @@ const SERVICES=[
 {icon:"🔧",name:"Urgent Plumbing Call-Out",price:"From R750",link:"https://i.postimg.cc/vTYy4gt6/Emergency-Plumbing-Call-Out.jpg",desc:"Prompt call-out for urgent leaks"},
 {icon:"🔧",name:"Leak Detection",price:"From R650",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Locate hidden water leaks"},
 {icon:"🔧",name:"Pipe Replacement / Repiping",price:"From R950",link:"https://i.postimg.cc/Wz1799RM/Replace-Pipes-Repiping.jpg",desc:"Replace old or damaged pipes"},
-{icon:"🔧",name:"Bathroom Renovation Plumbing",price:"From R3,500",link:"https://i.postimg.cc/VvfwJrWv/Bathroom-Renovation-Plumbing.jpg",desc:"Plumbing for bathroom upgrades"}
+{icon:"🔧",name:"Bathroom Renovation in Cape Town - Full Tiling & Plumbing",price:"From R3,500",link:"https://i.postimg.cc/9QKj5L8C/IMG-20261220-WA4763.jpg",gallery:BATHROOM_RENO_PHOTOS,desc:"From bare walls to a brand new bathroom: full wall & floor tiling, new toilet, wall-hung basin with modern tap, mirror, towel rail, and full plumbing."}
 ],photos:["https://i.postimg.cc/VsZKCGf3/Plumbing-Fix-Leak.jpg","https://i.postimg.cc/NG2Hdp7B/Plumbing-Fix-Tap.jpg","https://i.postimg.cc/rsVNr43F/Plumbing-Fix-Toilet.jpg"]},
 
 {id:"painting",icon:"🎨",name:"Painting",img:"https://i.postimg.cc/1t5M4wjR/Painting.jpg",desc:"Interior, exterior, ceiling, door & wall painting.",jobs:[
@@ -991,7 +1054,7 @@ const SERVICES=[
 ],photos:["https://i.postimg.cc/NfGZzrWF/New-paving-installation.jpg","https://i.postimg.cc/SxBTkXvF/Paving-repair.webp","https://i.postimg.cc/rp2J7BD2/Driveway-paving.jpg"]},
 
 {id:"tiling",icon:"🔲",name:"Tiling",img:"https://i.postimg.cc/CKyPKyw4/Tiling.jpg",desc:"Bathroom, kitchen, floor, wall & regrouting.",jobs:[
-{icon:"🔲",name:"Bathroom Tiling",price:"From R400 / m²",link:"https://i.postimg.cc/L8vHYpjd/Bathroom-tiling.jpg",desc:"Bathroom wall and floor tiling"},
+{icon:"🔲",name:"Bathroom Renovation in Cape Town - Full Tiling & Plumbing",price:"From R400 / m²",link:"https://i.postimg.cc/9QKj5L8C/IMG-20261220-WA4763.jpg",gallery:BATHROOM_RENO_PHOTOS,desc:"Full wall & floor tiling, new toilet, wall-hung basin, mirror, towel rail, and complete plumbing."},
 {icon:"🔲",name:"Kitchen Tiling",price:"From R380 / m²",link:"https://i.postimg.cc/T3KkmjDV/Kitchen-tiling.jpg",desc:"Kitchen floor and wall tiling"},
 {icon:"🔲",name:"Floor Tiling",price:"From R340 / m²",link:"https://i.postimg.cc/cC8Hwbdq/Floor-tiling.jpg",desc:"Indoor floor tile installation"},
 {icon:"🔲",name:"Wall Tiling",price:"From R380 / m²",link:"https://i.postimg.cc/G3JhwG9d/Wall-tiling.webp",desc:"Feature or utility wall tiling"},
@@ -1128,7 +1191,7 @@ function getAllJobsList(){
   let all=[];
   SERVICES.forEach(s=>{
     s.jobs.forEach(j=>{
-      all.push({serviceId:s.id,serviceName:s.name,serviceImg:j.link,link2:j.link2||"",link3:j.link3||"",jobName:j.name,price:j.price,desc:j.desc,icon:j.icon});
+      all.push({serviceId:s.id,serviceName:s.name,serviceImg:j.link,link2:j.link2||"",link3:j.link3||"",gallery:j.gallery||null,jobName:j.name,price:j.price,desc:j.desc,icon:j.icon});
     });
   });
   return all;
@@ -1245,12 +1308,16 @@ function renderJobThumbs(service, jobOrLink){
   let thumbsEl=document.getElementById('jobDetailThumbs');
   let jobObj=(typeof jobOrLink==='object'&&jobOrLink!==null)?jobOrLink:{link:jobOrLink};
   let mainLink=jobObj.link;
-  let customList=[jobObj.link,jobObj.link2,jobObj.link3].filter(Boolean);
-  let baseList=(service&&service.photos&&service.photos.length)?service.photos.slice(0,3):[mainLink];
-  currentPhotoList=[];
-  customList.forEach(u=>{if(!currentPhotoList.includes(u))currentPhotoList.push(u);});
-  baseList.forEach(u=>{if(currentPhotoList.length<3&&!currentPhotoList.includes(u))currentPhotoList.push(u);});
-  while(currentPhotoList.length<3)currentPhotoList.push(currentPhotoList[0]||mainLink);
+  if(Array.isArray(jobObj.gallery)&&jobObj.gallery.length){
+    currentPhotoList=jobObj.gallery.slice();
+  }else{
+    let customList=[jobObj.link,jobObj.link2,jobObj.link3].filter(Boolean);
+    let baseList=(service&&service.photos&&service.photos.length)?service.photos.slice(0,3):[mainLink];
+    currentPhotoList=[];
+    customList.forEach(u=>{if(!currentPhotoList.includes(u))currentPhotoList.push(u);});
+    baseList.forEach(u=>{if(currentPhotoList.length<3&&!currentPhotoList.includes(u))currentPhotoList.push(u);});
+    while(currentPhotoList.length<3)currentPhotoList.push(currentPhotoList[0]||mainLink);
+  }
   currentPhotoIndex=0;
   if(thumbsEl){
     thumbsEl.innerHTML=currentPhotoList.map((u,i)=>`<img src="${u}" alt="Preview ${i+1}" class="${i===0?'active-thumb':''}" onclick="setJobPhotoIndex(${i})" onerror="handleImageFallback(this)">`).join('');
@@ -1274,14 +1341,14 @@ function renderJobThumbs(service, jobOrLink){
 function openJobDetailAll(idx){
   let all=getAllJobsList();let item=all[idx];if(!item)return;
   currentService=SERVICES.find(s=>s.id===item.serviceId);
-  currentJob={name:item.jobName,price:item.price,link:item.serviceImg,link2:item.link2,link3:item.link3,desc:item.desc,icon:item.icon};
+  currentJob={name:item.jobName,price:item.price,link:item.serviceImg,link2:item.link2,link3:item.link3,gallery:item.gallery,desc:item.desc,icon:item.icon};
   currentJobServiceId=item.serviceId;
   document.getElementById('jobDetailTitle').innerText=item.serviceName+" - "+item.jobName;
   document.getElementById('jobDetailName').innerText=item.icon+" "+item.serviceName+" - "+item.jobName;
   renderJobThumbs(currentService,currentJob);
   document.getElementById('jobDetailPrice').innerText=item.price;
   document.getElementById('jobDetailCat').innerText=item.serviceName;
-  document.getElementById('jobDetailArea').innerText="Parklands & Surrounding Cape Town";
+  document.getElementById('jobDetailArea').innerText="Parklands, Blouberg, Table View, Milnerton, Century City & Cape Town";
   document.getElementById('jobDetailDesc').innerText=item.desc+". Starting price: "+item.price+" (Labour Only).";
   document.getElementById('jobDetailModal').style.display='block';
 }
@@ -1296,7 +1363,7 @@ function openJobDetail(serviceId,idx){
   renderJobThumbs(currentService,currentJob);
   document.getElementById('jobDetailPrice').innerText=currentJob.price;
   document.getElementById('jobDetailCat').innerText=currentService.name;
-  document.getElementById('jobDetailArea').innerText="Parklands & Surrounding Cape Town";
+  document.getElementById('jobDetailArea').innerText="Parklands, Blouberg, Table View, Milnerton, Century City & Cape Town";
   document.getElementById('jobDetailDesc').innerText=currentJob.desc+". Starting price: "+currentJob.price+" (Labour Only).";
   document.getElementById('jobDetailModal').style.display='block';
 }
