@@ -151,7 +151,7 @@ a{text-decoration:none}
 nav{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:#111;color:#fff;position:sticky;top:0;z-index:900;box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .logo{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px;color:#fff;cursor:pointer}
 .logo span{color:#FFB800}
-.logo img{height:44px;width:44px;border-radius:50%;object-fit:contain;background:#fff;padding:2px;border:2px solid #FFB800}
+.logo-text{display:flex;flex-direction:column;line-height:1.05;font-size:16px;font-weight:800}
 .nav-right{display:flex;align-items:center;gap:10px}
 .nav-wa-pill{background:#22C55E;color:#fff;padding:8px 16px;border-radius:50px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:background .15s ease}
 .nav-wa-pill:hover{background:#16a34a}
@@ -423,7 +423,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
 <nav>
   <div class="logo" onclick="goHomePage()">
     <img src="https://i.postimg.cc/HsLgXg1T/gethandyman-logo.png" alt="Get Handyman" onerror="this.style.display='none'">
-    GET <span>HANDYMAN</span>
+    <span class="logo-text">GET<br><span>HANDYMAN</span></span>
   </div>
   <div class="nav-right">
     <a class="nav-wa-pill" href="https://wa.me/27646000005" target="_blank" rel="noopener noreferrer">💬 WhatsApp Quote</a>
