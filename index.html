@@ -150,12 +150,13 @@ a{text-decoration:none}
 /* Navigation */
 nav{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:#111;color:#fff;position:sticky;top:0;z-index:900;box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .logo{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px;color:#fff;cursor:pointer}
+.logo img{width:44px;height:44px;object-fit:contain;border-radius:50%;background:#fff;padding:2px;border:2px solid #FFB800;flex-shrink:0}
 .logo span{color:#FFB800}
 .logo-text{display:flex;flex-direction:column;line-height:1.05;font-size:16px;font-weight:800}
 .nav-right{display:flex;align-items:center;gap:10px}
-.nav-wa-pill{background:#22C55E;color:#fff;padding:8px 16px;border-radius:50px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:background .15s ease}
+.nav-wa-pill{background:#22C55E;color:#fff;padding:8px 16px;border-radius:50px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:background .15s ease;white-space:nowrap}
 .nav-wa-pill:hover{background:#16a34a}
-.menu-btn{background:#FFB800;color:#111;border:none;width:46px;height:46px;border-radius:50%;font-weight:800;cursor:pointer;font-size:21px;display:flex;align-items:center;justify-content:center;line-height:1;transition:transform .15s ease}
+.menu-btn{background:#FFB800;color:#111;border:none;width:46px;height:46px;border-radius:50%;font-weight:800;cursor:pointer;font-size:21px;display:flex;align-items:center;justify-content:center;line-height:1;transition:transform .15s ease;flex-shrink:0}
 .menu-btn:hover{transform:scale(1.05)}
 
 /* Buttons */
