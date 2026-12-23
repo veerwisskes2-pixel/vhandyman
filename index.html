@@ -149,10 +149,11 @@ a{text-decoration:none}
 
 /* Navigation */
 nav{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:#111;color:#fff;position:sticky;top:0;z-index:900;box-shadow:0 4px 16px rgba(0,0,0,.18)}
-.logo{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px;color:#fff;cursor:pointer}
+.logo{font-size:21px;font-weight:800;display:flex;align-items:center;gap:8px;color:#fff;cursor:pointer}
 .logo img{width:44px;height:44px;object-fit:contain;border-radius:50%;background:#fff;padding:2px;border:2px solid #FFB800;flex-shrink:0}
-.logo span{color:#FFB800}
-.logo-text{display:flex;flex-direction:column;line-height:1.05;font-size:16px;font-weight:800}
+.logo-text{color:#ffffff;display:flex;flex-direction:column;align-items:flex-start;line-height:1;gap:2px;font-size:15px;font-weight:800;letter-spacing:0.2px}
+.logo-text span{color:#FFB800}
+.logo-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1;gap:2px;font-size:15px;font-weight:800;letter-spacing:0.2px}
 .nav-right{display:flex;align-items:center;gap:10px}
 .nav-wa-pill{background:#22C55E;color:#fff;padding:8px 16px;border-radius:50px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:background .15s ease;white-space:nowrap}
 .nav-wa-pill:hover{background:#16a34a}
@@ -375,6 +376,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   .welcome-box h2{font-size:21px}
   .logo{font-size:16px} nav{padding:10px 3%} .nav-right{gap:6px} .menu-btn{width:42px;height:42px;font-size:19px}
   .logo img{height:38px;width:38px}
+  .logo-text{font-size:13.5px;line-height:1;gap:2px}
   .nav-wa-pill{display:inline-flex;padding:8px 12px;font-size:12px;white-space:nowrap}
   .hero-logo{width:116px;height:116px}
   .vid-grid{grid-template-columns:1fr}
@@ -424,7 +426,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
 <nav>
   <div class="logo" onclick="goHomePage()">
     <img src="https://i.postimg.cc/HsLgXg1T/gethandyman-logo.png" alt="Get Handyman" onerror="this.style.display='none'">
-   <span class="logo-text"><span style="color:#fff">GET</span><br><span>HANDYMAN</span></span>
+    <span class="logo-text">GET<br><span>HANDYMAN</span></span>
   </div>
   <div class="nav-right">
     <a class="nav-wa-pill" href="https://wa.me/27646000005" target="_blank" rel="noopener noreferrer">💬 WhatsApp Quote</a>
@@ -1272,7 +1274,7 @@ const SERVICES=[
 {icon:"🔧",name:"Urgent Plumbing Call-Out",price:"From R750",link:"https://i.postimg.cc/vTYy4gt6/Emergency-Plumbing-Call-Out.jpg",desc:"Prompt call-out for urgent leaks"},
 {icon:"🔧",name:"Leak Detection",price:"From R650",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Locate hidden water leaks"},
 {icon:"🔧",name:"Pipe Replacement / Repiping",price:"From R950",link:"https://i.postimg.cc/Wz1799RM/Replace-Pipes-Repiping.jpg",desc:"Replace old or damaged pipes"},
-{icon:"🔧",name:"Bathroom Renovation in Cape Town - Full Tiling & Plumbing",price:"From R3,500",link:"https://i.postimg.cc/9QKj5L8C/IMG-20261220-WA4763.jpg",gallery:BATHROOM_RENO_PHOTOS,desc:"From bare walls to a brand new bathroom: full wall & floor tiling, new toilet, wall-hung basin with modern tap, mirror, towel rail, and full plumbing."}
+{icon:"🔧",name:"Bathroom Renovation in Cape Town - Full Tiling & Plumbing",price:"From R3,500",link:"https://i.postimg.cc/9QKj5L8C/IMG-20261220-WA4763.jpg",gallery:BATHROOM_RENO_PHOTOS,desc:"From bare walls to a brand new bathroom: full wall & floor tiling, new toilet, wall-hung basin with modern tap, mirror, towel rail, and complete plumbing."}
 ],photos:["https://i.postimg.cc/VsZKCGf3/Plumbing-Fix-Leak.jpg","https://i.postimg.cc/NG2Hdp7B/Plumbing-Fix-Tap.jpg","https://i.postimg.cc/rsVNr43F/Plumbing-Fix-Toilet.jpg"]},
 
 {id:"painting",icon:"🎨",name:"Painting",img:"https://i.postimg.cc/1t5M4wjR/Painting.jpg",desc:"Interior, exterior, ceiling, door & wall painting.",jobs:[
