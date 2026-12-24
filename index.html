@@ -1260,6 +1260,41 @@ const BATHROOM_RENO_PHOTOS = [
   "https://i.postimg.cc/W1DQnMNT/IMG-20261220-WA5376.jpg"
 ];
 
+// ===== ALL PAVING PHOTOS =====
+const ALL_PAVING_PHOTOS = [
+  "https://i.postimg.cc/FH6RbZds/IMG-20261224-WA8991.jpg",
+  "https://i.postimg.cc/dt4D3vJk/IMG-20261224-WA9339.jpg",
+  "https://i.postimg.cc/zDwymKMb/IMG-20261224-WA8061.jpg",
+  "https://i.postimg.cc/YSJv73tw/IMG-20261224-WA8040.jpg",
+  "https://i.postimg.cc/T33LJ1th/IMG-20261224-WA7906.jpg",
+  "https://i.postimg.cc/FsQ0395X/IMG-20261224-WA7890.jpg",
+  "https://i.postimg.cc/632CLq5j/IMG-20261224-WA7826.jpg",
+  "https://i.postimg.cc/KvXDfPTB/IMG-20261224-WA7644.jpg",
+  "https://i.postimg.cc/Y9nQQgHn/IMG-20261224-WA6257.jpg",
+  "https://i.postimg.cc/LsVt6wQt/IMG-20261224-WA5890.jpg",
+  "https://i.postimg.cc/qBDGKfJm/IMG-20261224-WA5596.jpg",
+  "https://i.postimg.cc/dtMLpn4Q/IMG-20261224-WA5482.jpg",
+  "https://i.postimg.cc/yYWvp1pD/IMG-20261224-WA5471.jpg",
+  "https://i.postimg.cc/T1NQ2F1f/IMG-20261224-WA5330.jpg",
+  "https://i.postimg.cc/X70YQqYY/IMG-20261224-WA4591.jpg",
+  "https://i.postimg.cc/RFkZrV1d/IMG-20261224-WA4405.jpg",
+  "https://i.postimg.cc/jdzLbNFG/IMG-20261224-WA4329.jpg",
+  "https://i.postimg.cc/cJ1KTHTM/IMG-20261224-WA4083.jpg",
+  "https://i.postimg.cc/L6fZ8GnQ/IMG-20261224-WA3589.jpg",
+  "https://i.postimg.cc/Z0kZQ7mR/IMG-20261224-WA3522.jpg",
+  "https://i.postimg.cc/nLnVZPDj/IMG-20261224-WA3104.jpg",
+  "https://i.postimg.cc/jq1jNcGk/IMG-20261224-WA3082.jpg",
+  "https://i.postimg.cc/5yXNTQFR/IMG-20261224-WA2347.jpg",
+  "https://i.postimg.cc/xTWcr55q/IMG-20261224-WA1967.jpg",
+  "https://i.postimg.cc/7hRbZny1/IMG-20261224-WA1952.jpg",
+  "https://i.postimg.cc/zfwLFhnK/IMG-20261224-WA1602.jpg",
+  "https://i.postimg.cc/HW6yNbFY/IMG-20261224-WA1303.jpg",
+  "https://i.postimg.cc/LXT12PXV/IMG-20261224-WA1219.jpg",
+  "https://i.postimg.cc/bv1nVWfB/IMG-20261224-WA0957.jpg",
+  "https://i.postimg.cc/nr3BYmfk/IMG-20261224-WA0842.jpg",
+  "https://i.postimg.cc/Twqr1Sk0/IMG-20261224-WA0742.jpg"
+];
+
 // ===== ALL TILING PHOTOS (29) =====
 const ALL_TILING_PHOTOS = [
   "https://i.postimg.cc/qqxLH2GJ/IMG-20261224-WA9893.jpg",
@@ -1386,7 +1421,7 @@ const SERVICES=[
 {icon:"🧱",name:"Brick Paving",price:"From R340 / m²",link:"https://i.postimg.cc/DmV6FHxd/Brick-paving.webp",desc:"Classic clay or concrete brick paving"},
 {icon:"🧱",name:"Cobble Paving",price:"From R450 / m²",link:"https://i.postimg.cc/5NRYH8J8/Cobble-paving.webp",desc:"Cobble stone installation"},
 {icon:"🧱",name:"Kerbing / Edging",price:"From R160 / m",link:"https://i.postimg.cc/VsZyyL2S/55.jpg",desc:"Install neat paving kerbs or edging"}
-],photos:["https://i.postimg.cc/NfGZzrWF/New-paving-installation.jpg","https://i.postimg.cc/SxBTkXvF/Paving-repair.webp","https://i.postimg.cc/rp2J7BD2/Driveway-paving.jpg"]},
+],photos:ALL_PAVING_PHOTOS},
 
 {id:"tiling",icon:"🔲",name:"Tiling",img:"https://i.postimg.cc/CKyPKyw4/Tiling.jpg",desc:"Bathroom, kitchen, floor, wall & regrouting.",jobs:[
 {icon:"🔲",name:"Bathroom Renovation in Cape Town - Full Tiling & Plumbing",price:"From R2500",link:"https://i.postimg.cc/9QKj5L8C/IMG-20261220-WA4763.jpg",gallery:BATHROOM_RENO_PHOTOS,desc:"Full wall & floor tiling, new toilet, wall-hung basin, mirror, towel rail, and complete plumbing."},
@@ -1523,6 +1558,15 @@ let currentService=null,currentJob=null,currentJobServiceId=null,currentFolderId
 let currentPhotoList=[],currentPhotoIndex=0;
 
 function getGalleryConfigForFolder(id){
+  if(id==="paving"){
+    return {
+      buttonText: "Click here to see all Paving service",
+      hideText: "🔼 Hide all Paving service pictures",
+      headingText: "🧱 All Paving Service Pictures (" + ALL_PAVING_PHOTOS.length + ")",
+      labelPrefix: "Paving Service Picture",
+      photos: ALL_PAVING_PHOTOS
+    };
+  }
   if(id==="tiling"){
     return {
       buttonText: "Click here to see all the tiling pictures",
