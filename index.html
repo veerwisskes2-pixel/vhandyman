@@ -130,7 +130,7 @@
           "name": "Which areas in Cape Town do you serve?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We serve Parklands, Blouberg, Table View, Milnerton, Century City, and greater Cape Town."
+            "text": "We serve Parklands, Blouberg, Table View, Milnerton, Century City, and surrounding Cape Town suburbs."
           }
         }
       ]
@@ -222,20 +222,20 @@ h2{font-size:28px;color:#111}
 .folder-body .open-btn{width:100%;background:#111;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;cursor:pointer;transition:background .15s ease}
 .folder-body .open-btn:hover{background:#FFB800;color:#111}
 
-/* Tiling All Pictures Button & Gallery */
-.tiling-gallery-trigger-wrap{margin:14px 0 18px;text-align:center}
-.tiling-gallery-btn{background:#111;color:#FFB800;border:2px solid #FFB800;padding:13px 24px;border-radius:50px;font-weight:800;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .15s ease;box-shadow:0 6px 18px rgba(0,0,0,.08)}
-.tiling-gallery-btn:hover{background:#FFB800;color:#111;transform:translateY(-1px)}
-.tiling-all-gallery{display:none;background:#fff;border:1px solid #e5e7eb;border-top:4px solid #FFB800;border-radius:18px;padding:18px;margin-bottom:20px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
-.tiling-all-gallery.open{display:block}
-.tiling-gallery-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.tiling-gallery-head h3{font-size:17px;color:#111}
-.tiling-gallery-head span{font-size:12.5px;color:#555;font-weight:600}
-.tiling-photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.tiling-photo-card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;position:relative}
-.tiling-photo-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.1);border-color:#FFB800}
-.tiling-photo-card img{width:100%;height:150px;object-fit:cover;display:block;background:#e5e7eb}
-.tiling-photo-num{position:absolute;bottom:6px;right:6px;background:rgba(17,17,17,.82);color:#FFB800;font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px}
+/* Service All Pictures Button & Gallery */
+.service-gallery-trigger-wrap{margin:14px 0 18px;text-align:center}
+.service-gallery-btn{background:#111;color:#FFB800;border:2px solid #FFB800;padding:13px 24px;border-radius:50px;font-weight:800;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .15s ease;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.service-gallery-btn:hover{background:#FFB800;color:#111;transform:translateY(-1px)}
+.service-all-gallery{display:none;background:#fff;border:1px solid #e5e7eb;border-top:4px solid #FFB800;border-radius:18px;padding:18px;margin-bottom:20px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.service-all-gallery.open{display:block}
+.service-gallery-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.service-gallery-head h3{font-size:17px;color:#111}
+.service-gallery-head span{font-size:12.5px;color:#555;font-weight:600}
+.service-photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.service-photo-card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;position:relative}
+.service-photo-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.1);border-color:#FFB800}
+.service-photo-card img{width:100%;height:150px;object-fit:cover;display:block;background:#e5e7eb}
+.service-photo-num{position:absolute;bottom:6px;right:6px;background:rgba(17,17,17,.82);color:#FFB800;font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px}
 
 /* Job Rows */
 .job-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;padding:13px 15px;border-radius:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);border:1px solid #e5e7eb}
@@ -398,7 +398,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   .job-row{flex-direction:column;align-items:flex-start}
   .job-row .job-actions{width:100%;text-align:left}
   .job-row .mini-btns{justify-content:flex-start}
-  .tiling-photo-grid{grid-template-columns:repeat(2,1fr)}
+  .service-photo-grid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -573,18 +573,18 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   <h2 id="folderOpenTitle">Service</h2>
   <p class="sub" id="folderOpenDesc"></p>
 
-  <div id="tilingGalleryBtnWrap" class="tiling-gallery-trigger-wrap" style="display:none;">
-    <button type="button" id="tilingGalleryBtn" class="tiling-gallery-btn" onclick="toggleTilingAllGallery()">
-      🔲 Click here to see all the tiling pictures
+  <div id="serviceGalleryBtnWrap" class="service-gallery-trigger-wrap" style="display:none;">
+    <button type="button" id="serviceGalleryBtn" class="service-gallery-btn" onclick="toggleServiceAllGallery()">
+      Click here to see all the tiling pictures
     </button>
   </div>
 
-  <div id="tilingAllGallery" class="tiling-all-gallery">
-    <div class="tiling-gallery-head">
-      <h3>🔲 All Tiling Pictures (29)</h3>
+  <div id="serviceAllGallery" class="service-all-gallery">
+    <div class="service-gallery-head">
+      <h3 id="serviceAllGalleryTitle">All Pictures</h3>
       <span>Tap any photo to zoom or swipe</span>
     </div>
-    <div id="tilingPhotoGrid" class="tiling-photo-grid"></div>
+    <div id="servicePhotoGrid" class="service-photo-grid"></div>
   </div>
 
   <div class="labour-note">⚠️ Note: Listed prices are <strong>LABOUR ONLY</strong>. Materials, replacement parts, and transport are quoted separately before work begins.</div>
@@ -1293,6 +1293,27 @@ const ALL_TILING_PHOTOS = [
   "https://i.postimg.cc/rskJHf5s/IMG-20261224-WA0140.jpg"
 ];
 
+// ===== ALL ROOFING & WATERPROOFING PHOTOS (17) =====
+const ALL_ROOFING_PHOTOS = [
+  "https://i.postimg.cc/zDF4TQm5/IMG-20261224-WA9789.jpg",
+  "https://i.postimg.cc/wT08YGFn/IMG-20261224-WA8815.jpg",
+  "https://i.postimg.cc/6qKJBsD0/IMG-20261224-WA7478.jpg",
+  "https://i.postimg.cc/YCDHYsmT/IMG-20261224-WA7228.jpg",
+  "https://i.postimg.cc/xdq9Z22s/IMG-20261224-WA6676.jpg",
+  "https://i.postimg.cc/mr6gZrwJ/IMG-20261224-WA6601.jpg",
+  "https://i.postimg.cc/wBW7t264/IMG-20261224-WA5743.jpg",
+  "https://i.postimg.cc/Y2vmW5Lp/IMG-20261224-WA5079.jpg",
+  "https://i.postimg.cc/Y0Tr6DVh/IMG-20261224-WA4827.jpg",
+  "https://i.postimg.cc/jjhSpXWm/IMG-20261224-WA4768.jpg",
+  "https://i.postimg.cc/qqqqX37M/IMG-20261224-WA3015.jpg",
+  "https://i.postimg.cc/rp2dXsfm/IMG-20261224-WA1895.jpg",
+  "https://i.postimg.cc/rFzR5vd8/IMG-20261224-WA1512.jpg",
+  "https://i.postimg.cc/j5XnhTQX/IMG-20261224-WA1018.jpg",
+  "https://i.postimg.cc/Y2RQ66b3/IMG-20261224-WA0965.jpg",
+  "https://i.postimg.cc/YCZ64tbF/IMG-20261224-WA0590.jpg",
+  "https://i.postimg.cc/JhHQKsGr/IMG-20261224-WA0059.jpg"
+];
+
 // ===== SERVICES DATA =====
 const SERVICES=[
 {id:"plumbing",icon:"🔧",name:"Plumbing",img:"https://i.postimg.cc/VvfwJrWv/Bathroom-Renovation-Plumbing.jpg",desc:"Leaks, taps, toilets, drains, geysers & installations.",jobs:[
@@ -1368,7 +1389,7 @@ const SERVICES=[
 ],photos:["https://i.postimg.cc/NfGZzrWF/New-paving-installation.jpg","https://i.postimg.cc/SxBTkXvF/Paving-repair.webp","https://i.postimg.cc/rp2J7BD2/Driveway-paving.jpg"]},
 
 {id:"tiling",icon:"🔲",name:"Tiling",img:"https://i.postimg.cc/CKyPKyw4/Tiling.jpg",desc:"Bathroom, kitchen, floor, wall & regrouting.",jobs:[
-{icon:"🔲",name:"Bathroom Renovation in Cape Town - Full Tiling & Plumbing",price:"From R400 / m²",link:"https://i.postimg.cc/9QKj5L8C/IMG-20261220-WA4763.jpg",gallery:BATHROOM_RENO_PHOTOS,desc:"Full wall & floor tiling, new toilet, wall-hung basin, mirror, towel rail, and complete plumbing."},
+{icon:"🔲",name:"Bathroom Renovation in Cape Town - Full Tiling & Plumbing",price:"From R2500",link:"https://i.postimg.cc/9QKj5L8C/IMG-20261220-WA4763.jpg",gallery:BATHROOM_RENO_PHOTOS,desc:"Full wall & floor tiling, new toilet, wall-hung basin, mirror, towel rail, and complete plumbing."},
 {icon:"🔲",name:"Kitchen Tiling",price:"From R380 / m²",link:"https://i.postimg.cc/T3KkmjDV/Kitchen-tiling.jpg",desc:"Kitchen floor and wall tiling"},
 {icon:"🔲",name:"Floor Tiling",price:"From R340 / m²",link:"https://i.postimg.cc/cC8Hwbdq/Floor-tiling.jpg",desc:"Indoor floor tile installation"},
 {icon:"🔲",name:"Wall Tiling",price:"From R380 / m²",link:"https://i.postimg.cc/G3JhwG9d/Wall-tiling.webp",desc:"Feature or utility wall tiling"},
@@ -1473,7 +1494,7 @@ const SERVICES=[
 {icon:"🏠",name:"Flat Roof Waterproofing",price:"From R190 / m²",link:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",desc:"Waterproofing for flat roof areas"},
 {icon:"🏠",name:"Chimney Waterproofing",price:"From R1,100",link:"https://images.unsplash.com/photo-1600047509358-9dc75507daeb?w=600",desc:"Seal around chimney flashing"},
 {icon:"🏠",name:"Damp Repair",price:"From R950",link:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600",desc:"Treat damp patches and moisture"}
-],photos:["https://images.unsplash.com/photo-1632759145351-1d592919f522?w=600","https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600","https://images.unsplash.com/photo-1600047509358-9dc75507daeb?w=600"]},
+],photos:ALL_ROOFING_PHOTOS},
 
 {id:"moving",icon:"🚚",name:"Moving & Rubble Removal",img:"https://i.postimg.cc/JhXP9RBh/Rubble-Removal.png",desc:"Small moves, deliveries, rubble & waste clearing.",jobs:[
 {icon:"🚚",name:"Small Move (Bakkie Load)",price:"From R1,150",link:"https://images.unsplash.com/photo-1600518464441-9154a4dea21b?w=600",desc:"Small load moving service"},
@@ -1501,30 +1522,56 @@ const SERVICES=[
 let currentService=null,currentJob=null,currentJobServiceId=null,currentFolderId="";
 let currentPhotoList=[],currentPhotoIndex=0;
 
-function renderTilingPhotoGrid(){
-  var grid = document.getElementById('tilingPhotoGrid');
-  if(!grid) return;
-  grid.innerHTML = ALL_TILING_PHOTOS.map(function(url, idx){
-    return `<div class="tiling-photo-card" onclick="openTilingPhotoZoom(${idx})" title="Click to view full size"><img src="${url}" alt="Tiling photo ${idx + 1}" loading="lazy" onerror="handleImageFallback(this)"><span class="tiling-photo-num">${idx + 1} / ${ALL_TILING_PHOTOS.length}</span></div>`;
+function getGalleryConfigForFolder(id){
+  if(id==="tiling"){
+    return {
+      buttonText: "Click here to see all the tiling pictures",
+      hideText: "🔼 Hide all tiling pictures",
+      headingText: "🔲 All Tiling Pictures (" + ALL_TILING_PHOTOS.length + ")",
+      labelPrefix: "Tiling Picture",
+      photos: ALL_TILING_PHOTOS
+    };
+  }
+  if(id==="roofing"){
+    return {
+      buttonText: "Click here to see all the Roofing & Waterproofing pictures",
+      hideText: "🔼 Hide all Roofing & Waterproofing pictures",
+      headingText: "🏠 All Roofing & Waterproofing Pictures (" + ALL_ROOFING_PHOTOS.length + ")",
+      labelPrefix: "Roofing & Waterproofing Picture",
+      photos: ALL_ROOFING_PHOTOS
+    };
+  }
+  return null;
+}
+
+function renderServicePhotoGrid(){
+  var cfg = getGalleryConfigForFolder(currentFolderId);
+  var grid = document.getElementById('servicePhotoGrid');
+  var headTitle = document.getElementById('serviceAllGalleryTitle');
+  if(!cfg || !grid) return;
+  if(headTitle) headTitle.innerText = cfg.headingText;
+  grid.innerHTML = cfg.photos.map(function(url, idx){
+    return `<div class="service-photo-card" onclick="openServicePhotoZoom(${idx})" title="Click to view full size"><img src="${url}" alt="${cfg.labelPrefix} ${idx + 1}" loading="lazy" onerror="handleImageFallback(this)"><span class="service-photo-num">${idx + 1} / ${cfg.photos.length}</span></div>`;
   }).join('');
 }
 
-function toggleTilingAllGallery(){
-  var gal = document.getElementById('tilingAllGallery');
-  var btn = document.getElementById('tilingGalleryBtn');
-  if(!gal || !btn) return;
-  renderTilingPhotoGrid();
+function toggleServiceAllGallery(){
+  var cfg = getGalleryConfigForFolder(currentFolderId);
+  var gal = document.getElementById('serviceAllGallery');
+  var btn = document.getElementById('serviceGalleryBtn');
+  if(!cfg || !gal || !btn) return;
+  renderServicePhotoGrid();
   var isOpen = gal.classList.toggle('open');
-  btn.innerHTML = isOpen
-    ? '🔼 Hide all tiling pictures'
-    : '🔲 Click here to see all the tiling pictures';
+  btn.innerHTML = isOpen ? cfg.hideText : cfg.buttonText;
 }
 
-function openTilingPhotoZoom(idx){
-  currentPhotoList = ALL_TILING_PHOTOS.slice();
+function openServicePhotoZoom(idx){
+  var cfg = getGalleryConfigForFolder(currentFolderId);
+  if(!cfg) return;
+  currentPhotoList = cfg.photos.slice();
   currentPhotoIndex = idx || 0;
   var zTitle = document.getElementById('zoomPhotoTitle');
-  if(zTitle) zTitle.innerText = 'Tiling Picture ' + (currentPhotoIndex + 1) + ' of ' + currentPhotoList.length;
+  if(zTitle) zTitle.innerText = cfg.labelPrefix + ' ' + (currentPhotoIndex + 1) + ' of ' + currentPhotoList.length;
   openPhotoZoom(currentPhotoIndex);
 }
 
@@ -1610,12 +1657,13 @@ function openFolder(id){
   let inp=document.getElementById('folderSearchInput');if(inp)inp.value="";
   if(w)w.style.display='block';
 
-  let tilingWrap=document.getElementById('tilingGalleryBtnWrap');
-  let tilingGal=document.getElementById('tilingAllGallery');
-  let tilingBtn=document.getElementById('tilingGalleryBtn');
-  if(tilingWrap) tilingWrap.style.display=(id==="tiling")?'block':'none';
-  if(tilingGal) tilingGal.classList.remove('open');
-  if(tilingBtn) tilingBtn.innerHTML='🔲 Click here to see all the tiling pictures';
+  let galleryCfg = getGalleryConfigForFolder(id);
+  let srvWrap = document.getElementById('serviceGalleryBtnWrap');
+  let srvGal = document.getElementById('serviceAllGallery');
+  let srvBtn = document.getElementById('serviceGalleryBtn');
+  if(srvWrap) srvWrap.style.display = galleryCfg ? 'block' : 'none';
+  if(srvGal) srvGal.classList.remove('open');
+  if(srvBtn && galleryCfg) srvBtn.innerHTML = galleryCfg.buttonText;
 
   if(id==="alljobs"){
     let all=getAllJobsList();
@@ -1718,7 +1766,7 @@ function syncZoomPhoto(){
   }
   let zTitle = document.getElementById('zoomPhotoTitle');
   let detailTitle = document.getElementById('jobDetailTitle');
-  if(zTitle){
+  if(zTitle && !zTitle.dataset.customTitle){
     zTitle.innerText = (detailTitle ? detailTitle.innerText : 'Photo') + ` (${currentPhotoIndex + 1}/${currentPhotoList.length})`;
   }
   let zThumbs = document.getElementById('zoomThumbs');
@@ -1732,6 +1780,8 @@ function syncZoomPhoto(){
 function openPhotoZoom(idx){
   if(!currentPhotoList.length)return;
   if(typeof idx === 'number') currentPhotoIndex = idx;
+  var zTitle = document.getElementById('zoomPhotoTitle');
+  if(zTitle) delete zTitle.dataset.customTitle;
   setJobPhotoIndex(currentPhotoIndex);
   syncZoomPhoto();
   document.getElementById('photoZoomModal').classList.add('open');
@@ -1739,6 +1789,8 @@ function openPhotoZoom(idx){
 
 function closePhotoZoom(){
   resetZoom();
+  var zTitle = document.getElementById('zoomPhotoTitle');
+  if(zTitle) delete zTitle.dataset.customTitle;
   document.getElementById('photoZoomModal').classList.remove('open');
 }
 
