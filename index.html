@@ -211,6 +211,24 @@ h2{font-size:28px;color:#111}
 .reno-copy li{margin-bottom:5px}
 .reno-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
 
+/* Artificial Grass Showcase */
+.ag-showcase{background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 25px rgba(0,0,0,.06);border:1px solid #e5e7eb;border-top:5px solid #FFB800}
+.ag-slider-wrap{position:relative;margin-top:16px;border-radius:16px;overflow:hidden;background:#111;touch-action:pan-y;user-select:none}
+.ag-slides{display:flex;transition:transform .4s ease;width:100%}
+.ag-slide{min-width:100%;height:340px;position:relative}
+.ag-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.ag-counter{position:absolute;top:12px;right:12px;background:rgba(17,17,17,.8);color:#FFB800;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;z-index:2}
+.ag-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(17,17,17,.75);color:#FFB800;border:2px solid #FFB800;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.ag-arrow.prev{left:12px}
+.ag-arrow.next{right:12px}
+.ag-dots{display:flex;justify-content:center;gap:7px;padding:12px 10px;background:#111}
+.ag-dot{width:9px;height:9px;border-radius:50%;border:none;background:#555;cursor:pointer;padding:0}
+.ag-dot.active{background:#FFB800;transform:scale(1.2)}
+.ag-copy{margin-top:20px;font-size:14.5px;color:#374151;line-height:1.75}
+.ag-copy h3{font-size:20px;color:#111;margin-top:14px;margin-bottom:8px}
+.ag-copy ul{margin:8px 0 14px 20px}
+.ag-copy li{margin-bottom:5px}
+
 /* Service Folders */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .folder{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06);border:1px solid #e5e7eb;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
@@ -389,6 +407,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   .job-row .job-actions{width:100%;text-align:left}
   .job-row .mini-btns{justify-content:flex-start}
   .service-photo-grid{grid-template-columns:repeat(2,1fr)}
+  .ag-slide{height:240px}
 }
 </style>
 </head>
@@ -450,6 +469,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
   <button type="button" class="menu-item" onclick="menuOpenFolder('moving')">🚚 Moving &amp; Rubble</button>
   <button type="button" class="menu-item" onclick="menuOpenFolder('carwash')">🚗 Car Wash &amp; Detailing</button>
   <button type="button" class="menu-item" onclick="menuGoSection('bathroom-renovation')">🛁 Bathroom Renovation</button>
+  <button type="button" class="menu-item" onclick="menuGoSection('artificial-grass')">🌱 Artificial Grass</button>
   <button type="button" class="menu-item" onclick="menuGoSection('videos')">🎥 Work Videos</button>
   <button type="button" class="menu-item" onclick="menuGoSection('about')">👤 About Us</button>
   <button type="button" class="menu-item" onclick="menuGoSection('faq')">❓ FAQ</button>
@@ -542,6 +562,56 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
       <a class="btn btn-green" href="https://wa.me/27646000005" target="_blank" rel="noopener noreferrer">💬 Get FREE Quote on WhatsApp</a>
       <button type="button" class="btn btn-outline" onclick="openJobDetail('plumbing', 42)">VIEW DETAILS</button>
       <button type="button" class="btn btn-yellow" onclick="openBook('plumbing', 42)">BOOK NOW →</button>
+    </div>
+  </div>
+</section>
+
+<section id="artificial-grass">
+  <div class="ag-showcase">
+    <h2>Artificial Grass</h2>
+
+    <div class="ag-slider-wrap" id="agSliderWrap">
+      <div class="ag-counter" id="agCounter">1/9</div>
+      <button type="button" class="ag-arrow prev" onclick="agPrevSlide()" aria-label="Previous photo">‹</button>
+      <div class="ag-slides" id="agSlidesTrack">
+        <div class="ag-slide"><img src="https://i.postimg.cc/TYGzYtjj/IMG-20261226-WA9906.jpg" alt="Artificial Grass" referrerpolicy="no-referrer"></div>
+        <div class="ag-slide"><img src="https://i.postimg.cc/fWx4NGdM/IMG-20261226-WA4769.jpg" alt="Artificial Grass" referrerpolicy="no-referrer"></div>
+        <div class="ag-slide"><img src="https://i.postimg.cc/T1vZb9ZZ/IMG-20261226-WA9297.jpg" alt="Artificial Grass" referrerpolicy="no-referrer"></div>
+        <div class="ag-slide"><img src="https://i.postimg.cc/qR3PgYZy/IMG-20261226-WA2930.jpg" alt="Artificial Grass" referrerpolicy="no-referrer"></div>
+        <div class="ag-slide"><img src="https://i.postimg.cc/4x4RwWnD/IMG-20261226-WA8346.jpg" alt="Artificial Grass" referrerpolicy="no-referrer"></div>
+        <div class="ag-slide"><img src="https://i.postimg.cc/pXHH5WvL/IMG-20261226-WA4151.jpg" alt="Artificial Grass" referrerpolicy="no-referrer"></div>
+        <div class="ag-slide"><img src="https://i.postimg.cc/rpmcyfkf/IMG-20261226-WA2648.jpg" alt="Artificial Grass" referrerpolicy="no-referrer"></div>
+        <div class="ag-slide"><img src="https://i.postimg.cc/cHtSw66G/IMG-20261226-WA6338.jpg" alt="Artificial Grass" referrerpolicy="no-referrer"></div>
+        <div class="ag-slide"><img src="https://i.postimg.cc/T2mxPyZV/IMG-20261226-WA0469.jpg" alt="Artificial Grass" referrerpolicy="no-referrer"></div>
+      </div>
+      <button type="button" class="ag-arrow next" onclick="agNextSlide()" aria-label="Next photo">›</button>
+      <div class="ag-dots" id="agDots">
+        <button type="button" class="ag-dot active" onclick="agGoToSlide(0)" aria-label="Photo 1"></button>
+        <button type="button" class="ag-dot" onclick="agGoToSlide(1)" aria-label="Photo 2"></button>
+        <button type="button" class="ag-dot" onclick="agGoToSlide(2)" aria-label="Photo 3"></button>
+        <button type="button" class="ag-dot" onclick="agGoToSlide(3)" aria-label="Photo 4"></button>
+        <button type="button" class="ag-dot" onclick="agGoToSlide(4)" aria-label="Photo 5"></button>
+        <button type="button" class="ag-dot" onclick="agGoToSlide(5)" aria-label="Photo 6"></button>
+        <button type="button" class="ag-dot" onclick="agGoToSlide(6)" aria-label="Photo 7"></button>
+        <button type="button" class="ag-dot" onclick="agGoToSlide(7)" aria-label="Photo 8"></button>
+        <button type="button" class="ag-dot" onclick="agGoToSlide(8)" aria-label="Photo 9"></button>
+      </div>
+    </div>
+
+    <div class="ag-copy">
+      <h3>Tired of Brown, Dry Grass?</h3>
+      <p>Enjoy a neat, green lawn all year round without constant mowing, muddy patches, or high water bills across Parklands, Blouberg, Table View, Milnerton, Century City, and Cape Town.</p>
+
+      <h3>Design Ideas</h3>
+      <ul>
+        <li>Clean front or back garden lawns for easy weekend upkeep</li>
+        <li>Pet-friendly and kid-friendly play areas with proper drainage</li>
+        <li>Neat combinations with paving, edging, or garden beds</li>
+      </ul>
+    </div>
+
+    <div class="reno-actions">
+      <button type="button" class="btn btn-yellow" onclick="openAskHandyman()">Book Now - FREE Quote</button>
     </div>
   </div>
 </section>
@@ -997,6 +1067,83 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
 </div>
 
 <script>
+// ===== ARTIFICIAL GRASS AUTO SLIDER (EVERY 3 SECONDS + SWIPE/ARROWS/DOTS) =====
+(function initArtificialGrassSlider(){
+  var totalSlides = 9;
+  var currentIndex = 0;
+  var track = document.getElementById('agSlidesTrack');
+  var counter = document.getElementById('agCounter');
+  var dotsWrap = document.getElementById('agDots');
+  var sliderWrap = document.getElementById('agSliderWrap');
+  var autoTimer = null;
+
+  function renderSlide(idx){
+    currentIndex = (idx + totalSlides) % totalSlides;
+    if(track){
+      track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+    }
+    if(counter){
+      counter.textContent = (currentIndex + 1) + '/' + totalSlides;
+    }
+    if(dotsWrap){
+      var dots = dotsWrap.querySelectorAll('.ag-dot');
+      for(var i = 0; i < dots.length; i++){
+        dots[i].classList.toggle('active', i === currentIndex);
+      }
+    }
+  }
+
+  function startAutoPlay(){
+    stopAutoPlay();
+    autoTimer = setInterval(function(){
+      renderSlide(currentIndex + 1);
+    }, 3000);
+  }
+
+  function stopAutoPlay(){
+    if(autoTimer){
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  window.agNextSlide = function(){
+    renderSlide(currentIndex + 1);
+    startAutoPlay();
+  };
+
+  window.agPrevSlide = function(){
+    renderSlide(currentIndex - 1);
+    startAutoPlay();
+  };
+
+  window.agGoToSlide = function(idx){
+    renderSlide(idx);
+    startAutoPlay();
+  };
+
+  if(sliderWrap){
+    var touchStartX = null;
+    sliderWrap.addEventListener('touchstart', function(e){
+      if(e.touches && e.touches.length === 1){
+        touchStartX = e.touches[0].clientX;
+      }
+    }, {passive:true});
+
+    sliderWrap.addEventListener('touchend', function(e){
+      if(touchStartX !== null && e.changedTouches && e.changedTouches.length){
+        var diff = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if(diff < -40) window.agNextSlide();
+        else if(diff > 40) window.agPrevSlide();
+      }
+    }, {passive:true});
+  }
+
+  renderSlide(0);
+  startAutoPlay();
+})();
+
 // ===== INLINE ERROR HELPER =====
 function showFormError(elId, msg){
   var el = document.getElementById(elId);
@@ -2125,39 +2272,79 @@ renderFolders();
 
 <!-- GET HANDYMAN CHAT POPUP WIDGET -->
 <style>
+@keyframes ghCenterPulse{
+  0%,100%{transform:translate(-50%,-50%) scale(1)}
+  50%{transform:translate(-50%,-50%) scale(1.12)}
+}
 .gh-chat-launcher{
   position:fixed;
   bottom:20px;
   right:20px;
+  left:auto;
+  top:auto;
+  transform:none;
   z-index:9997;
   background:#0B1F3A;
   color:#FFB800;
   border:2px solid #FFB800;
   border-radius:50px;
-  padding:12px 18px;
-  font-size:14px;
+  padding:11px 16px;
+  font-size:13.5px;
   font-weight:800;
   cursor:pointer;
   box-shadow:0 8px 24px rgba(11,31,58,.45);
-  display:flex;
+  display:none;
   align-items:center;
   gap:8px;
   opacity:0;
-  pointer-events:none;
-  transition:opacity .5s ease, transform .2s ease, background .2s ease;
+  transition:opacity .45s ease, bottom .45s ease, right .45s ease, padding .35s ease, font-size .35s ease, box-shadow .35s ease, background .2s ease;
 }
-.gh-chat-launcher.gh-visible{
+.gh-chat-launcher.gh-corner{
+  display:inline-flex;
   opacity:1;
-  pointer-events:auto;
 }
-.gh-chat-launcher.gh-visible:hover{
-  transform:translateY(-2px);
+.gh-chat-launcher.gh-corner:hover{
   background:#122d52;
 }
-.gh-chat-launcher.gh-permanently-hidden{
-  display:none !important;
-  opacity:0 !important;
-  pointer-events:none !important;
+.gh-chat-launcher.gh-center-stage{
+  display:inline-flex;
+  top:50%;
+  left:50%;
+  right:auto;
+  bottom:auto;
+  transform:translate(-50%,-50%);
+  padding:13px 20px;
+  padding-right:34px;
+  font-size:14.5px;
+  box-shadow:0 16px 38px rgba(11,31,58,.6), 0 0 0 4px rgba(255,184,0,.22);
+}
+.gh-chat-launcher.gh-center-visible{
+  opacity:1;
+}
+.gh-chat-launcher.gh-center-pulsing{
+  animation:ghCenterPulse 1.15s ease-in-out infinite;
+}
+.gh-center-dismiss{
+  display:none;
+  position:absolute;
+  top:-7px;
+  right:-7px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#FFB800;
+  color:#0B1F3A;
+  border:2px solid #0B1F3A;
+  font-size:11px;
+  font-weight:800;
+  line-height:1;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  padding:0;
+}
+.gh-chat-launcher.gh-center-stage .gh-center-dismiss{
+  display:inline-flex;
 }
 .gh-chat-popup{
   display:none;
@@ -2371,14 +2558,20 @@ renderFolders();
   .gh-chat-launcher{
     right:14px;
     bottom:14px;
-    padding:11px 16px;
-    font-size:13px;
+    padding:10px 14px;
+    font-size:12.5px;
+  }
+  .gh-chat-launcher.gh-center-stage{
+    padding:12px 18px;
+    padding-right:32px;
+    font-size:13.5px;
   }
 }
 </style>
 
-<button type="button" class="gh-chat-launcher" id="ghChatLauncher" onclick="ghToggleChat()" aria-label="Open GET HANDYMAN chat">
+<button type="button" class="gh-chat-launcher" id="ghChatLauncher" onclick="ghHandleLauncherClick()" aria-label="Open GET HANDYMAN chat">
   <span>💬</span><span>Chat With Us</span>
+  <span class="gh-center-dismiss" id="ghCenterDismiss" onclick="ghDismissCenterToCorner(event)" aria-label="Move chat button to corner" title="Move to corner">✕</span>
 </button>
 
 <div class="gh-chat-popup" id="ghChatPopup" role="dialog" aria-label="GET HANDYMAN quick chat">
@@ -2493,7 +2686,6 @@ renderFolders();
 (function(){
   var GH_WA_NUMBER = '27646000005';
   var GH_EMAIL = 'veerwisskes2@gmail.com';
-  var GH_SESSION_KEY = 'ghQuickHelpCompleted';
   var ghBooking = {
     service: '',
     name: '',
@@ -2503,67 +2695,100 @@ renderFolders();
     details: ''
   };
 
-  var ghPulseTimer = null;
-  var ghPulseStopped = false;
-  var ghCompletedThisVisit = false;
+  var ghCycleTimer = null;
+  var ghCycleStopped = false;
+  var ghLockedToCorner = false;
+  var ghBookingCompleted = false;
 
-  try {
-    if (sessionStorage.getItem(GH_SESSION_KEY) === '1') {
-      ghCompletedThisVisit = true;
-      ghPulseStopped = true;
-    }
-  } catch(e) {}
-
-  function ghClearPulseTimer(){
-    if(ghPulseTimer){
-      clearTimeout(ghPulseTimer);
-      ghPulseTimer = null;
+  function ghClearCycleTimer(){
+    if(ghCycleTimer){
+      clearTimeout(ghCycleTimer);
+      ghCycleTimer = null;
     }
   }
 
-  function ghHideLauncherCompletely(){
-    ghClearPulseTimer();
+  function ghIsPopupOpen(){
+    var popup = document.getElementById('ghChatPopup');
+    return !!(popup && popup.classList.contains('open'));
+  }
+
+  function ghHideButton(){
     var launcher = document.getElementById('ghChatLauncher');
-    if(launcher){
-      launcher.classList.remove('gh-visible');
-      launcher.classList.add('gh-permanently-hidden');
-    }
+    if(!launcher) return;
+    launcher.classList.remove('gh-center-stage');
+    launcher.classList.remove('gh-center-visible');
+    launcher.classList.remove('gh-center-pulsing');
+    launcher.classList.remove('gh-corner');
+    launcher.style.display = 'none';
   }
 
-  function ghStopPulsePermanently(){
-    ghPulseStopped = true;
-    ghClearPulseTimer();
+  function ghShowInCenter(){
+    if(ghCycleStopped || ghLockedToCorner || ghBookingCompleted || ghIsPopupOpen()){
+      ghHideButton();
+      return;
+    }
     var launcher = document.getElementById('ghChatLauncher');
-    if(launcher && !ghCompletedThisVisit){
-      launcher.classList.add('gh-visible');
-    }
+    if(!launcher) return;
+
+    launcher.classList.remove('gh-corner');
+    launcher.style.display = 'inline-flex';
+    launcher.classList.add('gh-center-stage');
+
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        if(ghCycleStopped || ghLockedToCorner || ghBookingCompleted || ghIsPopupOpen()){
+          ghHideButton();
+          return;
+        }
+        launcher.classList.add('gh-center-visible');
+        launcher.classList.add('gh-center-pulsing');
+      });
+    });
+
+    ghClearCycleTimer();
+    ghCycleTimer = setTimeout(function(){
+      ghHideButton();
+      if(ghCycleStopped || ghLockedToCorner || ghBookingCompleted || ghIsPopupOpen()) return;
+      ghCycleTimer = setTimeout(function(){
+        ghShowInCenter();
+      }, 11000);
+    }, 6000);
   }
 
-  function ghHidePulseButton(){
-    if(ghPulseStopped || ghCompletedThisVisit) return;
+  function ghStartCenterCycle(){
+    if(ghLockedToCorner || ghBookingCompleted){
+      ghPlaceInBottomRightCorner();
+      return;
+    }
+    ghClearCycleTimer();
+    ghCycleStopped = false;
+    ghHideButton();
+    if(ghIsPopupOpen()) return;
+    ghCycleTimer = setTimeout(function(){
+      ghShowInCenter();
+    }, 11000);
+  }
+
+  function ghStopCenterCycle(){
+    ghCycleStopped = true;
+    ghClearCycleTimer();
+    ghHideButton();
+  }
+
+  function ghPlaceInBottomRightCorner(){
+    ghClearCycleTimer();
+    ghCycleStopped = true;
+    ghLockedToCorner = true;
     var launcher = document.getElementById('ghChatLauncher');
-    if(launcher){
-      launcher.classList.remove('gh-visible');
-    }
-    ghClearPulseTimer();
-    ghPulseTimer = setTimeout(ghShowPulseButton, 11000);
+    if(!launcher) return;
+    launcher.classList.remove('gh-center-stage');
+    launcher.classList.remove('gh-center-visible');
+    launcher.classList.remove('gh-center-pulsing');
+    launcher.style.display = 'inline-flex';
+    launcher.classList.add('gh-corner');
   }
 
-  function ghShowPulseButton(){
-    if(ghPulseStopped || ghCompletedThisVisit) return;
-    var launcher = document.getElementById('ghChatLauncher');
-    if(launcher){
-      launcher.classList.add('gh-visible');
-    }
-    ghClearPulseTimer();
-    ghPulseTimer = setTimeout(ghHidePulseButton, 6000);
-  }
-
-  if (ghCompletedThisVisit) {
-    ghHideLauncherCompletely();
-  } else {
-    ghPulseTimer = setTimeout(ghShowPulseButton, 11000);
-  }
+  ghStartCenterCycle();
 
   function ghShowErr(msg){
     var el = document.getElementById('ghChatError');
@@ -2578,16 +2803,33 @@ renderFolders();
     el.style.display = 'none';
   }
 
+  window.ghDismissCenterToCorner = function(e){
+    if(e){
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    ghPlaceInBottomRightCorner();
+  };
+
+  window.ghHandleLauncherClick = function(){
+    ghStopCenterCycle();
+    window.ghToggleChat(true);
+  };
+
   window.ghToggleChat = function(forceOpen){
-    if(ghCompletedThisVisit && forceOpen !== false) return;
     var popup = document.getElementById('ghChatPopup');
     if(!popup) return;
     var shouldOpen = (typeof forceOpen === 'boolean') ? forceOpen : !popup.classList.contains('open');
     if(shouldOpen){
-      ghStopPulsePermanently();
+      ghStopCenterCycle();
       popup.classList.add('open');
     } else {
       popup.classList.remove('open');
+      if(ghBookingCompleted){
+        ghPlaceInBottomRightCorner();
+      } else {
+        ghStartCenterCycle();
+      }
     }
   };
 
@@ -2664,6 +2906,7 @@ renderFolders();
   }
 
   function ghShowThankYouScreen(){
+    ghBookingCompleted = true;
     var customerName = (ghBooking.name || document.getElementById('ghInputName').value || '').trim() || 'there';
     var msgEl = document.getElementById('ghThankYouMessage');
     if(msgEl){
@@ -2686,17 +2929,12 @@ renderFolders();
   };
 
   window.ghFinishAndDismissChat = function(){
-    ghCompletedThisVisit = true;
-    ghPulseStopped = true;
-    ghClearPulseTimer();
-    try {
-      sessionStorage.setItem(GH_SESSION_KEY, '1');
-    } catch(e) {}
+    ghBookingCompleted = true;
     var popup = document.getElementById('ghChatPopup');
     if(popup){
       popup.classList.remove('open');
     }
-    ghHideLauncherCompletely();
+    ghPlaceInBottomRightCorner();
   };
 })();
 </script>
