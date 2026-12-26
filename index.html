@@ -215,7 +215,7 @@ h2{font-size:28px;color:#111}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .folder{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06);border:1px solid #e5e7eb;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
 .folder:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.09)}
-.folder img{width:100%;height:155px;object-fit:cover;background:#e5e7eb}
+.folder img{width:100%;height:155px;object-fit:cover;background:#e5e7eb;cursor:pointer}
 .folder-body{padding:16px;display:flex;flex-direction:column;flex:1}
 .folder-body h3{font-size:16px;color:#111}
 .folder-body p{font-size:12px;color:#555;margin:6px 0 14px;flex:1;line-height:1.5}
@@ -239,7 +239,7 @@ h2{font-size:28px;color:#111}
 
 /* Job Rows */
 .job-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;padding:13px 15px;border-radius:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);border:1px solid #e5e7eb}
-.job-row img{width:58px;height:58px;object-fit:cover;border-radius:10px;flex-shrink:0;background:#e5e7eb}
+.job-row img{width:58px;height:58px;object-fit:cover;border-radius:10px;flex-shrink:0;background:#e5e7eb;cursor:pointer}
 .job-row .job-info{flex:1}
 .job-row b{font-size:14px;display:block;color:#111}
 .job-row small{color:#666;font-size:12px}
@@ -505,7 +505,7 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:4px;color:#111}
     <button type="button" class="btn btn-blue" onclick="openAskHandyman()">✉️ Custom Quote</button>
   </div>
   <div class="stats-row">
-    <div class="stat-card"><div class="stat-num">100+</div><div class="stat-label">Home Services</div></div>
+    <div class="stat-card"><div class="stat-num">200+</div><div class="stat-label">Home Services</div></div>
     <div class="stat-card"><div class="stat-num">4.9 ★</div><div class="stat-label">Customer Rating</div></div>
     <div class="stat-card"><div class="stat-num">24/7</div><div class="stat-label">Urgent Support</div></div>
   </div>
@@ -1349,6 +1349,47 @@ const ALL_ROOFING_PHOTOS = [
   "https://i.postimg.cc/JhHQKsGr/IMG-20261224-WA0059.jpg"
 ];
 
+// ===== ALL PLUMBING PHOTOS (37) =====
+const ALL_PLUMBING_PHOTOS = [
+  "https://i.postimg.cc/nrN4RCKK/PLUMBING7.jpg",
+  "https://i.postimg.cc/L8sgkWjn/Plumbing-Fix-Burst-Pipe.jpg",
+  "https://i.postimg.cc/qqM6mD9f/Plumbing-Install-Water-Tank.jpg",
+  "https://i.postimg.cc/yNpN8YTS/IMG-20261226-WA1895.jpg",
+  "https://i.postimg.cc/7ZDhBR6j/IMG-20261226-WA0093.jpg",
+  "https://i.postimg.cc/xTLq3Q9B/IMG-20261226-WA7889.jpg",
+  "https://i.postimg.cc/qRgdbsyQ/IMG-20261226-WA3054.jpg",
+  "https://i.postimg.cc/QdksHxjW/IMG-20261226-WA8330.jpg",
+  "https://i.postimg.cc/265zpRRv/IMG-20261226-WA5815.jpg",
+  "https://i.postimg.cc/xdvkjSZn/IMG-20261226-WA0159.jpg",
+  "https://i.postimg.cc/X7qyfmrf/IMG-20261226-WA3803.jpg",
+  "https://i.postimg.cc/prG5NY6X/IMG-20261226-WA0454.jpg",
+  "https://i.postimg.cc/vByV5mnZ/IMG-20261226-WA3216.jpg",
+  "https://i.postimg.cc/prqzWtpW/IMG-20261226-WA8757.jpg",
+  "https://i.postimg.cc/pXsJxKF2/IMG-20261226-WA3192.jpg",
+  "https://i.postimg.cc/hvg14rsG/IMG-20261226-WA7891.jpg",
+  "https://i.postimg.cc/d3mnGX3p/IMG-20261226-WA2014.jpg",
+  "https://i.postimg.cc/rpKh7QZs/IMG-20261226-WA6741.jpg",
+  "https://i.postimg.cc/ht4Z1S9m/IMG-20261226-WA2087.jpg",
+  "https://i.postimg.cc/gcR7Ytz6/IMG-20261226-WA9133.jpg",
+  "https://i.postimg.cc/QtKyK0pd/IMG-20261226-WA3672.jpg",
+  "https://i.postimg.cc/mDKKm0bk/IMG-20261226-WA9836.jpg",
+  "https://i.postimg.cc/y6MzjSdS/IMG-20261226-WA4390.jpg",
+  "https://i.postimg.cc/qqCjgqHh/IMG-20261226-WA3969.jpg",
+  "https://i.postimg.cc/3RNL59Lk/IMG-20261226-WA9593.jpg",
+  "https://i.postimg.cc/LsNybG3N/IMG-20261226-WA4236.jpg",
+  "https://i.postimg.cc/y8hpFDg0/IMG-20261226-WA9426.jpg",
+  "https://i.postimg.cc/FHXndyK2/IMG-20261226-WA3106.jpg",
+  "https://i.postimg.cc/Bbd7CDBn/IMG-20261226-WA1328.jpg",
+  "https://i.postimg.cc/hjZ5fNJr/IMG-20261226-WA5645.jpg",
+  "https://i.postimg.cc/hjtY4KGd/IMG-20261226-WA9020.jpg",
+  "https://i.postimg.cc/HL2KCrdN/IMG-20261226-WA2818.jpg",
+  "https://i.postimg.cc/YSkVV6KG/IMG-20261226-WA6850.jpg",
+  "https://i.postimg.cc/50sZ86rq/IMG-20261226-WA5452.jpg",
+  "https://i.postimg.cc/J0gvdSMM/IMG-20261226-WA9402.jpg",
+  "https://i.postimg.cc/MZrCTfVZ/IMG-20261226-WA4420.jpg",
+  "https://i.postimg.cc/YCQZbXVj/IMG-20261226-WA0824.jpg"
+];
+
 // ===== SERVICES DATA =====
 const SERVICES=[
 {id:"plumbing",icon:"🔧",name:"Plumbing",img:"https://i.postimg.cc/VvfwJrWv/Bathroom-Renovation-Plumbing.jpg",desc:"Leaks, taps, toilets, drains, geysers & installations.",jobs:[
@@ -1395,7 +1436,7 @@ const SERVICES=[
 {icon:"🔧",name:"Leak Detection",price:"From R650",link:"https://i.postimg.cc/yxnq0CF4/bcad6034bcab850900553ae979dcdf39.jpg",desc:"Locate hidden water leaks"},
 {icon:"🔧",name:"Pipe Replacement / Repiping",price:"From R950",link:"https://i.postimg.cc/Wz1799RM/Replace-Pipes-Repiping.jpg",desc:"Replace old or damaged pipes"},
 {icon:"🔧",name:"Bathroom Renovation in Cape Town - Full Tiling & Plumbing",price:"From R3,500",link:"https://i.postimg.cc/9QKj5L8C/IMG-20261220-WA4763.jpg",gallery:BATHROOM_RENO_PHOTOS,desc:"From bare walls to a brand new bathroom: full wall & floor tiling, new toilet, wall-hung basin with modern tap, mirror, towel rail, and complete plumbing."}
-],photos:["https://i.postimg.cc/VsZKCGf3/Plumbing-Fix-Leak.jpg","https://i.postimg.cc/NG2Hdp7B/Plumbing-Fix-Tap.jpg","https://i.postimg.cc/rsVNr43F/Plumbing-Fix-Toilet.jpg"]},
+],photos:ALL_PLUMBING_PHOTOS},
 
 {id:"painting",icon:"🎨",name:"Painting",img:"https://i.postimg.cc/1t5M4wjR/Painting.jpg",desc:"Interior, exterior, ceiling, door & wall painting.",jobs:[
 {icon:"🎨",name:"Single Room Painting",price:"From R1,800",link:"https://i.postimg.cc/pXnj2NBp/Single-room-painting.jpg",desc:"Paint single room walls"},
@@ -1558,6 +1599,15 @@ let currentService=null,currentJob=null,currentJobServiceId=null,currentFolderId
 let currentPhotoList=[],currentPhotoIndex=0;
 
 function getGalleryConfigForFolder(id){
+  if(id==="plumbing"){
+    return {
+      buttonText: "Click here to see all Plumbing service",
+      hideText: "🔼 Hide all Plumbing service pictures",
+      headingText: "🔧 All Plumbing Service Pictures (" + ALL_PLUMBING_PHOTOS.length + ")",
+      labelPrefix: "Plumbing Service Picture",
+      photos: ALL_PLUMBING_PHOTOS
+    };
+  }
   if(id==="paving"){
     return {
       buttonText: "Click here to see all Paving service",
@@ -1632,7 +1682,7 @@ function getAllJobsList(){
 function renderFolders(list){
   let data=(list||SERVICES);
   document.getElementById('folders').innerHTML=data.map(s=>{
-    return `<div class="folder"><img src="${s.img}" alt="${s.name}" loading="lazy" onerror="handleImageFallback(this)"><div class="folder-body"><h3>${s.icon} ${s.name}</h3><p>${s.jobs.length} Jobs • ${s.desc}</p><button type="button" class="open-btn" onclick="openFolder('${s.id}')">Open Service</button></div></div>`;
+    return `<div class="folder"><img src="${s.img}" alt="${s.name}" loading="lazy" onclick="openFolder('${s.id}')" onerror="handleImageFallback(this)"><div class="folder-body"><h3>${s.icon} ${s.name}</h3><p>${s.jobs.length} Jobs • ${s.desc}</p><button type="button" class="open-btn" onclick="openFolder('${s.id}')">Open Service</button></div></div>`;
   }).join('');
 }
 
@@ -1658,7 +1708,7 @@ function searchJobs(q){
     else{
       top.innerHTML='<p style="font-weight:700;margin:8px 0;color:#fff;">✅ '+matched.length+' job(s) found:</p>'+matched.slice(0,15).map(item=>{
         let realIdx=allJobs.findIndex(a=>a.serviceId===item.serviceId&&a.jobName===item.jobName);
-        return '<div class="job-row"><img src="'+item.serviceImg+'" alt="'+item.jobName+'" loading="lazy" onerror="handleImageFallback(this)"><div class="job-info"><b>'+item.icon+' '+item.serviceName+' - '+item.jobName+'</b><small>'+item.desc+'</small></div><div class="job-actions"><span class="price">'+item.price+' <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button type="button" class="mini mini-view" onclick="openJobDetailAll('+realIdx+')">👁️ View</button><button type="button" class="mini mini-book" onclick="openBookJobAll('+realIdx+')">BOOK NOW →</button></div></div></div>';
+        return '<div class="job-row"><img src="'+item.serviceImg+'" alt="'+item.jobName+'" loading="lazy" onclick="openJobDetailAll('+realIdx+')" onerror="handleImageFallback(this)"><div class="job-info"><b>'+item.icon+' '+item.serviceName+' - '+item.jobName+'</b><small>'+item.desc+'</small></div><div class="job-actions"><span class="price">'+item.price+' <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button type="button" class="mini mini-view" onclick="openJobDetailAll('+realIdx+')">👁️ View</button><button type="button" class="mini mini-book" onclick="openBookJobAll('+realIdx+')">BOOK NOW →</button></div></div></div>';
       }).join('');
     }
   }
@@ -1669,7 +1719,7 @@ function renderAllJobsList(list){
   let allJobs=getAllJobsList();
   document.getElementById('folderJobsList').innerHTML=list.map(item=>{
     let realIdx=allJobs.findIndex(a=>a.serviceId===item.serviceId&&a.jobName===item.jobName);
-    return `<div class="job-row"><img src="${item.serviceImg}" alt="${item.jobName}" loading="lazy" onerror="handleImageFallback(this)"><div class="job-info"><b>${item.icon} ${item.serviceName} - ${item.jobName}</b><small>${item.desc}</small></div><div class="job-actions"><span class="price">${item.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button type="button" class="mini mini-view" onclick="openJobDetailAll(${realIdx})">👁️ View</button><button type="button" class="mini mini-book" onclick="openBookJobAll(${realIdx})">BOOK NOW →</button></div></div></div>`;
+    return `<div class="job-row"><img src="${item.serviceImg}" alt="${item.jobName}" loading="lazy" onclick="openJobDetailAll(${realIdx})" onerror="handleImageFallback(this)"><div class="job-info"><b>${item.icon} ${item.serviceName} - ${item.jobName}</b><small>${item.desc}</small></div><div class="job-actions"><span class="price">${item.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button type="button" class="mini mini-view" onclick="openJobDetailAll(${realIdx})">👁️ View</button><button type="button" class="mini mini-book" onclick="openBookJobAll(${realIdx})">BOOK NOW →</button></div></div></div>`;
   }).join('');
   document.getElementById('folderNoResult').style.display=list.length===0?'block':'none';
   let c=document.getElementById('folderSearchCount');if(c)c.innerText=list.length+" jobs shown";
@@ -1687,7 +1737,7 @@ function filterFolderJobs(q){
     let jobs=!q?s.jobs:s.jobs.filter(j=>j.name.toLowerCase().includes(q)||j.desc.toLowerCase().includes(q));
     document.getElementById('folderJobsList').innerHTML=jobs.map(j=>{
       let ri=s.jobs.findIndex(x=>x.name===j.name);
-      return `<div class="job-row"><img src="${j.link}" alt="${j.name}" loading="lazy" onerror="handleImageFallback(this)"><div class="job-info"><b>${j.icon} ${s.name} - ${j.name}</b><small>${j.desc}</small></div><div class="job-actions"><span class="price">${j.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button type="button" class="mini mini-view" onclick="openJobDetail('${s.id}',${ri})">👁️ View</button><button type="button" class="mini mini-book" onclick="openBookJob('${s.id}',${ri})">BOOK NOW →</button></div></div></div>`;
+      return `<div class="job-row"><img src="${j.link}" alt="${j.name}" loading="lazy" onclick="openJobDetail('${s.id}',${ri})" onerror="handleImageFallback(this)"><div class="job-info"><b>${j.icon} ${s.name} - ${j.name}</b><small>${j.desc}</small></div><div class="job-actions"><span class="price">${j.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button type="button" class="mini mini-view" onclick="openJobDetail('${s.id}',${ri})">👁️ View</button><button type="button" class="mini mini-book" onclick="openBookJob('${s.id}',${ri})">BOOK NOW →</button></div></div></div>`;
     }).join('');
     document.getElementById('folderNoResult').style.display=jobs.length===0?'block':'none';
     let c=document.getElementById('folderSearchCount');if(c)c.innerText=jobs.length+" jobs shown";
@@ -1719,7 +1769,7 @@ function openFolder(id){
     if(!currentService)return;
     document.getElementById('folderOpenTitle').innerText=currentService.name+" ("+currentService.jobs.length+" Jobs)";
     document.getElementById('folderOpenDesc').innerText=currentService.desc;
-    document.getElementById('folderJobsList').innerHTML=currentService.jobs.map((j,idx)=>`<div class="job-row"><img src="${j.link}" alt="${j.name}" loading="lazy" onerror="handleImageFallback(this)"><div class="job-info"><b>${j.icon} ${currentService.name} - ${j.name}</b><small>${j.desc}</small></div><div class="job-actions"><span class="price">${j.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button type="button" class="mini mini-view" onclick="openJobDetail('${currentService.id}',${idx})">👁️ View</button><button type="button" class="mini mini-book" onclick="openBookJob('${currentService.id}',${idx})">BOOK NOW →</button></div></div></div>`).join('');
+    document.getElementById('folderJobsList').innerHTML=currentService.jobs.map((j,idx)=>`<div class="job-row"><img src="${j.link}" alt="${j.name}" loading="lazy" onclick="openJobDetail('${currentService.id}',${idx})" onerror="handleImageFallback(this)"><div class="job-info"><b>${j.icon} ${currentService.name} - ${j.name}</b><small>${j.desc}</small></div><div class="job-actions"><span class="price">${j.price} <span class="labour-badge">Labour Only</span></span><div class="mini-btns"><button type="button" class="mini mini-view" onclick="openJobDetail('${currentService.id}',${idx})">👁️ View</button><button type="button" class="mini mini-book" onclick="openBookJob('${currentService.id}',${idx})">BOOK NOW →</button></div></div></div>`).join('');
     let c=document.getElementById('folderSearchCount');if(c)c.innerText=currentService.jobs.length+" jobs shown";
   }
   document.getElementById('services').style.display='none';
