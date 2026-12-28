@@ -3143,15 +3143,38 @@
         });
         document.getElementById('bookingModalForm')?.addEventListener('submit', (e) => {
           e.preventDefault();
-          const name = document.getElementById('bookingNameInput')?.value.trim();
-          const svc = document.getElementById('bookingServiceSelect')?.value;
-          const suburb = document.getElementById('bookingSuburbInput')?.value.trim();
-          const date = document.getElementById('bookingDateInput')?.value;
+
+          const service = (document.getElementById('bookingServiceSelect')?.value || '').trim();
+          const name = (document.getElementById('bookingNameInput')?.value || '').trim();
+          const phone = (document.getElementById('bookingPhoneInput')?.value || '').trim();
+          const suburb = (document.getElementById('bookingSuburbInput')?.value || '').trim();
+          const date = (document.getElementById('bookingDateInput')?.value || '').trim();
+          const notes = (document.getElementById('bookingNotesInput')?.value || '').trim();
           const conf = document.getElementById('bookingConfirmationBox');
-          if (conf) {
-            conf.textContent = `Booking request noted for ${name} (${svc}) in ${suburb} on ${date}. For immediate confirmation or photo quotes, WhatsApp +27 64 600 0005.`;
+
+          if (!conf) return;
+
+          if (!name || !phone || !suburb) {
+            conf.textContent = 'Please fill in Your Name, Phone / WhatsApp, and Cape Town Suburb before confirming your booking.';
             conf.classList.remove('hidden');
+            return;
           }
+
+          const message = [
+            'Hello Get Handyman, I want to book:',
+            `Service: ${service}`,
+            `Name: ${name}`,
+            `Phone: ${phone}`,
+            `Suburb: ${suburb}`,
+            `Preferred Date: ${date}`,
+            `Job Notes: ${notes}`
+          ].join('\n');
+
+          const whatsappUrl = 'https://wa.me/27646000005?text=' + encodeURIComponent(message);
+          window.open(whatsappUrl, '_blank');
+
+          conf.textContent = `Your booking request for ${name} (${service}) is opening in WhatsApp — please press Send in WhatsApp to confirm.`;
+          conf.classList.remove('hidden');
         });
 
         // Lightbox events
