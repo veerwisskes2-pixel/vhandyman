@@ -304,7 +304,15 @@
         <div class="grid md:grid-cols-3 gap-6">
           <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs hover:shadow-xl transition flex flex-col justify-between">
             <div class="space-y-3">
-              <div class="w-12 h-12 rounded-2xl bg-gold-soft text-navy flex items-center justify-center text-xl font-black">🔧</div>
+              <div class="w-14 h-14 rounded-2xl overflow-hidden bg-gold-soft border border-slate-200 shrink-0">
+                <img
+                  src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=200&q=80&auto=format&fit=crop"
+                  alt="Plumbing Services"
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                  onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=200&q=80&auto=format&fit=crop';"
+                />
+              </div>
               <h3 class="text-xl font-black text-navy">Plumbing Services</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
                 From leaking taps, burst pipes, and blocked toilets to sink unblocking, drain Cleaning, and geyser repairs across Parklands, Blouberg, Table View, Milnerton &amp; Century City.
@@ -318,7 +326,15 @@
 
           <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs hover:shadow-xl transition flex flex-col justify-between">
             <div class="space-y-3">
-              <div class="w-12 h-12 rounded-2xl bg-gold-soft text-navy flex items-center justify-center text-xl font-black">🎨</div>
+              <div class="w-14 h-14 rounded-2xl overflow-hidden bg-gold-soft border border-slate-200 shrink-0">
+                <img
+                  src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=200&q=80&auto=format&fit=crop"
+                  alt="Painting Services"
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                  onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=200&q=80&auto=format&fit=crop';"
+                />
+              </div>
               <h3 class="text-xl font-black text-navy">Painting Services</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
                 We handle interior and exterior house painting, single rooms, boundary walls, ceilings, doors, and roof coatings with clean prep work and lasting finishes throughout Cape Town.
@@ -332,7 +348,15 @@
 
           <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs hover:shadow-xl transition flex flex-col justify-between">
             <div class="space-y-3">
-              <div class="w-12 h-12 rounded-2xl bg-gold-soft text-navy flex items-center justify-center text-xl font-black">🏠</div>
+              <div class="w-14 h-14 rounded-2xl overflow-hidden bg-gold-soft border border-slate-200 shrink-0">
+                <img
+                  src="https://images.unsplash.com/photo-1632759145351-1d592919f522?w=200&q=80&auto=format&fit=crop"
+                  alt="Roofing, Waterproofing & Handyman"
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                  onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=200&q=80&auto=format&fit=crop';"
+                />
+              </div>
               <h3 class="text-xl font-black text-navy">Roofing, Waterproofing &amp; Handyman</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
                 Roof leak repairs, roof and flat roof waterproofing, gutter Cleaning &amp; repairs, roof tiles, chimney &amp; damp repairs, plus general handyman work, tiling, ceilings, paving &amp; Cleaning.
@@ -3116,7 +3140,7 @@
           renderCeilingJobs(active ? active.getAttribute('data-ceil-cat') : 'All 8 Jobs', e.target.value);
         });
 
-        // Cleaning filters & search
+        // Deep Clean and General Cleaning filters & search
         document.querySelectorAll('.clean-filter-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             document.querySelectorAll('.clean-filter-btn').forEach((b) => {
@@ -3150,7 +3174,7 @@
           renderGeneralWorkJobs(active ? active.getAttribute('data-gen-cat') : 'All 17 Jobs', e.target.value);
         });
 
-        // Roofing filters & search
+        // Roofing and Waterproofing filters & search
         document.querySelectorAll('.roof-filter-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             document.querySelectorAll('.roof-filter-btn').forEach((b) => {
@@ -3197,15 +3221,21 @@
           });
         });
 
-        // Area checker
+        // Area filter
         document.getElementById('areaCheckerInput')?.addEventListener('input', (e) => {
           renderAreas(e.target.value);
         });
 
         // Global search inputs
-        document.getElementById('headerSearchInput')?.addEventListener('input', (e) => renderGlobalSearch(e.target.value, 'headerSearchDropdown'));
-        document.getElementById('mobileSearchInput')?.addEventListener('input', (e) => renderGlobalSearch(e.target.value, 'mobileSearchDropdown'));
-        document.getElementById('heroSearchInput')?.addEventListener('input', (e) => renderGlobalSearch(e.target.value, 'heroSearchDropdown'));
+        document.getElementById('headerSearchInput')?.addEventListener('input', (e) => {
+          renderGlobalSearch(e.target.value, 'headerSearchDropdown');
+        });
+        document.getElementById('mobileSearchInput')?.addEventListener('input', (e) => {
+          renderGlobalSearch(e.target.value, 'mobileSearchDropdown');
+        });
+        document.getElementById('heroSearchInput')?.addEventListener('input', (e) => {
+          renderGlobalSearch(e.target.value, 'heroSearchDropdown');
+        });
 
         // Booking modal events
         document.getElementById('closeBookingModalBtn')?.addEventListener('click', closeBookingModal);
@@ -3214,38 +3244,24 @@
         });
         document.getElementById('bookingModalForm')?.addEventListener('submit', (e) => {
           e.preventDefault();
-
-          const service = (document.getElementById('bookingServiceSelect')?.value || '').trim();
-          const name = (document.getElementById('bookingNameInput')?.value || '').trim();
-          const phone = (document.getElementById('bookingPhoneInput')?.value || '').trim();
-          const suburb = (document.getElementById('bookingSuburbInput')?.value || '').trim();
-          const date = (document.getElementById('bookingDateInput')?.value || '').trim();
-          const notes = (document.getElementById('bookingNotesInput')?.value || '').trim();
+          const svc = document.getElementById('bookingServiceSelect')?.value || 'General Maintenance';
+          const name = document.getElementById('bookingNameInput')?.value.trim() || '';
+          const phone = document.getElementById('bookingPhoneInput')?.value.trim() || '';
+          const suburb = document.getElementById('bookingSuburbInput')?.value.trim() || '';
+          const date = document.getElementById('bookingDateInput')?.value || '';
           const conf = document.getElementById('bookingConfirmationBox');
-
-          if (!conf) return;
-
-          if (!name || !phone || !suburb) {
-            conf.textContent = 'Please fill in Your Name, Phone / WhatsApp, and Cape Town Suburb before confirming your booking.';
+          if (conf) {
+            conf.textContent = `Booking request prepared for ${name} (${suburb}, ${date}) — ${svc}. Call +27 64 600 0005 or WhatsApp photo details to confirm immediately.`;
             conf.classList.remove('hidden');
-            return;
           }
-
-          const message = [
-            'Hello Get Handyman, I want to book:',
-            `Service: ${service}`,
-            `Name: ${name}`,
-            `Phone: ${phone}`,
-            `Suburb: ${suburb}`,
-            `Preferred Date: ${date}`,
-            `Job Notes: ${notes}`
-          ].join('\n');
-
-          const whatsappUrl = 'https://wa.me/27646000005?text=' + encodeURIComponent(message);
-          window.open(whatsappUrl, '_blank');
-
-          conf.textContent = `Your booking request for ${name} (${service}) is opening in WhatsApp — please press Send in WhatsApp to confirm.`;
-          conf.classList.remove('hidden');
+          const summaryText = `Hi GET HANDYMAN, I would like to book: ${svc}. Name: ${name}, Phone: ${phone}, Suburb: ${suburb}, Date: ${date}.`;
+          const msgBox = document.getElementById('liveChatMessages');
+          if (msgBox) {
+            const note = document.createElement('div');
+            note.className = 'bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-emerald-900 font-semibold';
+            note.textContent = summaryText;
+            msgBox.appendChild(note);
+          }
         });
 
         // Lightbox events
@@ -3253,65 +3269,64 @@
         document.getElementById('lightboxModal')?.addEventListener('click', (e) => {
           if (e.target.id === 'lightboxModal') closeLightbox();
         });
-        document.getElementById('lightboxPrevBtn')?.addEventListener('click', () => {
+        document.getElementById('lightboxPrevBtn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
           if (!lbPhotos.length) return;
           lbIndex = (lbIndex - 1 + lbPhotos.length) % lbPhotos.length;
           updateLightboxView();
         });
-        document.getElementById('lightboxNextBtn')?.addEventListener('click', () => {
+        document.getElementById('lightboxNextBtn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
           if (!lbPhotos.length) return;
           lbIndex = (lbIndex + 1) % lbPhotos.length;
           updateLightboxView();
         });
 
-        // Live Chat events
+        // Live Chat toggle & form
         document.getElementById('liveChatToggleBtn')?.addEventListener('click', () => {
-          const panel = document.getElementById('liveChatPanel');
-          if (panel) panel.classList.toggle('hidden');
+          document.getElementById('liveChatPanel')?.classList.toggle('hidden');
         });
         document.getElementById('closeLiveChatBtn')?.addEventListener('click', () => {
-          const panel = document.getElementById('liveChatPanel');
-          if (panel) panel.classList.add('hidden');
+          document.getElementById('liveChatPanel')?.classList.add('hidden');
         });
         document.getElementById('liveChatForm')?.addEventListener('submit', (e) => {
           e.preventDefault();
-          const inp = document.getElementById('liveChatInput');
-          const txt = inp ? inp.value.trim() : '';
+          const input = document.getElementById('liveChatInput');
+          const txt = input?.value.trim() || '';
           if (!txt) return;
-          const answer = findChatAnswer(txt);
-          appendChatExchange(txt, answer);
-          if (inp) inp.value = '';
+          input.value = '';
+          const replyText = findChatAnswer(txt);
+          appendChatExchange(txt, replyText);
         });
 
         // Review form
         document.getElementById('addReviewForm')?.addEventListener('submit', (e) => {
           e.preventDefault();
-          const name = document.getElementById('reviewNameInput')?.value.trim();
-          const suburb = document.getElementById('reviewSuburbInput')?.value.trim();
-          const text = document.getElementById('reviewTextInput')?.value.trim();
+          const name = document.getElementById('reviewNameInput')?.value.trim() || '';
+          const suburb = document.getElementById('reviewSuburbInput')?.value.trim() || '';
+          const text = document.getElementById('reviewTextInput')?.value.trim() || '';
           if (!name || !suburb || !text) return;
           REVIEWS.unshift({ name, suburb, rating: '5.0', text });
           renderReviews();
           e.target.reset();
-          const msg = document.getElementById('reviewStatusMsg');
-          if (msg) {
-            msg.textContent = 'Thank you! Your review has been added.';
-            msg.classList.remove('hidden');
+          const status = document.getElementById('reviewStatusMsg');
+          if (status) {
+            status.textContent = 'Thank you! Your review has been added to this page.';
+            status.classList.remove('hidden');
           }
         });
 
-        // Contact form
+        // Contact page form
         document.getElementById('contactPageForm')?.addEventListener('submit', (e) => {
           e.preventDefault();
-          const name = document.getElementById('contactNameInput')?.value.trim();
-          const service = document.getElementById('contactServiceInput')?.value.trim();
-          const suburb = document.getElementById('contactSuburbInput')?.value.trim();
+          const name = document.getElementById('contactNameInput')?.value.trim() || '';
+          const suburb = document.getElementById('contactSuburbInput')?.value.trim() || '';
+          const svc = document.getElementById('contactServiceInput')?.value.trim() || '';
           const fb = document.getElementById('contactFormFeedback');
           if (fb) {
-            fb.textContent = `Thanks ${name}! Your request for ${service} in ${suburb} is ready. You can also send photos directly on WhatsApp to +27 64 600 0005.`;
+            fb.textContent = `Request received for ${name} (${suburb} • ${svc}). For fastest response, call +27 64 600 0005 or send photos on WhatsApp.`;
             fb.classList.remove('hidden');
           }
-          e.target.reset();
         });
       });
     })();
