@@ -495,7 +495,7 @@
 
       <!-- ==================== CLIENT REVIEWS SECTION ("What Our Clients Say") ==================== -->
       <div id="client-reviews-home-section" class="bg-slate-50 border-y border-slate-200 py-14 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span class="inline-flex items-center gap-1.5 bg-gold-soft text-navy border border-gold-amber/40 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full">
@@ -510,20 +510,57 @@
             </div>
             <div class="flex items-center gap-3 bg-white px-4 py-3 rounded-2xl border border-slate-200 shadow-2xs shrink-0">
               <div class="text-gold-amber text-sm tracking-tight">★★★★★</div>
-              <div class="text-xs font-extrabold text-navy">
-                <span id="homeReviewsCountBadge">6 Reviews</span> • 5.0 Average
+              <div id="homeReviewsCountBadge" class="text-xs font-extrabold text-navy">
+                6 Reviews • 5.0 Average
               </div>
             </div>
           </div>
-<div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 grid md:grid-cols-[220px_1fr] gap-8 items-center">
-  <div class="text-center md:border-r md:border-slate-200 md:pr-8">
-    <div id="reviewsAverageBig" class="text-6xl font-black text-navy">5.0</div>
-    <div class="text-gold-amber text-2xl tracking-tight mt-1">★★★★★</div>
-    <div id="reviewsTotalText" class="text-sm text-slate-500 mt-2">6 Reviews</div>
-    <button onclick="document.getElementById('homeLeaveReviewForm').scrollIntoView({behavior:'smooth',block:'center'})" class="mt-4 bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-2.5 rounded-full text-sm shadow">✍️ Write Review</button>
-</div>
-<div id="reviewsBreakdown" class="space-y-2"></div>
-</div>
+
+          <!-- Top Rating Summary Card + Star Breakdown Bars + Write Review -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 grid md:grid-cols-[240px_1fr] gap-8 items-center">
+            <div class="flex flex-col items-center justify-center text-center md:border-r md:border-slate-200 md:pr-8">
+              <div class="flex items-baseline justify-center gap-2">
+                <span id="homeReviewsAverageBig" class="text-5xl sm:text-6xl font-black text-navy leading-none">5.0</span>
+                <span class="text-gold-amber text-xl sm:text-2xl tracking-tight leading-none" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <div id="homeReviewsTotalText" class="text-sm font-bold text-slate-600 mt-2.5">6 Reviews</div>
+              <button
+                type="button"
+                data-write-review-target="homeLeaveReviewForm"
+                class="write-review-btn mt-4 bg-gold-amber hover:bg-gold-hover text-navy font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow transition inline-flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-pen-to-square"></i> Write Review
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              <div id="homeReviewsBreakdown" class="space-y-2.5"></div>
+              <div class="flex justify-end pt-1">
+                <button
+                  type="button"
+                  data-write-review-target="homeLeaveReviewForm"
+                  class="write-review-btn text-xs sm:text-sm font-extrabold text-navy hover:text-gold-hover underline underline-offset-4 transition inline-flex items-center gap-1.5"
+                >
+                  Write Review <i class="fa-solid fa-arrow-down text-xs text-gold-hover"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reviews List (Home) -->
+          <div id="homeReviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+          <!-- Show All Reviews Toggle (Home) -->
+          <div id="homeShowAllReviewsWrap" class="flex justify-center pt-1">
+            <button
+              id="homeShowAllReviewsBtn"
+              type="button"
+              class="bg-navy hover:bg-navy-light text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-2xl shadow transition inline-flex items-center gap-2"
+            >
+              <span>SHOW ALL REVIEWS (6)</span>
+            </button>
+          </div>
+
           <!-- Leave a Review Form -->
           <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-100">
@@ -1451,7 +1488,7 @@
 
     <!-- ==================== 6. REVIEWS PAGE (#reviews) ==================== -->
     <section id="page-reviews" class="page-section py-12 sm:py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div class="bg-navy text-white rounded-3xl p-6 sm:p-10 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
             <span class="inline-block bg-gold-amber text-navy text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider">
@@ -1461,52 +1498,58 @@
               What Our Clients <span class="text-gold-amber">Say</span>
             </h2>
             <p class="text-slate-200 text-sm sm:text-base mt-2">
-              5.0 / 5 average rating from homeowners and property managers across Cape Town.
+              Verified feedback from homeowners and property managers across Cape Town.
             </p>
           </div>
           <button type="button" data-book="Maintenance Booking" class="self-start lg:self-auto bg-gold-amber hover:bg-gold-hover text-navy font-extrabold px-5 py-3.5 rounded-xl text-sm shadow transition">
             Book Now
           </button>
         </div>
-<div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 grid md:grid-cols-[220px_1fr] gap-8 items-center">
-  <div class="text-center md:border-r md:border-slate-200 md:pr-8">
-    <div id="reviewsPageAverageBig" class="text-6xl font-black text-navy">5.0</div>
-    <div class="text-gold-amber text-2xl tracking-tight mt-1">★★★★★</div>
-    <div id="reviewsPageTotalText" class="text-sm text-slate-500 mt-2">6 Reviews</div>
-    <button onclick="document.querySelectorAll('form').forEach(f=>{if(f.textContent.includes('Leave a Review')||f.id.toLowerCase().includes('review'))f.scrollIntoView({behavior:'smooth',block:'center'})})" class="mt-4 bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-2.5 rounded-full text-sm shadow">✍️ Write Review</button>
-  </div>
-  <div id="reviewsPageBreakdown" class="space-y-2"></div>
-</div>
-<script>
-function updateReviewsBreakdown() {
-  const cards = document.querySelectorAll('#reviewsGrid > *');
-  if (!cards.length) return;
-  const counts = {5:0,4:0,3:0,2:0,1:0};
-  let total = 0, sum = 0;
-  cards.forEach(card => {
-    const m = card.textContent.match(/([1-5])\s*\/\s*5/);
-    if (!m) return;
-    const r = Number(m[1]);
-    counts[r]++; total++; sum += r;
-  });
-  if (!total) return;
-  document.getElementById('reviewsPageAverageBig').textContent = (sum/total).toFixed(1);
-  document.getElementById('reviewsPageTotalText').textContent = total + ' Reviews';
-  document.getElementById('reviewsPageBreakdown').innerHTML = [5,4,3,2,1].map(star => {
-    const pct = Math.round(counts[star] / total * 100);
-    return `<div class="flex items-center gap-3 text-sm">
-      <span class="w-6 font-semibold text-slate-700">${star}★</span>
-      <div class="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden">
-        <div class="h-full bg-amber-500 rounded-full" style="width:${pct}%"></div>
-      </div>
-      <span class="w-10 text-right text-slate-500">${pct}%</span>
-   </div>`;
-  }).join('');
-  document.getElementById('reviewsBreakdown').innerHTML=document.getElementById('reviewsPageBreakdown').innerHTML;document.getElementById('reviewsAverageBig').textContent=(sum/total).toFixed(1);document.getElementById('reviewsTotalText').textContent=total+' Reviews';
-}
-setInterval(updateReviewsBreakdown, 1000);
-</script>
-        <div id="reviewsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Top Rating Summary Card + Star Breakdown Bars + Write Review (Reviews Page) -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 grid md:grid-cols-[240px_1fr] gap-8 items-center">
+          <div class="flex flex-col items-center justify-center text-center md:border-r md:border-slate-200 md:pr-8">
+            <div class="flex items-baseline justify-center gap-2">
+              <span id="reviewsPageAverageBig" class="text-5xl sm:text-6xl font-black text-navy leading-none">5.0</span>
+              <span class="text-gold-amber text-xl sm:text-2xl tracking-tight leading-none" aria-label="5 out of 5 stars">★★★★★</span>
+            </div>
+            <div id="reviewsPageTotalText" class="text-sm font-bold text-slate-600 mt-2.5">6 Reviews</div>
+            <button
+              type="button"
+              data-write-review-target="addReviewForm"
+              class="write-review-btn mt-4 bg-gold-amber hover:bg-gold-hover text-navy font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow transition inline-flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-pen-to-square"></i> Write Review
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <div id="reviewsPageBreakdown" class="space-y-2.5"></div>
+            <div class="flex justify-end pt-1">
+              <button
+                type="button"
+                data-write-review-target="addReviewForm"
+                class="write-review-btn text-xs sm:text-sm font-extrabold text-navy hover:text-gold-hover underline underline-offset-4 transition inline-flex items-center gap-1.5"
+              >
+                Write Review <i class="fa-solid fa-arrow-down text-xs text-gold-hover"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews Grid (Reviews Page) -->
+        <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Show All Reviews Toggle (Reviews Page) -->
+        <div id="pageShowAllReviewsWrap" class="flex justify-center pt-1">
+          <button
+            id="pageShowAllReviewsBtn"
+            type="button"
+            class="bg-navy hover:bg-navy-light text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-2xl shadow transition inline-flex items-center gap-2"
+          >
+            <span>SHOW ALL REVIEWS (6)</span>
+          </button>
+        </div>
 
         <!-- Submit a Review -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs max-w-2xl">
@@ -1839,7 +1882,7 @@ setInterval(updateReviewsBreakdown, 1000);
     </div>
   </div>
 
-  <!-- ==================== THANK YOU POPUP MODAL ==================== -->
+  <!-- ==================== THANK YOU POPUP MODAL (REVIEWS ONLY) ==================== -->
   <div id="thankYouModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-gold-amber text-center space-y-4">
       <div class="w-16 h-16 mx-auto rounded-full bg-gold-soft border-2 border-gold-amber text-navy flex items-center justify-center text-2xl font-black shadow-xs">
@@ -1852,6 +1895,42 @@ setInterval(updateReviewsBreakdown, 1000);
         Your review helps other customers choose GET HANDYMAN with confidence.
       </p>
       <button id="thankYouOkayBtn" type="button" class="w-full bg-gold-amber hover:bg-gold-hover text-navy font-black text-base py-3.5 px-6 rounded-2xl shadow-lg transition">
+        OKAY
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== BOOKING THANK YOU POPUP MODAL ==================== -->
+  <div id="bookingThankYouModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-gold-amber text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-gold-soft border-2 border-gold-amber text-navy flex items-center justify-center text-2xl font-black shadow-xs">
+        <i class="fa-solid fa-check text-gold-hover"></i>
+      </div>
+      <h3 class="text-2xl sm:text-3xl font-black text-navy leading-tight">
+        Great Choice! 😊
+      </h3>
+      <p class="text-sm sm:text-base font-bold text-navy">
+        Thank you for booking GET HANDYMAN.<br>Sit back and relax, we will take care of the rest.
+      </p>
+      <button id="bookingThankYouOkayBtn" type="button" class="w-full bg-gold-amber hover:bg-gold-hover text-navy font-black text-base py-3.5 px-6 rounded-2xl shadow-lg transition">
+        OKAY
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== CONTACT THANK YOU POPUP MODAL ==================== -->
+  <div id="contactThankYouModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-gold-amber text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-gold-soft border-2 border-gold-amber text-navy flex items-center justify-center text-2xl font-black shadow-xs">
+        <i class="fa-solid fa-check text-gold-hover"></i>
+      </div>
+      <h3 class="text-2xl sm:text-3xl font-black text-navy leading-tight">
+        Message Received! 😊
+      </h3>
+      <p class="text-sm sm:text-base font-bold text-navy">
+        Thank you for contacting GET HANDYMAN.<br>We will get back to you as soon as possible.
+      </p>
+      <button id="contactThankYouOkayBtn" type="button" class="w-full bg-gold-amber hover:bg-gold-hover text-navy font-black text-base py-3.5 px-6 rounded-2xl shadow-lg transition">
         OKAY
       </button>
     </div>
@@ -1977,7 +2056,7 @@ setInterval(updateReviewsBreakdown, 1000);
         const lineEl = document.getElementById('thankYouStatusLine');
         const modalEl = document.getElementById('thankYouModal');
         if (lineEl) {
-          lineEl.textContent = statusText || 'Your booking has been received.';
+          lineEl.textContent = statusText || 'Your review helps other customers choose GET HANDYMAN with confidence.';
         }
         if (modalEl) {
           modalEl.classList.remove('hidden');
@@ -1986,6 +2065,34 @@ setInterval(updateReviewsBreakdown, 1000);
 
       function closeThankYouPopup() {
         const modalEl = document.getElementById('thankYouModal');
+        if (modalEl) {
+          modalEl.classList.add('hidden');
+        }
+      }
+
+      function openBookingThankYouPopup() {
+        const modalEl = document.getElementById('bookingThankYouModal');
+        if (modalEl) {
+          modalEl.classList.remove('hidden');
+        }
+      }
+
+      function closeBookingThankYouPopup() {
+        const modalEl = document.getElementById('bookingThankYouModal');
+        if (modalEl) {
+          modalEl.classList.add('hidden');
+        }
+      }
+
+      function openContactThankYouPopup() {
+        const modalEl = document.getElementById('contactThankYouModal');
+        if (modalEl) {
+          modalEl.classList.remove('hidden');
+        }
+      }
+
+      function closeContactThankYouPopup() {
+        const modalEl = document.getElementById('contactThankYouModal');
         if (modalEl) {
           modalEl.classList.add('hidden');
         }
@@ -2372,45 +2479,57 @@ setInterval(updateReviewsBreakdown, 1000);
       // Default 6 Example Reviews (Parklands, Table View, Blouberg, Sunningdale, West Beach, Milnerton)
       const DEFAULT_REVIEWS = [
         {
+          id: 'default-rev-1',
           name: 'Chanelle V.',
           suburb: 'Parklands',
           service: 'Plumbing',
           rating: 5,
+          date: 'Verified Client',
           text: 'Sorted a leaking pipe and replaced our basin mixer tap quickly in Parklands. Honest labour-only pricing and left the bathroom spotless.'
         },
         {
+          id: 'default-rev-2',
           name: 'Derrick N.',
           suburb: 'Table View',
           service: 'Painting',
           rating: 5,
+          date: 'Verified Client',
           text: 'Did clean prep work and painted our bedrooms and lounge in Table View with crisp lines and a smooth finish.'
         },
         {
+          id: 'default-rev-3',
           name: 'Nadia K.',
           suburb: 'Blouberg',
           service: 'Roofing',
           rating: 5,
+          date: 'Verified Client',
           text: 'Fixed a stubborn roof leak and replaced cracked roof tiles in Blouberg before the heavy rain. Prompt response and clear quote.'
         },
         {
+          id: 'default-rev-4',
           name: 'Pieter S.',
           suburb: 'Sunningdale',
           service: 'Tiling',
           rating: 5,
+          date: 'Verified Client',
           text: 'Installed floor tiles and re-grouted our kitchen splashback in Sunningdale with neat spacing and tidy cleanup.'
         },
         {
+          id: 'default-rev-5',
           name: 'Zanele D.',
           suburb: 'West Beach',
           service: 'Paving',
           rating: 5,
+          date: 'Verified Client',
           text: 'Re-levelled sunken driveway pavers and added clean edging in West Beach. Solid workmanship and fair rates.'
         },
         {
+          id: 'default-rev-6',
           name: 'Grant B.',
           suburb: 'Milnerton',
           service: 'Handyman',
           rating: 5,
+          date: 'Verified Client',
           text: 'Mounted two TVs, repaired a sticking door lock, and fitted shelves in Milnerton in one smooth visit.'
         }
       ];
@@ -2431,16 +2550,76 @@ setInterval(updateReviewsBreakdown, 1000);
       const reviewsCollection = db.collection("reviews");
 
       let REVIEWS = [...DEFAULT_REVIEWS];
+      let showAllReviewsHome = false;
+      let showAllReviewsPage = false;
+
+      const HELPFUL_VOTED_KEY = 'gh_helpful_voted_v1';
+      const HELPFUL_COUNTS_KEY = 'gh_helpful_counts_v1';
+
+      function loadVotedIds() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(HELPFUL_VOTED_KEY) || '[]');
+          return new Set(Array.isArray(parsed) ? parsed : []);
+        } catch (_e) {
+          return new Set();
+        }
+      }
+
+      function saveVotedIds(votedSet) {
+        try {
+          localStorage.setItem(HELPFUL_VOTED_KEY, JSON.stringify(Array.from(votedSet)));
+        } catch (_e) {
+          // ignore storage errors
+        }
+      }
+
+      function loadExtraHelpfulCounts() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(HELPFUL_COUNTS_KEY) || '{}');
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (_e) {
+          return {};
+        }
+      }
+
+      function saveExtraHelpfulCounts(mapObj) {
+        try {
+          localStorage.setItem(HELPFUL_COUNTS_KEY, JSON.stringify(mapObj));
+        } catch (_e) {
+          // ignore storage errors
+        }
+      }
+
+      let helpfulVotedSet = loadVotedIds();
+      let extraHelpfulCounts = loadExtraHelpfulCounts();
+
+      function getReviewKey(r, idx) {
+        if (r && r.id) return String(r.id);
+        return `${r.name || 'rev'}-${r.suburb || ''}-${idx}`;
+      }
+
+      function formatReviewDate(createdAt) {
+        if (!createdAt) return 'Recent';
+        try {
+          const d = typeof createdAt.toDate === 'function' ? createdAt.toDate() : new Date(createdAt);
+          if (Number.isNaN(d.getTime())) return 'Recent';
+          return d.toLocaleDateString('en-ZA', { year: 'numeric', month: 'short', day: 'numeric' });
+        } catch (_e) {
+          return 'Recent';
+        }
+      }
 
       function subscribeToReviews() {
         reviewsCollection.orderBy("createdAt", "desc").onSnapshot((snapshot) => {
           const firestoreReviews = snapshot.docs.map((doc) => {
             const data = doc.data() || {};
             return {
+              id: doc.id,
               name: data.name || "",
               suburb: data.suburb || "",
               service: data.service || "Handyman",
               rating: Number(data.rating) || 5,
+              date: formatReviewDate(data.createdAt),
               text: data.message ?? data.text ?? ""
             };
           });
@@ -2465,14 +2644,54 @@ setInterval(updateReviewsBreakdown, 1000);
         return `<span class="text-gold-amber text-sm tracking-tight" aria-label="${clamped} out of 5 stars">${filled}<span class="text-slate-300">${empty}</span></span>`;
       }
 
-      function buildReviewCardHtml(r) {
+      function computeReviewStats(list) {
+        const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+        const total = list.length;
+        let sum = 0;
+
+        list.forEach((item) => {
+          const r = Math.max(1, Math.min(5, Math.round(Number(item.rating) || 5)));
+          counts[r] = (counts[r] || 0) + 1;
+          sum += r;
+        });
+
+        const avg = total > 0 ? (sum / total).toFixed(1) : '0.0';
+        return { total, avg, counts };
+      }
+
+      function buildBreakdownRowsHtml(counts, total) {
+        return [5, 4, 3, 2, 1].map((star) => {
+          const c = counts[star] || 0;
+          const pct = total > 0 ? Math.round((c / total) * 100) : 0;
+          return `
+            <div class="flex items-center gap-3 text-xs sm:text-sm">
+              <span class="w-8 font-bold text-navy shrink-0">${star} ★</span>
+              <div class="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-gold-amber rounded-full transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+              <span class="w-9 text-right font-bold text-slate-600 shrink-0">${c}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function buildReviewCardHtml(r, idx) {
         const ratingVal = Math.max(1, Math.min(5, Number(r.rating) || 5));
+        const revKey = getReviewKey(r, idx);
+        const alreadyVoted = helpfulVotedSet.has(revKey);
+        const helpfulCount = Number(extraHelpfulCounts[revKey] || 0);
+        const reviewerMetaDate = r.date || 'Verified Client';
+
         return `
           <article class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs hover:shadow-xl hover:border-gold-amber transition flex flex-col justify-between">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 ${buildStarsDisplay(ratingVal)}
                 <span class="text-xs font-black text-navy bg-gold-soft border border-gold-amber/30 px-2.5 py-0.5 rounded-full">${ratingVal} / 5</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <span class="font-black text-navy">${escapeHtml(r.name)}</span>
+                <span class="font-medium text-slate-400">${escapeHtml(reviewerMetaDate)}</span>
               </div>
               <div class="inline-flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
                 <i class="fa-solid fa-wrench text-gold-hover"></i>
@@ -2484,7 +2703,21 @@ setInterval(updateReviewsBreakdown, 1000);
               <p class="text-sm text-slate-700 leading-relaxed">"${escapeHtml(r.text)}"</p>
             </div>
             <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-              <div class="font-black text-navy text-sm">${escapeHtml(r.name)}</div>
+              <button
+                type="button"
+                data-helpful-key="${escapeHtml(revKey)}"
+                aria-pressed="${alreadyVoted ? 'true' : 'false'}"
+                ${alreadyVoted ? 'disabled' : ''}
+                class="helpful-review-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                  alreadyVoted
+                    ? 'bg-gold-soft border-gold-amber/50 text-navy cursor-default'
+                    : 'bg-slate-50 hover:bg-gold-soft border-slate-200 hover:border-gold-amber text-navy cursor-pointer'
+                }"
+              >
+                <i class="fa-regular fa-thumbs-up ${alreadyVoted ? 'text-gold-hover' : 'text-navy'}"></i>
+                <span>Helpful</span>
+                <span class="helpful-count-num font-black">${helpfulCount}</span>
+              </button>
               <div class="text-[11px] font-semibold text-slate-400">${escapeHtml(r.suburb)}, Cape Town</div>
             </div>
           </article>
@@ -2496,14 +2729,63 @@ setInterval(updateReviewsBreakdown, 1000);
         const pageGrid = document.getElementById('reviewsGrid');
         const badgeEl = document.getElementById('homeReviewsCountBadge');
 
-        const cardsHtml = REVIEWS.map((r) => buildReviewCardHtml(r)).join('');
-        if (homeGrid) homeGrid.innerHTML = cardsHtml;
-        if (pageGrid) pageGrid.innerHTML = cardsHtml;
+        const { total, avg, counts } = computeReviewStats(REVIEWS);
+        const breakdownHtml = buildBreakdownRowsHtml(counts, total);
+
+        // Update Home summary & breakdown
+        const homeAvgEl = document.getElementById('homeReviewsAverageBig');
+        const homeTotEl = document.getElementById('homeReviewsTotalText');
+        const homeBrkEl = document.getElementById('homeReviewsBreakdown');
+        if (homeAvgEl) homeAvgEl.textContent = avg;
+        if (homeTotEl) homeTotEl.textContent = `${total} ${total === 1 ? 'Review' : 'Reviews'}`;
+        if (homeBrkEl) homeBrkEl.innerHTML = breakdownHtml;
+
+        // Update Reviews Page summary & breakdown
+        const pageAvgEl = document.getElementById('reviewsPageAverageBig');
+        const pageTotEl = document.getElementById('reviewsPageTotalText');
+        const pageBrkEl = document.getElementById('reviewsPageBreakdown');
+        if (pageAvgEl) pageAvgEl.textContent = avg;
+        if (pageTotEl) pageTotEl.textContent = `${total} ${total === 1 ? 'Review' : 'Reviews'}`;
+        if (pageBrkEl) pageBrkEl.innerHTML = breakdownHtml;
+
         if (badgeEl) {
-          const avg = (REVIEWS.reduce((acc, item) => acc + (Number(item.rating) || 5), 0) / REVIEWS.length).toFixed(1);
-          badgeEl.textContent = `${REVIEWS.length} Reviews • ${avg} Average`;
+          badgeEl.textContent = `${total} ${total === 1 ? 'Review' : 'Reviews'} • ${avg} Average`;
+        }
+
+        // Home list (first 3 unless expanded)
+        if (homeGrid) {
+          const visibleHome = showAllReviewsHome ? REVIEWS : REVIEWS.slice(0, 3);
+          homeGrid.innerHTML = visibleHome.map((r, i) => buildReviewCardHtml(r, i)).join('');
+        }
+
+        // Reviews page list (first 3 unless expanded)
+        if (pageGrid) {
+          const visiblePage = showAllReviewsPage ? REVIEWS : REVIEWS.slice(0, 3);
+          pageGrid.innerHTML = visiblePage.map((r, i) => buildReviewCardHtml(r, i)).join('');
+        }
+
+        // Update Show All Reviews buttons
+        const homeShowBtn = document.getElementById('homeShowAllReviewsBtn');
+        const homeShowWrap = document.getElementById('homeShowAllReviewsWrap');
+        if (homeShowBtn && homeShowWrap) {
+          homeShowWrap.classList.toggle('hidden', total <= 3);
+          homeShowBtn.innerHTML = showAllReviewsHome
+            ? '<span>SHOW FEWER REVIEWS</span>'
+            : `<span>SHOW ALL REVIEWS (${total})</span>`;
+        }
+
+        const pageShowBtn = document.getElementById('pageShowAllReviewsBtn');
+        const pageShowWrap = document.getElementById('pageShowAllReviewsWrap');
+        if (pageShowBtn && pageShowWrap) {
+          pageShowWrap.classList.toggle('hidden', total <= 3);
+          pageShowBtn.innerHTML = showAllReviewsPage
+            ? '<span>SHOW FEWER REVIEWS</span>'
+            : `<span>SHOW ALL REVIEWS (${total})</span>`;
         }
       }
+
+      window.renderReviews = renderReviews;
+      window.subscribeToReviews = subscribeToReviews;
 
       function setStarPickerState(containerSelector, btnAttr, labelId, hiddenInputId, ratingValue) {
         const val = Math.max(1, Math.min(5, Number(ratingValue) || 5));
@@ -2807,7 +3089,7 @@ setInterval(updateReviewsBreakdown, 1000);
       // 4. Tiling (8)
       function getTilingCategory(job) {
         const lower = job.name.toLowerCase();
-        if (lower.includes('grout') || lower.includes('broken') || lower.includes('removal')) {
+        if (lower.includes('grout') || lower.includes('replace') || lower.includes('removal')) {
           return 'Repairs, Grout & Removal';
         }
         return 'Tile Installations';
@@ -2853,7 +3135,7 @@ setInterval(updateReviewsBreakdown, 1000);
 
       function getElectricityCategory(job) {
         const lower = job.name.toLowerCase();
-        if (lower.includes('plug') || lower.includes('switch') || lower.includes('light') || lower.includes('fan')) {
+        if (lower.includes('plug') || lower.includes('switch') || lower.includes('light fitting') || lower.includes('ceiling fan')) {
           return 'Switches, Lights & Fans';
         }
         return 'DB Boards, Power & Security';
@@ -2899,10 +3181,10 @@ setInterval(updateReviewsBreakdown, 1000);
 
       function getCeilingCategory(job) {
         const lower = job.name.toLowerCase();
-        if (lower.includes('repair') || lower.includes('cornice') || lower.includes('trapdoor')) {
-          return 'Repairs, Trim & Access';
+        if (lower.includes('new ceiling') || lower.includes('rhino board') || lower.includes('pvc ceiling') || lower.includes('insulation')) {
+          return 'Ceiling Installations';
         }
-        return 'Ceiling Installations';
+        return 'Repairs, Trim & Access';
       }
 
       function renderCeilingJobs(cat, qText) {
@@ -2977,7 +3259,7 @@ setInterval(updateReviewsBreakdown, 1000);
       function renderGeneralWorkFeaturedStrip() {
         const strip = document.getElementById('generalWorkFeaturedStrip');
         if (!strip) return;
-        const labels = ['General Handyman & Mounts', 'Doors, Gates & Fittings', 'Assembly & Home Repairs'];
+        const labels = ['Doors, Locks & Alignments', 'TV Mounting & Shelving', 'Handyman Hourly & Day Rates'];
         strip.innerHTML = GENERAL_WORK_FEATURED_PHOTOS.map((url, idx) => `
           <div data-lightbox-strip="gen:${idx}" class="relative h-44 rounded-2xl overflow-hidden bg-navy border border-slate-200 shadow-xs cursor-pointer group">
             <img src="${escapeHtml(url)}" alt="${escapeHtml(labels[idx])} in Cape Town" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.onerror=null; this.src='${buildFallbackSvg(labels[idx])}';" />
@@ -3047,16 +3329,15 @@ setInterval(updateReviewsBreakdown, 1000);
         if (countEl) countEl.textContent = `Showing ${matches.length} of ${ROOFING_JOBS.length} roofing & waterproofing jobs`;
         grid.innerHTML = matches.length
           ? matches.map(({ job, idx }) => buildSubJobCard(job, idx, 'roof', '')).join('')
-          : '<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-600 text-sm">No roofing or waterproofing jobs matched your search.</div>';
+          : '<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-600 text-sm">No roofing & waterproofing jobs matched your search.</div>';
       }
 
       // 10. Artificial Grass (9 + 3 Featured Photos)
       function renderGrassFeaturedStrip() {
         const strip = document.getElementById('grassFeaturedStrip');
         if (!strip) return;
-        const labels = ['25mm–40mm Lawn Turf', 'Balcony & Patio Turf', 'Kids, Pets & Prep Work'];
-        const photoSlice = [ARTIFICIAL_GRASS_PHOTOS[0], ARTIFICIAL_GRASS_PHOTOS[6], ARTIFICIAL_GRASS_PHOTOS[7]];
-        strip.innerHTML = photoSlice.map((url, idx) => `
+        const labels = ['25mm Artificial Grass', '30mm Artificial Grass', '35mm Premium Artificial Grass'];
+        strip.innerHTML = ARTIFICIAL_GRASS_PHOTOS.slice(0, 3).map((url, idx) => `
           <div data-lightbox-strip="grass:${idx}" class="relative h-44 rounded-2xl overflow-hidden bg-navy border border-slate-200 shadow-xs cursor-pointer group">
             <img src="${escapeHtml(url)}" alt="${escapeHtml(labels[idx])} in Cape Town" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.onerror=null; this.src='${buildFallbackSvg(labels[idx])}';" />
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/90 via-navy/50 to-transparent px-3.5 py-2.5 text-white text-xs font-bold flex items-center justify-between">
@@ -3097,96 +3378,133 @@ setInterval(updateReviewsBreakdown, 1000);
           : '<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-600 text-sm">No artificial grass jobs matched your search.</div>';
       }
 
-      // Gallery
-      function renderGallery(catFilter) {
+      function renderGallery(cat) {
         const grid = document.getElementById('galleryGrid');
         if (!grid) return;
-        const cat = catFilter || 'All';
+        const filter = cat || 'All';
         const items = GALLERY_ITEMS
           .map((item, idx) => ({ item, idx }))
-          .filter(({ item }) => cat === 'All' || item.category === cat);
+          .filter(({ item }) => filter === 'All' || item.category === filter);
 
         grid.innerHTML = items.map(({ item, idx }) => `
           <div data-lightbox-gal="${idx}" class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-xl transition cursor-pointer group">
-            <div class="relative h-52 bg-navy overflow-hidden">
+            <div class="relative h-56 bg-navy overflow-hidden">
               <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)} in ${escapeHtml(item.suburb)}, Cape Town" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.onerror=null; this.src='${buildFallbackSvg(item.title)}';" />
-              <span class="absolute top-3 left-3 bg-navy/90 text-gold-amber text-[11px] font-bold px-3 py-1 rounded-full">${escapeHtml(item.category)}</span>
+              <span class="absolute top-3 left-3 bg-navy/90 text-gold-amber text-[11px] font-bold px-2.5 py-1 rounded-full">${escapeHtml(item.suburb)}</span>
+              ${item.photos && item.photos.length > 1 ? `<span class="absolute top-3 right-3 bg-gold-amber text-navy text-[10px] font-black px-2 py-0.5 rounded-full">${item.photos.length} Photos</span>` : ''}
             </div>
             <div class="p-4 flex items-center justify-between gap-2">
               <div>
-                <div class="font-black text-navy text-sm">${escapeHtml(item.title)}</div>
-                <div class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot text-gold-hover mr-1"></i>${escapeHtml(item.suburb)}, Cape Town</div>
+                <div class="text-sm font-black text-navy">${escapeHtml(item.title)}</div>
+                <div class="text-xs text-slate-500">${escapeHtml(item.category)}</div>
               </div>
-              <span class="text-xs font-bold text-gold-hover"><i class="fa-solid fa-expand"></i></span>
+              <i class="fa-solid fa-expand text-gold-hover"></i>
             </div>
           </div>
         `).join('');
       }
 
-      // Areas
       function renderAreas(qText) {
         const grid = document.getElementById('areasGrid');
         if (!grid) return;
         const q = String(qText || '').trim().toLowerCase();
-        const list = SERVICE_AREAS.filter((a) => !q || a.name.toLowerCase().includes(q) || a.zone.toLowerCase().includes(q) || a.note.toLowerCase().includes(q));
-        grid.innerHTML = list.map((a) => `
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between gap-4">
-            <div>
-              <span class="text-[11px] font-extrabold uppercase text-gold-hover">${escapeHtml(a.zone)}</span>
-              <h3 class="text-lg font-black text-navy mt-1">${escapeHtml(a.name)}</h3>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(a.note)}</p>
+        const filtered = SERVICE_AREAS.filter((a) => !q || a.name.toLowerCase().includes(q) || a.zone.toLowerCase().includes(q) || a.note.toLowerCase().includes(q));
+
+        grid.innerHTML = filtered.length
+          ? filtered.map((a) => `
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:border-gold-amber transition space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-black text-navy">${escapeHtml(a.name)}</h3>
+                <i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
+              </div>
+              <div class="text-[11px] font-bold text-gold-hover uppercase tracking-wide">${escapeHtml(a.zone)}</div>
+              <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(a.note)}</p>
+              <button type="button" data-book="Service in ${escapeHtml(a.name)}" class="mt-2 w-full bg-slate-100 hover:bg-gold-amber text-navy font-bold py-2 rounded-xl text-xs transition">Book in ${escapeHtml(a.name)}</button>
             </div>
-            <button type="button" data-book="Service in ${escapeHtml(a.name)}" class="w-full bg-gold-amber hover:bg-gold-hover text-navy font-extrabold py-2 px-3 rounded-xl text-xs transition">
-              Book in ${escapeHtml(a.name)}
-            </button>
-          </div>
-        `).join('');
+          `).join('')
+          : '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-slate-600 border border-slate-200">No suburbs matched. We also handle Greater Cape Town — chat with us!</div>';
       }
 
-      // Lightbox
-      let lightboxPhotos = [];
-      let lightboxIndex = 0;
-
-      function updateLightboxView() {
-        const imgEl = document.getElementById('lightboxImage');
-        const counterEl = document.getElementById('lightboxCounter');
-        const prevBtn = document.getElementById('lightboxPrevBtn');
-        const nextBtn = document.getElementById('lightboxNextBtn');
-        const current = lightboxPhotos[lightboxIndex] || '';
-        if (imgEl) {
-          imgEl.onerror = function () {
-            this.onerror = null;
-            this.src = buildFallbackSvg(document.getElementById('lightboxTitle')?.textContent || 'GET HANDYMAN');
-          };
-          imgEl.src = current;
-        }
-        if (counterEl) counterEl.textContent = `${lightboxIndex + 1} / ${Math.max(1, lightboxPhotos.length)}`;
-        const showNav = lightboxPhotos.length > 1;
-        if (prevBtn) prevBtn.classList.toggle('hidden', !showNav);
-        if (nextBtn) nextBtn.classList.toggle('hidden', !showNav);
+      // Global Live Search Index
+      function buildSearchIndex() {
+        const index = [];
+        CORE_SERVICES.forEach((s) => index.push({ type: 'Service', label: s.name, sub: s.summary, targetPage: 'services', scrollId: s.catalogTarget || 'coreServicesGrid', queryHint: '' }));
+        PLUMBING_JOBS.forEach((j) => index.push({ type: 'Plumbing', label: j.name, sub: `${j.price} — ${j.desc}`, targetPage: 'services', scrollId: 'plumbing-services-section', searchInputId: 'plumbingSearchInput', queryHint: j.name }));
+        PAINTING_JOBS.forEach((j) => index.push({ type: 'Painting', label: j.name, sub: `${j.price} — ${j.desc}`, targetPage: 'services', scrollId: 'painting-services-section', searchInputId: 'paintingSearchInput', queryHint: j.name }));
+        PAVING_JOBS.forEach((j) => index.push({ type: 'Paving', label: j.name, sub: `${j.price} — ${j.desc}`, targetPage: 'services', scrollId: 'paving-services-section', searchInputId: 'pavingSearchInput', queryHint: j.name }));
+        TILING_JOBS.forEach((j) => index.push({ type: 'Tiling', label: j.name, sub: `${j.price} — ${j.desc}`, targetPage: 'services', scrollId: 'tiling-services-section', searchInputId: 'tilingSearchInput', queryHint: j.name }));
+        ELECTRICITY_JOBS.forEach((j) => index.push({ type: 'Electricity', label: j.name, sub: `${j.price} — ${j.desc}`, targetPage: 'services', scrollId: 'electricity-services-section', searchInputId: 'electricitySearchInput', queryHint: j.name }));
+        CEILING_JOBS.forEach((j) => index.push({ type: 'Ceiling', label: j.name, sub: `${j.price} — ${j.desc}`, targetPage: 'services', scrollId: 'ceiling-services-section', searchInputId: 'ceilingSearchInput', queryHint: j.name }));
+        Cleaning_JOBS.forEach((j) => index.push({ type: 'Cleaning', label: j.name, sub: `${j.price} — ${j.desc}`, targetPage: 'services', scrollId: 'Cleaning-services-section', searchInputId: 'CleaningSearchInput', queryHint: j.name }));
+        GENERAL_WORK_JOBS.forEach((j) => index.push({ type: 'General Work', label: j.name, sub: `${j.price} — ${j.desc}`, targetPage: 'services', scrollId: 'general-work-services-section', searchInputId: 'generalWorkSearchInput', queryHint: j.name }));
+        ROOFING_JOBS.forEach((j) => index.push({ type: 'Roofing', label: j.name, sub: `${j.price} — ${j.desc}`, targetPage: 'services', scrollId: 'roofing-services-section', searchInputId: 'roofingSearchInput', queryHint: j.name }));
+        ARTIFICIAL_GRASS_JOBS.forEach((j) => index.push({ type: 'Artificial Grass', label: j.name, sub: `${j.price} — ${j.desc}`, targetPage: 'services', scrollId: 'artificial-grass-services-section', searchInputId: 'grassSearchInput', queryHint: j.name }));
+        SERVICE_AREAS.forEach((a) => index.push({ type: 'Suburb', label: a.name, sub: `${a.zone} — ${a.note}`, targetPage: 'areas', scrollId: 'areasGrid', queryHint: '' }));
+        FAQS.forEach((f) => index.push({ type: 'FAQ', label: f.q, sub: f.a, targetPage: 'contact', scrollId: 'page-contact', queryHint: '' }));
+        return index;
       }
 
-      function openLightbox(title, photosArray, startIndex) {
-        lightboxPhotos = Array.isArray(photosArray) && photosArray.length ? photosArray : [buildFallbackSvg(title)];
-        lightboxIndex = Math.max(0, Math.min(lightboxPhotos.length - 1, Number(startIndex) || 0));
-        const titleEl = document.getElementById('lightboxTitle');
-        if (titleEl) titleEl.textContent = title || 'GET HANDYMAN Photo';
-        updateLightboxView();
-        document.getElementById('lightboxModal')?.classList.remove('hidden');
+      const SEARCH_INDEX = buildSearchIndex();
+
+      function setupGlobalSearch(inputId, dropdownId) {
+        const inputEl = document.getElementById(inputId);
+        const dropEl = document.getElementById(dropdownId);
+        if (!inputEl || !dropEl) return;
+
+        inputEl.addEventListener('input', () => {
+          const q = inputEl.value.trim().toLowerCase();
+          if (!q) {
+            dropEl.classList.add('hidden');
+            dropEl.innerHTML = '';
+            return;
+          }
+
+          const hits = SEARCH_INDEX.filter((item) => item.label.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q) || item.type.toLowerCase().includes(q)).slice(0, 12);
+          if (!hits.length) {
+            dropEl.innerHTML = '<div class="p-4 text-xs text-slate-500">No matches found. Try plumbing, painting, paving, tiling, electricity, ceiling, Cleaning, general work, roofing, grass, or Parklands.</div>';
+          } else {
+            dropEl.innerHTML = hits.map((hit, idx) => `
+              <button type="button" data-search-hit="${idx}" class="w-full text-left px-4 py-3 hover:bg-gold-soft/70 border-b border-slate-100 last:border-0 transition flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-black text-navy">${escapeHtml(hit.label)}</div>
+                  <div class="text-[11px] text-slate-500 line-clamp-1">${escapeHtml(hit.sub)}</div>
+                </div>
+                <span class="text-[10px] font-bold bg-slate-100 text-navy px-2 py-0.5 rounded-full shrink-0">${escapeHtml(hit.type)}</span>
+              </button>
+            `).join('');
+
+            dropEl.querySelectorAll('[data-search-hit]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const hit = hits[Number(btn.getAttribute('data-search-hit'))];
+                dropEl.classList.add('hidden');
+                inputEl.value = '';
+                if (hit.searchInputId) {
+                  const subInput = document.getElementById(hit.searchInputId);
+                  if (subInput) {
+                    subInput.value = hit.queryHint;
+                    subInput.dispatchEvent(new Event('input'));
+                  }
+                }
+                window.navigateTo(hit.targetPage, hit.scrollId);
+              });
+            });
+          }
+          dropEl.classList.remove('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!inputEl.contains(e.target) && !dropEl.contains(e.target)) {
+            dropEl.classList.add('hidden');
+          }
+        });
       }
 
-      function closeLightbox() {
-        document.getElementById('lightboxModal')?.classList.add('hidden');
-      }
-
-      // Booking Modal
-      function populateBookingSelect(preselectedService) {
-        const sel = document.getElementById('bookingServiceSelect');
-        if (!sel) return;
-
-        const allNames = [
+      // Booking Modal Helpers
+      function populateBookingDropdown() {
+        const select = document.getElementById('bookingServiceSelect');
+        if (!select) return;
+        const opts = [
           'General Maintenance',
-          'Free 30-Minute Quote',
           ...CORE_SERVICES.map((s) => s.name),
           ...PLUMBING_JOBS.map((j) => `${j.name} (${j.price})`),
           ...PAINTING_JOBS.map((j) => `${j.name} (${j.price})`),
@@ -3199,491 +3517,128 @@ setInterval(updateReviewsBreakdown, 1000);
           ...ROOFING_JOBS.map((j) => `${j.name} (${j.price})`),
           ...ARTIFICIAL_GRASS_JOBS.map((j) => `${j.name} (${j.price})`)
         ];
-
-        const unique = Array.from(new Set(allNames));
-        if (preselectedService && !unique.includes(preselectedService)) {
-          unique.unshift(preselectedService);
-        }
-
-        sel.innerHTML = unique.map((item) => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`).join('');
-        if (preselectedService) {
-          sel.value = preselectedService;
-        }
+        select.innerHTML = opts.map((o) => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
       }
 
-      function openBookingModal(serviceName) {
-        populateBookingSelect(serviceName || 'General Maintenance');
-        const dateInput = document.getElementById('bookingDateInput');
-        if (dateInput && !dateInput.value) {
-          const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
-          dateInput.value = tomorrow;
+      function openBookingModal(serviceLabel) {
+        const modal = document.getElementById('bookingModal');
+        const select = document.getElementById('bookingServiceSelect');
+        const conf = document.getElementById('bookingConfirmationBox');
+        const dateEl = document.getElementById('bookingDateInput');
+        if (!modal || !select) return;
+
+        if (conf) {
+          conf.classList.add('hidden');
+          conf.innerHTML = '';
         }
-        const confBox = document.getElementById('bookingConfirmationBox');
-        if (confBox) confBox.classList.add('hidden');
-        document.getElementById('bookingModal')?.classList.remove('hidden');
+        if (dateEl && !dateEl.value) {
+          const d = new Date();
+          d.setDate(d.getDate() + 1);
+          dateEl.value = d.toISOString().split('T')[0];
+        }
+
+        const label = serviceLabel || 'General Maintenance';
+        let exists = Array.from(select.options).some((opt) => opt.value === label);
+        if (!exists) {
+          const customOpt = document.createElement('option');
+          customOpt.value = label;
+          customOpt.textContent = label;
+          select.prepend(customOpt);
+        }
+        select.value = label;
+        modal.classList.remove('hidden');
       }
 
-      function closeBookingModal() {
-        document.getElementById('bookingModal')?.classList.add('hidden');
-      }
-
-      // Live Chat
-      function openLiveChatWithTopic(topic) {
+      function openLiveChat(topic) {
         const panel = document.getElementById('liveChatPanel');
-        if (panel) panel.classList.remove('hidden');
         const msgBox = document.getElementById('liveChatMessages');
-        if (topic && msgBox) {
-          const note = document.createElement('div');
-          note.className = 'bg-gold-soft border border-gold-amber/40 text-navy rounded-2xl p-3 font-semibold';
-          note.textContent = `Topic selected: ${topic}. Tap a quick question below or type your question.`;
-          msgBox.appendChild(note);
+        if (!panel || !msgBox) return;
+        panel.classList.remove('hidden');
+
+        if (topic) {
+          const bubble = document.createElement('div');
+          bubble.className = 'bg-gold-soft/80 border border-gold-amber/40 rounded-2xl p-3 text-navy leading-relaxed';
+          bubble.innerHTML = `Topic: <strong>${escapeHtml(topic)}</strong>. Listed starting rates are labour-only; materials/parts are quoted separately. Tap a quick question below or WhatsApp us a photo (+27 64 600 0005) for a free 30-minute quote!`;
+          msgBox.appendChild(bubble);
           msgBox.scrollTop = msgBox.scrollHeight;
         }
       }
 
-      // Live Search Index
-      function buildSearchIndex() {
-        const entries = [];
-        CORE_SERVICES.forEach((s) => {
-          entries.push({
-            type: 'Core Service',
-            title: s.name,
-            meta: s.rate,
-            action: () => {
-              if (s.catalogTarget) {
-                window.navigateTo('services', s.catalogTarget);
-              } else {
-                window.navigateTo('services');
-              }
-            }
-          });
-        });
+      // Lightbox Helpers
+      let lightboxPhotos = [];
+      let lightboxIndex = 0;
+      let lightboxHeading = '';
 
-        const subGroups = [
-          { list: PLUMBING_JOBS, target: 'plumbing-services-section', tag: 'Plumbing' },
-          { list: PAINTING_JOBS, target: 'painting-services-section', tag: 'Painting' },
-          { list: PAVING_JOBS, target: 'paving-services-section', tag: 'Paving' },
-          { list: TILING_JOBS, target: 'tiling-services-section', tag: 'Tiling' },
-          { list: ELECTRICITY_JOBS, target: 'electricity-services-section', tag: 'Electricity' },
-          { list: CEILING_JOBS, target: 'ceiling-services-section', tag: 'Ceiling' },
-          { list: Cleaning_JOBS, target: 'Cleaning-services-section', tag: 'Cleaning' },
-          { list: GENERAL_WORK_JOBS, target: 'general-work-services-section', tag: 'General Work' },
-          { list: ROOFING_JOBS, target: 'roofing-services-section', tag: 'Roofing' },
-          { list: ARTIFICIAL_GRASS_JOBS, target: 'artificial-grass-services-section', tag: 'Artificial Grass' }
-        ];
+      function updateLightboxView() {
+        const imgEl = document.getElementById('lightboxImage');
+        const titleEl = document.getElementById('lightboxTitle');
+        const counterEl = document.getElementById('lightboxCounter');
+        const prevBtn = document.getElementById('lightboxPrevBtn');
+        const nextBtn = document.getElementById('lightboxNextBtn');
+        if (!imgEl || !lightboxPhotos.length) return;
 
-        subGroups.forEach((grp) => {
-          grp.list.forEach((job) => {
-            entries.push({
-              type: grp.tag,
-              title: `${job.name} — ${job.price}`,
-              meta: job.desc,
-              action: () => window.navigateTo('services', grp.target)
-            });
-          });
-        });
-
-        SERVICE_AREAS.forEach((a) => {
-          entries.push({
-            type: 'Suburb',
-            title: `${a.name} (${a.zone})`,
-            meta: a.note,
-            action: () => window.navigateTo('areas')
-          });
-        });
-
-        FAQS.forEach((f) => {
-          entries.push({
-            type: 'FAQ',
-            title: f.q,
-            meta: f.a,
-            action: () => openLiveChatWithTopic(f.q)
-          });
-        });
-
-        return entries;
+        imgEl.src = lightboxPhotos[lightboxIndex];
+        if (titleEl) titleEl.textContent = lightboxHeading || 'Project Photo';
+        if (counterEl) counterEl.textContent = `${lightboxIndex + 1} / ${lightboxPhotos.length}`;
+        const multi = lightboxPhotos.length > 1;
+        if (prevBtn) prevBtn.classList.toggle('hidden', !multi);
+        if (nextBtn) nextBtn.classList.toggle('hidden', !multi);
       }
 
-      const SEARCH_INDEX = buildSearchIndex();
-      let searchResultHandlers = [];
+      function openLightbox(photosArray, startIdx, heading) {
+        const modal = document.getElementById('lightboxModal');
+        if (!modal || !photosArray || !photosArray.length) return;
+        lightboxPhotos = photosArray;
+        lightboxIndex = startIdx || 0;
+        lightboxHeading = heading || 'Project Photo';
+        updateLightboxView();
+        modal.classList.remove('hidden');
+      }
 
-      function bindSearchInput(inputId, dropdownId) {
+      function getCatalogArray(prefix) {
+        if (prefix === 'plumb') return PLUMBING_JOBS;
+        if (prefix === 'paint') return PAINTING_JOBS;
+        if (prefix === 'pave') return PAVING_JOBS;
+        if (prefix === 'tile') return TILING_JOBS;
+        if (prefix === 'elec') return ELECTRICITY_JOBS;
+        if (prefix === 'ceil') return CEILING_JOBS;
+        if (prefix === 'clean') return Cleaning_JOBS;
+        if (prefix === 'gen') return GENERAL_WORK_JOBS;
+        if (prefix === 'roof') return ROOFING_JOBS;
+        if (prefix === 'grass') return ARTIFICIAL_GRASS_JOBS;
+        return [];
+      }
+
+      function wireSubCatalogFilter(btnSelector, attrName, inputId, renderFn, defaultCat) {
+        let activeCat = defaultCat;
+        const btns = document.querySelectorAll(btnSelector);
         const inputEl = document.getElementById(inputId);
-        const dropEl = document.getElementById(dropdownId);
-        if (!inputEl || !dropEl) return;
 
-        function runSearch() {
-          const q = inputEl.value.trim().toLowerCase();
-          if (!q) {
-            dropEl.classList.add('hidden');
-            dropEl.innerHTML = '';
-            return;
-          }
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCat = btn.getAttribute(attrName);
+            btns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('bg-navy', active);
+              b.classList.toggle('text-white', active);
+              b.classList.toggle('bg-slate-100', !active);
+              b.classList.toggle('text-navy', !active);
+            });
+            renderFn(activeCat, inputEl ? inputEl.value : '');
+          });
+        });
 
-          const hits = SEARCH_INDEX.filter(
-            (item) => item.title.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q) || item.type.toLowerCase().includes(q)
-          ).slice(0, 10);
-
-          searchResultHandlers = hits.map((h) => h.action);
-
-          if (!hits.length) {
-            dropEl.innerHTML = '<div class="p-4 text-xs text-slate-500">No matching services, jobs, suburbs, or FAQs found.</div>';
-            dropEl.classList.remove('hidden');
-            return;
-          }
-
-          dropEl.innerHTML = hits.map((h, i) => `
-            <button type="button" data-search-pick="${i}" class="w-full text-left px-4 py-3 hover:bg-gold-soft border-b border-slate-100 last:border-b-0 transition block">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-black text-navy">${escapeHtml(h.title)}</span>
-                <span class="text-[10px] font-bold text-gold-hover bg-gold-soft px-2 py-0.5 rounded-full shrink-0">${escapeHtml(h.type)}</span>
-              </div>
-              <div class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">${escapeHtml(h.meta)}</div>
-            </button>
-          `).join('');
-          dropEl.classList.remove('hidden');
+        if (inputEl) {
+          inputEl.addEventListener('input', () => {
+            renderFn(activeCat, inputEl.value);
+          });
         }
-
-        inputEl.addEventListener('input', runSearch);
-        inputEl.addEventListener('focus', runSearch);
       }
 
-      // Global Delegated Click Handler
-      document.addEventListener('click', (e) => {
-        const target = e.target;
-        if (!(target instanceof Element)) return;
+      function init() {
+        const yr = document.getElementById('footerYear');
+        if (yr) yr.textContent = String(new Date().getFullYear());
 
-        // 1. Search result pick
-        const searchPick = target.closest('[data-search-pick]');
-        if (searchPick) {
-          const idx = Number(searchPick.getAttribute('data-search-pick'));
-          document.querySelectorAll('#headerSearchDropdown, #mobileSearchDropdown, #heroSearchDropdown').forEach((d) => d.classList.add('hidden'));
-          if (typeof searchResultHandlers[idx] === 'function') {
-            searchResultHandlers[idx]();
-          }
-          return;
-        }
-
-        // Close search dropdowns if clicking outside
-        if (!target.closest('#headerSearchInput, #headerSearchDropdown, #mobileSearchInput, #mobileSearchDropdown, #heroSearchInput, #heroSearchDropdown')) {
-          document.querySelectorAll('#headerSearchDropdown, #mobileSearchDropdown, #heroSearchDropdown').forEach((d) => d.classList.add('hidden'));
-        }
-
-        // 2. Book Now
-        const bookBtn = target.closest('[data-book]');
-        if (bookBtn) {
-          openBookingModal(bookBtn.getAttribute('data-book'));
-          return;
-        }
-
-        // 3. Live Chat
-        const chatBtn = target.closest('[data-chat]');
-        if (chatBtn) {
-          openLiveChatWithTopic(chatBtn.getAttribute('data-chat'));
-          return;
-        }
-
-        // 4. Jump to Sub-Catalog
-        const jumpBtn = target.closest('[data-jump-catalog]');
-        if (jumpBtn) {
-          const secId = jumpBtn.getAttribute('data-jump-catalog');
-          window.navigateTo('services', secId);
-          return;
-        }
-
-        // 5. Switch Photo on Plumbing cards with link2
-        const togglePhotoBtn = target.closest('[data-toggle-photo]');
-        if (togglePhotoBtn) {
-          const key = togglePhotoBtn.getAttribute('data-toggle-photo');
-          const parts = key.split('-');
-          const prefix = parts[0];
-          const idx = Number(parts[1]);
-          const imgEl = document.getElementById(`img-${prefix}-${idx}`);
-          const jobObj = prefix === 'plumb' ? PLUMBING_JOBS[idx] : null;
-          if (imgEl && jobObj && jobObj.link2) {
-            const cur = imgEl.getAttribute('data-current-src') || jobObj.link;
-            const nextSrc = cur === jobObj.link ? jobObj.link2 : jobObj.link;
-            imgEl.setAttribute('data-current-src', nextSrc);
-            imgEl.src = nextSrc;
-          }
-          return;
-        }
-
-        // 6. Lightbox on Sub-Job Card Image
-        const lbJob = target.closest('[data-lightbox-job]');
-        if (lbJob) {
-          const [prefix, idxStr] = lbJob.getAttribute('data-lightbox-job').split(':');
-          const idx = Number(idxStr);
-          const lists = {
-            plumb: PLUMBING_JOBS,
-            paint: PAINTING_JOBS,
-            pave: PAVING_JOBS,
-            tile: TILING_JOBS,
-            elec: ELECTRICITY_JOBS,
-            ceil: CEILING_JOBS,
-            clean: Cleaning_JOBS,
-            gen: GENERAL_WORK_JOBS,
-            roof: ROOFING_JOBS,
-            grass: ARTIFICIAL_GRASS_JOBS
-          };
-          const arr = lists[prefix] || [];
-          const job = arr[idx];
-          if (job) {
-            const imgEl = document.getElementById(`img-${prefix}-${idx}`);
-            const currentSrc = imgEl ? (imgEl.getAttribute('data-current-src') || job.link) : job.link;
-            const photos = job.gallery
-              ? job.gallery
-              : (job.link2 ? [job.link, job.link2] : [currentSrc]);
-            const startIdx = Math.max(0, photos.indexOf(currentSrc));
-            openLightbox(`${job.name} (${job.price})`, photos, startIdx);
-          }
-          return;
-        }
-
-        // 7. Lightbox on Featured Photo Strips
-        const lbStrip = target.closest('[data-lightbox-strip]');
-        if (lbStrip) {
-          const [kind, idxStr] = lbStrip.getAttribute('data-lightbox-strip').split(':');
-          const idx = Number(idxStr) || 0;
-          if (kind === 'paint') {
-            openLightbox('Painting Services — Cape Town', PAINTING_FEATURED_PHOTOS, idx);
-          } else if (kind === 'elec') {
-            openLightbox('Electricity Services — Cape Town', ELECTRICITY_FEATURED_PHOTOS, idx);
-          } else if (kind === 'ceil') {
-            openLightbox('Ceiling Services — Cape Town', CEILING_FEATURED_PHOTOS, idx);
-          } else if (kind === 'clean') {
-            openLightbox('Deep Clean & General Cleaning — Cape Town', Cleaning_FEATURED_PHOTOS, idx);
-          } else if (kind === 'gen') {
-            openLightbox('General Work Services — Cape Town', GENERAL_WORK_FEATURED_PHOTOS, idx);
-          } else if (kind === 'grass') {
-            const grassStripPhotos = [ARTIFICIAL_GRASS_PHOTOS[0], ARTIFICIAL_GRASS_PHOTOS[6], ARTIFICIAL_GRASS_PHOTOS[7]];
-            openLightbox('Artificial Grass Services — Cape Town', grassStripPhotos, idx);
-          }
-          return;
-        }
-
-        // 8. Lightbox on Gallery Card
-        const lbGal = target.closest('[data-lightbox-gal]');
-        if (lbGal) {
-          const idx = Number(lbGal.getAttribute('data-lightbox-gal'));
-          const item = GALLERY_ITEMS[idx];
-          if (item) {
-            const photos = Array.isArray(item.photos) && item.photos.length ? item.photos : [item.image];
-            openLightbox(`${item.title} • ${item.suburb}, Cape Town`, photos, 0);
-          }
-          return;
-        }
-
-        // 9. Core Services Category Filter
-        const coreFilter = target.closest('.core-filter-btn');
-        if (coreFilter) {
-          const cat = coreFilter.getAttribute('data-core-filter');
-          document.querySelectorAll('.core-filter-btn').forEach((b) => {
-            b.classList.toggle('bg-navy', b === coreFilter);
-            b.classList.toggle('text-white', b === coreFilter);
-            b.classList.toggle('bg-slate-100', b !== coreFilter);
-            b.classList.toggle('text-navy', b !== coreFilter);
-          });
-          renderCoreServices(cat, document.getElementById('coreServicesSearchInput')?.value || '');
-          return;
-        }
-
-        // 10. Plumbing Filter
-        const plumbFilter = target.closest('.plumb-filter-btn');
-        if (plumbFilter) {
-          const cat = plumbFilter.getAttribute('data-plumb-cat');
-          document.querySelectorAll('.plumb-filter-btn').forEach((b) => {
-            b.classList.toggle('bg-navy', b === plumbFilter);
-            b.classList.toggle('text-white', b === plumbFilter);
-            b.classList.toggle('bg-slate-100', b !== plumbFilter);
-            b.classList.toggle('text-navy', b !== plumbFilter);
-          });
-          renderPlumbingJobs(cat, document.getElementById('plumbingSearchInput')?.value || '');
-          return;
-        }
-
-        // 11. Painting Filter
-        const paintFilter = target.closest('.paint-filter-btn');
-        if (paintFilter) {
-          const cat = paintFilter.getAttribute('data-paint-cat');
-          document.querySelectorAll('.paint-filter-btn').forEach((b) => {
-            b.classList.toggle('bg-navy', b === paintFilter);
-            b.classList.toggle('text-white', b === paintFilter);
-            b.classList.toggle('bg-slate-100', b !== paintFilter);
-            b.classList.toggle('text-navy', b !== paintFilter);
-          });
-          renderPaintingJobs(cat, document.getElementById('paintingSearchInput')?.value || '');
-          return;
-        }
-
-        // 12. Paving Filter
-        const paveFilter = target.closest('.pave-filter-btn');
-        if (paveFilter) {
-          const cat = paveFilter.getAttribute('data-pave-cat');
-          document.querySelectorAll('.pave-filter-btn').forEach((b) => {
-            b.classList.toggle('bg-navy', b === paveFilter);
-            b.classList.toggle('text-white', b === paveFilter);
-            b.classList.toggle('bg-slate-100', b !== paveFilter);
-            b.classList.toggle('text-navy', b !== paveFilter);
-          });
-          renderPavingJobs(cat, document.getElementById('pavingSearchInput')?.value || '');
-          return;
-        }
-
-        // 13. Tiling Filter
-        const tileFilter = target.closest('.tile-filter-btn');
-        if (tileFilter) {
-          const cat = tileFilter.getAttribute('data-tile-cat');
-          document.querySelectorAll('.tile-filter-btn').forEach((b) => {
-            b.classList.toggle('bg-navy', b === tileFilter);
-            b.classList.toggle('text-white', b === tileFilter);
-            b.classList.toggle('bg-slate-100', b !== tileFilter);
-            b.classList.toggle('text-navy', b !== tileFilter);
-          });
-          renderTilingJobs(cat, document.getElementById('tilingSearchInput')?.value || '');
-          return;
-        }
-
-        // 14. Electricity Filter
-        const elecFilter = target.closest('.elec-filter-btn');
-        if (elecFilter) {
-          const cat = elecFilter.getAttribute('data-elec-cat');
-          document.querySelectorAll('.elec-filter-btn').forEach((b) => {
-            b.classList.toggle('bg-navy', b === elecFilter);
-            b.classList.toggle('text-white', b === elecFilter);
-            b.classList.toggle('bg-slate-100', b !== elecFilter);
-            b.classList.toggle('text-navy', b !== elecFilter);
-          });
-          renderElectricityJobs(cat, document.getElementById('electricitySearchInput')?.value || '');
-          return;
-        }
-
-        // 15. Ceiling Filter
-        const ceilFilter = target.closest('.ceil-filter-btn');
-        if (ceilFilter) {
-          const cat = ceilFilter.getAttribute('data-ceil-cat');
-          document.querySelectorAll('.ceil-filter-btn').forEach((b) => {
-            b.classList.toggle('bg-navy', b === ceilFilter);
-            b.classList.toggle('text-white', b === ceilFilter);
-            b.classList.toggle('bg-slate-100', b !== ceilFilter);
-            b.classList.toggle('text-navy', b !== ceilFilter);
-          });
-          renderCeilingJobs(cat, document.getElementById('ceilingSearchInput')?.value || '');
-          return;
-        }
-
-        // 16. Deep Clean & General Cleaning Filter
-        const cleanFilter = target.closest('.clean-filter-btn');
-        if (cleanFilter) {
-          const cat = cleanFilter.getAttribute('data-clean-cat');
-          document.querySelectorAll('.clean-filter-btn').forEach((b) => {
-            b.classList.toggle('bg-navy', b === cleanFilter);
-            b.classList.toggle('text-white', b === cleanFilter);
-            b.classList.toggle('bg-slate-100', b !== cleanFilter);
-            b.classList.toggle('text-navy', b !== cleanFilter);
-          });
-          renderCleaningJobs(cat, document.getElementById('CleaningSearchInput')?.value || '');
-          return;
-        }
-
-        // 17. General Work Filter
-        const genFilter = target.closest('.gen-filter-btn');
-        if (genFilter) {
-          const cat = genFilter.getAttribute('data-gen-cat');
-          document.querySelectorAll('.gen-filter-btn').forEach((b) => {
-            b.classList.toggle('bg-navy', b === genFilter);
-            b.classList.toggle('text-white', b === genFilter);
-            b.classList.toggle('bg-slate-100', b !== genFilter);
-            b.classList.toggle('text-navy', b !== genFilter);
-          });
-          renderGeneralWorkJobs(cat, document.getElementById('generalWorkSearchInput')?.value || '');
-          return;
-        }
-
-        // 18. Roofing & Waterproofing Filter
-        const roofFilter = target.closest('.roof-filter-btn');
-        if (roofFilter) {
-          const cat = roofFilter.getAttribute('data-roof-cat');
-          document.querySelectorAll('.roof-filter-btn').forEach((b) => {
-            b.classList.toggle('bg-navy', b === roofFilter);
-            b.classList.toggle('text-white', b === roofFilter);
-            b.classList.toggle('bg-slate-100', b !== roofFilter);
-            b.classList.toggle('text-navy', b !== roofFilter);
-          });
-          renderRoofingJobs(cat, document.getElementById('roofingSearchInput')?.value || '');
-          return;
-        }
-
-        // 19. Artificial Grass Filter
-        const grassFilter = target.closest('.grass-filter-btn');
-        if (grassFilter) {
-          const cat = grassFilter.getAttribute('data-grass-cat');
-          document.querySelectorAll('.grass-filter-btn').forEach((b) => {
-            b.classList.toggle('bg-navy', b === grassFilter);
-            b.classList.toggle('text-white', b === grassFilter);
-            b.classList.toggle('bg-slate-100', b !== grassFilter);
-            b.classList.toggle('text-navy', b !== grassFilter);
-          });
-          renderGrassJobs(cat, document.getElementById('grassSearchInput')?.value || '');
-          return;
-        }
-
-        // 20. Gallery Filter
-        const galFilter = target.closest('.gal-filter-btn');
-        if (galFilter) {
-          const cat = galFilter.getAttribute('data-gal-cat');
-          document.querySelectorAll('.gal-filter-btn').forEach((b) => {
-            b.classList.toggle('bg-navy', b === galFilter);
-            b.classList.toggle('text-white', b === galFilter);
-            b.classList.toggle('bg-slate-100', b !== galFilter);
-            b.classList.toggle('text-navy', b !== galFilter);
-          });
-          renderGallery(cat);
-          return;
-        }
-
-        // 21. Home Star Picker
-        const homeStarBtn = target.closest('[data-star]');
-        if (homeStarBtn) {
-          const val = Number(homeStarBtn.getAttribute('data-star')) || 5;
-          setStarPickerState('#homeStarPicker', 'data-star', 'homeStarRatingLabel', 'homeRevRatingValue', val);
-          return;
-        }
-
-        // 22. Reviews Page Star Picker
-        const pageStarBtn = target.closest('[data-page-star]');
-        if (pageStarBtn) {
-          const val = Number(pageStarBtn.getAttribute('data-page-star')) || 5;
-          setStarPickerState('#pageStarPicker', 'data-page-star', 'pageStarRatingLabel', 'reviewRatingValue', val);
-          return;
-        }
-
-        // 23. Live Chat Quick Question Button
-        const quickQBtn = target.closest('.quick-q-btn');
-        if (quickQBtn) {
-          const qId = Number(quickQBtn.getAttribute('data-quick-q'));
-          const found = CHAT_FAQ_ITEMS.find((item) => item.id === qId);
-          if (found) {
-            appendChatExchange(found.buttonText, found.answer);
-          }
-          return;
-        }
-      });
-
-      // DOM Ready Initialization
-      document.addEventListener('DOMContentLoaded', () => {
-        const yearEl = document.getElementById('footerYear');
-        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-        renderPage('home');
-
-        // Render Reviews & Star Pickers
-        renderReviews();
-        subscribeToReviews();
-        setStarPickerState('#homeStarPicker', 'data-star', 'homeStarRatingLabel', 'homeRevRatingValue', 5);
-        setStarPickerState('#pageStarPicker', 'data-page-star', 'pageStarRatingLabel', 'reviewRatingValue', 5);
-
-        // Render Core & All 10 Sub-Catalogs + Featured Strips
         renderCoreServices('All', '');
         renderPlumbingJobs('All 43 Jobs', '');
         renderPaintingFeaturedStrip();
@@ -3703,283 +3658,363 @@ setInterval(updateReviewsBreakdown, 1000);
         renderGrassJobs('All 9 Jobs', '');
         renderGallery('All');
         renderAreas('');
-        populateBookingSelect('General Maintenance');
+        renderReviews();
+        subscribeToReviews();
+        populateBookingDropdown();
         renderQuickQuestionButtons();
 
-        // Search inputs
-        bindSearchInput('headerSearchInput', 'headerSearchDropdown');
-        bindSearchInput('mobileSearchInput', 'mobileSearchDropdown');
-        bindSearchInput('heroSearchInput', 'heroSearchDropdown');
+        setupGlobalSearch('headerSearchInput', 'headerSearchDropdown');
+        setupGlobalSearch('mobileSearchInput', 'mobileSearchDropdown');
+        setupGlobalSearch('heroSearchInput', 'heroSearchDropdown');
 
-        document.getElementById('coreServicesSearchInput')?.addEventListener('input', (e) => {
-          const activeCatBtn = document.querySelector('.core-filter-btn.bg-navy');
-          const cat = activeCatBtn ? activeCatBtn.getAttribute('data-core-filter') : 'All';
-          renderCoreServices(cat, e.target.value);
+        // Core services filters
+        let activeCoreCat = 'All';
+        document.querySelectorAll('.core-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCoreCat = btn.getAttribute('data-core-filter');
+            document.querySelectorAll('.core-filter-btn').forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('bg-navy', active);
+              b.classList.toggle('text-white', active);
+              b.classList.toggle('bg-slate-100', !active);
+              b.classList.toggle('text-navy', !active);
+            });
+            const inp = document.getElementById('coreServicesSearchInput');
+            renderCoreServices(activeCoreCat, inp ? inp.value : '');
+          });
+        });
+        const coreSearch = document.getElementById('coreServicesSearchInput');
+        if (coreSearch) coreSearch.addEventListener('input', () => renderCoreServices(activeCoreCat, coreSearch.value));
+
+        // Wire all 10 sub-catalog filters
+        wireSubCatalogFilter('.plumb-filter-btn', 'data-plumb-cat', 'plumbingSearchInput', renderPlumbingJobs, 'All 43 Jobs');
+        wireSubCatalogFilter('.paint-filter-btn', 'data-paint-cat', 'paintingSearchInput', renderPaintingJobs, 'All 12 Jobs');
+        wireSubCatalogFilter('.pave-filter-btn', 'data-pave-cat', 'pavingSearchInput', renderPavingJobs, 'All 8 Jobs');
+        wireSubCatalogFilter('.tile-filter-btn', 'data-tile-cat', 'tilingSearchInput', renderTilingJobs, 'All 8 Jobs');
+        wireSubCatalogFilter('.elec-filter-btn', 'data-elec-cat', 'electricitySearchInput', renderElectricityJobs, 'All 12 Jobs');
+        wireSubCatalogFilter('.ceil-filter-btn', 'data-ceil-cat', 'ceilingSearchInput', renderCeilingJobs, 'All 8 Jobs');
+        wireSubCatalogFilter('.clean-filter-btn', 'data-clean-cat', 'CleaningSearchInput', renderCleaningJobs, 'All 13 Jobs');
+        wireSubCatalogFilter('.gen-filter-btn', 'data-gen-cat', 'generalWorkSearchInput', renderGeneralWorkJobs, 'All 17 Jobs');
+        wireSubCatalogFilter('.roof-filter-btn', 'data-roof-cat', 'roofingSearchInput', renderRoofingJobs, 'All 8 Jobs');
+        wireSubCatalogFilter('.grass-filter-btn', 'data-grass-cat', 'grassSearchInput', renderGrassJobs, 'All 9 Jobs');
+
+        // Gallery filters
+        document.querySelectorAll('.gal-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cat = btn.getAttribute('data-gal-cat');
+            document.querySelectorAll('.gal-filter-btn').forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('bg-navy', active);
+              b.classList.toggle('text-white', active);
+              b.classList.toggle('bg-slate-100', !active);
+              b.classList.toggle('text-navy', !active);
+            });
+            renderGallery(cat);
+          });
         });
 
-        document.getElementById('plumbingSearchInput')?.addEventListener('input', (e) => {
-          const activeCatBtn = document.querySelector('.plumb-filter-btn.bg-navy');
-          const cat = activeCatBtn ? activeCatBtn.getAttribute('data-plumb-cat') : 'All 43 Jobs';
-          renderPlumbingJobs(cat, e.target.value);
-        });
+        // Areas filter
+        const areaInp = document.getElementById('areaCheckerInput');
+        if (areaInp) areaInp.addEventListener('input', () => renderAreas(areaInp.value));
 
-        document.getElementById('paintingSearchInput')?.addEventListener('input', (e) => {
-          const activeCatBtn = document.querySelector('.paint-filter-btn.bg-navy');
-          const cat = activeCatBtn ? activeCatBtn.getAttribute('data-paint-cat') : 'All 12 Jobs';
-          renderPaintingJobs(cat, e.target.value);
-        });
+        // Mobile drawer toggle
+        const mobileBtn = document.getElementById('mobileMenuToggleBtn');
+        const mobileDrawer = document.getElementById('mobileNavDrawer');
+        const mobileIcon = document.getElementById('mobileMenuIcon');
+        if (mobileBtn && mobileDrawer) {
+          mobileBtn.addEventListener('click', () => {
+            mobileDrawer.classList.toggle('hidden');
+            if (mobileIcon) {
+              mobileIcon.classList.toggle('fa-bars');
+              mobileIcon.classList.toggle('fa-xmark');
+            }
+          });
+        }
 
-        document.getElementById('pavingSearchInput')?.addEventListener('input', (e) => {
-          const activeCatBtn = document.querySelector('.pave-filter-btn.bg-navy');
-          const cat = activeCatBtn ? activeCatBtn.getAttribute('data-pave-cat') : 'All 8 Jobs';
-          renderPavingJobs(cat, e.target.value);
-        });
+        // Global delegated click handlers
+        document.addEventListener('click', (e) => {
+          const writeRevBtn = e.target.closest('.write-review-btn');
+          if (writeRevBtn) {
+            const formId = writeRevBtn.getAttribute('data-write-review-target');
+            const targetForm = document.getElementById(formId);
+            if (targetForm) {
+              targetForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              const firstInput = targetForm.querySelector('input[type="text"]');
+              if (firstInput) setTimeout(() => firstInput.focus({ preventScroll: true }), 450);
+            }
+            return;
+          }
 
-        document.getElementById('tilingSearchInput')?.addEventListener('input', (e) => {
-          const activeCatBtn = document.querySelector('.tile-filter-btn.bg-navy');
-          const cat = activeCatBtn ? activeCatBtn.getAttribute('data-tile-cat') : 'All 8 Jobs';
-          renderTilingJobs(cat, e.target.value);
-        });
+          const helpfulBtn = e.target.closest('.helpful-review-btn');
+          if (helpfulBtn) {
+            const key = helpfulBtn.getAttribute('data-helpful-key');
+            if (key && !helpfulVotedSet.has(key)) {
+              helpfulVotedSet.add(key);
+              extraHelpfulCounts[key] = Number(extraHelpfulCounts[key] || 0) + 1;
+              saveVotedIds(helpfulVotedSet);
+              saveExtraHelpfulCounts(extraHelpfulCounts);
+              renderReviews();
+            }
+            return;
+          }
 
-        document.getElementById('electricitySearchInput')?.addEventListener('input', (e) => {
-          const activeCatBtn = document.querySelector('.elec-filter-btn.bg-navy');
-          const cat = activeCatBtn ? activeCatBtn.getAttribute('data-elec-cat') : 'All 12 Jobs';
-          renderElectricityJobs(cat, e.target.value);
-        });
+          const bookBtn = e.target.closest('[data-book]');
+          if (bookBtn) {
+            openBookingModal(bookBtn.getAttribute('data-book'));
+            return;
+          }
 
-        document.getElementById('ceilingSearchInput')?.addEventListener('input', (e) => {
-          const activeCatBtn = document.querySelector('.ceil-filter-btn.bg-navy');
-          const cat = activeCatBtn ? activeCatBtn.getAttribute('data-ceil-cat') : 'All 8 Jobs';
-          renderCeilingJobs(cat, e.target.value);
-        });
+          const chatBtn = e.target.closest('[data-chat]');
+          if (chatBtn) {
+            openLiveChat(chatBtn.getAttribute('data-chat'));
+            return;
+          }
 
-        document.getElementById('CleaningSearchInput')?.addEventListener('input', (e) => {
-          const activeCatBtn = document.querySelector('.clean-filter-btn.bg-navy');
-          const cat = activeCatBtn ? activeCatBtn.getAttribute('data-clean-cat') : 'All 13 Jobs';
-          renderCleaningJobs(cat, e.target.value);
-        });
+          const jumpBtn = e.target.closest('[data-jump-catalog]');
+          if (jumpBtn) {
+            window.navigateTo('services', jumpBtn.getAttribute('data-jump-catalog'));
+            return;
+          }
 
-        document.getElementById('generalWorkSearchInput')?.addEventListener('input', (e) => {
-          const activeCatBtn = document.querySelector('.gen-filter-btn.bg-navy');
-          const cat = activeCatBtn ? activeCatBtn.getAttribute('data-gen-cat') : 'All 17 Jobs';
-          renderGeneralWorkJobs(cat, e.target.value);
-        });
+          const togglePhotoBtn = e.target.closest('[data-toggle-photo]');
+          if (togglePhotoBtn) {
+            const key = togglePhotoBtn.getAttribute('data-toggle-photo');
+            const [prefix, idxStr] = key.split('-');
+            const idx = Number(idxStr);
+            const list = getCatalogArray(prefix);
+            const job = list[idx];
+            const imgEl = document.getElementById(`img-${prefix}-${idx}`);
+            if (job && job.link2 && imgEl) {
+              const nextSrc = imgEl.getAttribute('data-current-src') === job.link ? job.link2 : job.link;
+              imgEl.src = nextSrc;
+              imgEl.setAttribute('data-current-src', nextSrc);
+            }
+            return;
+          }
 
-        document.getElementById('roofingSearchInput')?.addEventListener('input', (e) => {
-          const activeCatBtn = document.querySelector('.roof-filter-btn.bg-navy');
-          const cat = activeCatBtn ? activeCatBtn.getAttribute('data-roof-cat') : 'All 8 Jobs';
-          renderRoofingJobs(cat, e.target.value);
-        });
+          const jobImg = e.target.closest('[data-lightbox-job]');
+          if (jobImg) {
+            const [prefix, idxStr] = jobImg.getAttribute('data-lightbox-job').split(':');
+            const list = getCatalogArray(prefix);
+            const job = list[Number(idxStr)];
+            if (job) {
+              const photos = job.gallery && job.gallery.length ? job.gallery : (job.link2 ? [job.link, job.link2] : [job.link]);
+              openLightbox(photos, 0, `${job.name} (${job.price})`);
+            }
+            return;
+          }
 
-        document.getElementById('grassSearchInput')?.addEventListener('input', (e) => {
-          const activeCatBtn = document.querySelector('.grass-filter-btn.bg-navy');
-          const cat = activeCatBtn ? activeCatBtn.getAttribute('data-grass-cat') : 'All 9 Jobs';
-          renderGrassJobs(cat, e.target.value);
-        });
+          const stripEl = e.target.closest('[data-lightbox-strip]');
+          if (stripEl) {
+            const [kind, idxStr] = stripEl.getAttribute('data-lightbox-strip').split(':');
+            const idx = Number(idxStr);
+            if (kind === 'paint') openLightbox(PAINTING_FEATURED_PHOTOS, idx, 'Painting Services Featured Photos');
+            if (kind === 'elec') openLightbox(ELECTRICITY_FEATURED_PHOTOS, idx, 'Electricity Services Featured Photos');
+            if (kind === 'ceil') openLightbox(CEILING_FEATURED_PHOTOS, idx, 'Ceiling Services Featured Photos');
+            if (kind === 'clean') openLightbox(Cleaning_FEATURED_PHOTOS, idx, 'Deep Clean & General Cleaning Featured Photos');
+            if (kind === 'gen') openLightbox(GENERAL_WORK_FEATURED_PHOTOS, idx, 'General Work Featured Photos');
+            if (kind === 'grass') openLightbox(ARTIFICIAL_GRASS_PHOTOS, idx, 'Artificial Grass Featured Photos');
+            return;
+          }
 
-        document.getElementById('areaCheckerInput')?.addEventListener('input', (e) => {
-          renderAreas(e.target.value);
-        });
-
-        // Mobile Menu Toggle
-        document.getElementById('mobileMenuToggleBtn')?.addEventListener('click', () => {
-          const drawer = document.getElementById('mobileNavDrawer');
-          const icon = document.getElementById('mobileMenuIcon');
-          if (!drawer) return;
-          const willOpen = drawer.classList.contains('hidden');
-          drawer.classList.toggle('hidden', !willOpen);
-          if (icon) {
-            icon.classList.toggle('fa-bars', !willOpen);
-            icon.classList.toggle('fa-xmark', willOpen);
+          const galEl = e.target.closest('[data-lightbox-gal]');
+          if (galEl) {
+            const item = GALLERY_ITEMS[Number(galEl.getAttribute('data-lightbox-gal'))];
+            if (item) {
+              openLightbox(item.photos || [item.image], 0, `${item.title} — ${item.suburb}`);
+            }
           }
         });
+
+        // Booking Modal close & submit
+        const bookingModal = document.getElementById('bookingModal');
+        const closeBookingBtn = document.getElementById('closeBookingModalBtn');
+        if (closeBookingBtn && bookingModal) closeBookingBtn.addEventListener('click', () => bookingModal.classList.add('hidden'));
+        if (bookingModal) bookingModal.addEventListener('click', (e) => { if (e.target === bookingModal) bookingModal.classList.add('hidden'); });
+
+        // Review Thank You Popup Modal close handlers
+        const thankYouModal = document.getElementById('thankYouModal');
+        const thankYouOkayBtn = document.getElementById('thankYouOkayBtn');
+        if (thankYouOkayBtn) thankYouOkayBtn.addEventListener('click', closeThankYouPopup);
+        if (thankYouModal) thankYouModal.addEventListener('click', (e) => { if (e.target === thankYouModal) closeThankYouPopup(); });
+
+        // Booking Thank You Popup Modal close handlers
+        const bookingThankYouModal = document.getElementById('bookingThankYouModal');
+        const bookingThankYouOkayBtn = document.getElementById('bookingThankYouOkayBtn');
+        if (bookingThankYouOkayBtn) bookingThankYouOkayBtn.addEventListener('click', closeBookingThankYouPopup);
+        if (bookingThankYouModal) bookingThankYouModal.addEventListener('click', (e) => { if (e.target === bookingThankYouModal) closeBookingThankYouPopup(); });
+
+        // Contact Thank You Popup Modal close handlers
+        const contactThankYouModal = document.getElementById('contactThankYouModal');
+        const contactThankYouOkayBtn = document.getElementById('contactThankYouOkayBtn');
+        if (contactThankYouOkayBtn) contactThankYouOkayBtn.addEventListener('click', closeContactThankYouPopup);
+        if (contactThankYouModal) contactThankYouModal.addEventListener('click', (e) => { if (e.target === contactThankYouModal) closeContactThankYouPopup(); });
+
+        const bookingForm = document.getElementById('bookingModalForm');
+        if (bookingForm) {
+          bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const service = document.getElementById('bookingServiceSelect').value;
+            const name = document.getElementById('bookingNameInput').value.trim();
+            const phone = document.getElementById('bookingPhoneInput').value.trim();
+            const suburb = document.getElementById('bookingSuburbInput').value.trim();
+            const dateVal = document.getElementById('bookingDateInput').value;
+            const notes = document.getElementById('bookingNotesInput').value.trim();
+            const msg = `Hello GET HANDYMAN, I would like to book:\n• Service: ${service}\n• Name: ${name}\n• Phone: ${phone}\n• Suburb: ${suburb}\n• Preferred Date: ${dateVal}${notes ? '\n• Notes: ' + notes : ''}`;
+
+            const waUrl = launchWhatsApp(msg);
+
+            const conf = document.getElementById('bookingConfirmationBox');
+            if (conf) {
+              conf.innerHTML = `<div>✅ Booking ready for <strong>${escapeHtml(service)}</strong> in <strong>${escapeHtml(suburb)}</strong>! Opening WhatsApp (+27 64 600 0005)...</div><a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-lg transition"><i class="fa-brands fa-whatsapp"></i> Open WhatsApp Chat</a>`;
+              conf.classList.remove('hidden');
+            }
+
+            if (bookingModal) bookingModal.classList.add('hidden');
+            openBookingThankYouPopup();
+          });
+        }
 
         // Lightbox controls
-        document.getElementById('closeLightboxBtn')?.addEventListener('click', closeLightbox);
-        document.getElementById('lightboxModal')?.addEventListener('click', (e) => {
-          if (e.target === e.currentTarget) closeLightbox();
+        const lbModal = document.getElementById('lightboxModal');
+        const closeLbBtn = document.getElementById('closeLightboxBtn');
+        const prevLbBtn = document.getElementById('lightboxPrevBtn');
+        const nextLbBtn = document.getElementById('lightboxNextBtn');
+        if (closeLbBtn && lbModal) closeLbBtn.addEventListener('click', () => lbModal.classList.add('hidden'));
+        if (lbModal) lbModal.addEventListener('click', (e) => { if (e.target === lbModal) lbModal.classList.add('hidden'); });
+        if (prevLbBtn) prevLbBtn.addEventListener('click', () => { lightboxIndex = (lightboxIndex - 1 + lightboxPhotos.length) % lightboxPhotos.length; updateLightboxView(); });
+        if (nextLbBtn) nextLbBtn.addEventListener('click', () => { lightboxIndex = (lightboxIndex + 1) % lightboxPhotos.length; updateLightboxView(); });
+
+        // Live Chat controls
+        const chatToggle = document.getElementById('liveChatToggleBtn');
+        const chatPanel = document.getElementById('liveChatPanel');
+        const closeChat = document.getElementById('closeLiveChatBtn');
+        const chatForm = document.getElementById('liveChatForm');
+        const quickQWrap = document.getElementById('liveChatQuickQuestions');
+        if (chatToggle && chatPanel) chatToggle.addEventListener('click', () => chatPanel.classList.toggle('hidden'));
+        if (closeChat && chatPanel) closeChat.addEventListener('click', () => chatPanel.classList.add('hidden'));
+        if (quickQWrap) {
+          quickQWrap.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-quick-q]');
+            if (!btn) return;
+            const id = Number(btn.getAttribute('data-quick-q'));
+            const item = CHAT_FAQ_ITEMS.find((q) => q.id === id);
+            if (!item) return;
+            appendChatExchange(item.buttonText, item.answer);
+          });
+        }
+        if (chatForm) {
+          chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('liveChatInput');
+            const text = inp.value.trim();
+            if (!text) return;
+            const reply = findChatAnswer(text);
+            appendChatExchange(text, reply);
+            inp.value = '';
+          });
+        }
+
+        // Show All Reviews toggles (Home & Reviews page)
+        const homeShowAllBtn = document.getElementById('homeShowAllReviewsBtn');
+        if (homeShowAllBtn) {
+          homeShowAllBtn.addEventListener('click', () => {
+            showAllReviewsHome = !showAllReviewsHome;
+            renderReviews();
+          });
+        }
+        const pageShowAllBtn = document.getElementById('pageShowAllReviewsBtn');
+        if (pageShowAllBtn) {
+          pageShowAllBtn.addEventListener('click', () => {
+            showAllReviewsPage = !showAllReviewsPage;
+            renderReviews();
+          });
+        }
+
+        // Home Star Picker (1-5)
+        document.querySelectorAll('#homeStarPicker [data-star]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const s = Number(btn.getAttribute('data-star'));
+            setStarPickerState('#homeStarPicker', 'data-star', 'homeStarRatingLabel', 'homeRevRatingValue', s);
+          });
         });
-        document.getElementById('lightboxPrevBtn')?.addEventListener('click', () => {
-          if (lightboxPhotos.length > 1) {
-            lightboxIndex = (lightboxIndex - 1 + lightboxPhotos.length) % lightboxPhotos.length;
-            updateLightboxView();
-          }
-        });
-        document.getElementById('lightboxNextBtn')?.addEventListener('click', () => {
-          if (lightboxPhotos.length > 1) {
-            lightboxIndex = (lightboxIndex + 1) % lightboxPhotos.length;
-            updateLightboxView();
-          }
-        });
 
-        // Booking Modal controls
-        document.getElementById('closeBookingModalBtn')?.addEventListener('click', closeBookingModal);
-        document.getElementById('bookingModal')?.addEventListener('click', (e) => {
-          if (e.target === e.currentTarget) closeBookingModal();
-        });
-
-        // Thank You Popup OKAY button
-        document.getElementById('thankYouOkayBtn')?.addEventListener('click', closeThankYouPopup);
-        document.getElementById('thankYouModal')?.addEventListener('click', (e) => {
-          if (e.target === e.currentTarget) closeThankYouPopup();
-        });
-
-       
-          document.getElementById('bookingModalForm')?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const svc = document.getElementById('bookingServiceSelect')?.value || 'General Maintenance';
-  const name = document.getElementById('bookingNameInput')?.value.trim() || '';
-  const phone = document.getElementById('bookingPhoneInput')?.value.trim() || '';
-  const suburb = document.getElementById('bookingSuburbInput')?.value.trim() || '';
-  const date = document.getElementById('bookingDateInput')?.value || '';
-  const notes = document.getElementById('bookingNotesInput')?.value.trim() || '';
-  if (!name || !phone || !suburb || !date) return;
-
-  const summaryText = `Hello GET HANDYMAN, I would like to book:\n• Service: ${svc}\n• Name: ${name}\n• Phone: ${phone}\n• Suburb: ${suburb}\n• Preferred Date: ${date}${notes ? `\n• Notes: ${notes}` : ''}`;
-
-  db.collection("bookings").add({
-    service: svc, name, phone, suburb, date, notes,
-    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  }).catch(err => console.error('Booking save failed:', err));
-
-  window.open(buildWhatsAppUrl(summaryText), '_blank');
-
-    const bookingModal = document.getElementById('bookingModal');
-  if (bookingModal) {
-    bookingModal.classList.remove('show', 'active', 'open');
-    bookingModal.style.display = 'none';
-  }
-  document.body.classList.remove('modal-open');
-  document.body.style.overflow = '';
-
-    const title = document.getElementById('thankYouTitle');
-      if (title) title.textContent = `🎉 Thank You, ${name}!`;
-  openThankYouPopup('Thank you for booking with Get Handyman via WhatsApp. We will reply shortly to confirm your appointment.');
-  });
         // Home Leave a Review Form
-        document.getElementById('homeLeaveReviewForm')?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = document.getElementById('homeRevName')?.value.trim() || '';
-          const suburb = document.getElementById('homeRevSuburb')?.value.trim() || '';
-          const service = document.getElementById('homeRevService')?.value.trim() || 'Handyman';
-          const rating = Number(document.getElementById('homeRevRatingValue')?.value || 5);
-          const text = document.getElementById('homeRevMessage')?.value.trim() || '';
-          if (!name || !suburb || !text) return;
+        const homeRevForm = document.getElementById('homeLeaveReviewForm');
+        if (homeRevForm) {
+          homeRevForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const ok = submitNewReview(
+              document.getElementById('homeRevName').value,
+              document.getElementById('homeRevSuburb').value,
+              document.getElementById('homeRevService').value,
+              document.getElementById('homeRevRatingValue').value,
+              document.getElementById('homeRevMessage').value
+            );
+            if (ok) {
+              homeRevForm.reset();
+              setStarPickerState('#homeStarPicker', 'data-star', 'homeStarRatingLabel', 'homeRevRatingValue', 5);
+            }
+          });
+        }
 
-          if (submitNewReview(name, suburb, service, rating, text)) {
-            e.target.reset();
-            setStarPickerState('#homeStarPicker', 'data-star', 'homeStarRatingLabel', 'homeRevRatingValue', 5);
-            document.getElementById('homeReviewsGrid')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
+        // Reviews Page Star Picker (1-5)
+        document.querySelectorAll('#pageStarPicker [data-page-star]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const s = Number(btn.getAttribute('data-page-star'));
+            setStarPickerState('#pageStarPicker', 'data-page-star', 'pageStarRatingLabel', 'reviewRatingValue', s);
+          });
         });
 
-        // Reviews Page Form
-        document.getElementById('addReviewForm')?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = document.getElementById('reviewNameInput')?.value.trim() || '';
-          const suburb = document.getElementById('reviewSuburbInput')?.value.trim() || '';
-          const service = document.getElementById('reviewServiceInput')?.value.trim() || 'Handyman';
-          const rating = Number(document.getElementById('reviewRatingValue')?.value || 5);
-          const text = document.getElementById('reviewTextInput')?.value.trim() || '';
-          if (!name || !suburb || !text) return;
+        // Add Review Form (Reviews Page)
+        const revForm = document.getElementById('addReviewForm');
+        if (revForm) {
+          revForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const ok = submitNewReview(
+              document.getElementById('reviewNameInput').value,
+              document.getElementById('reviewSuburbInput').value,
+              document.getElementById('reviewServiceInput').value,
+              document.getElementById('reviewRatingValue').value,
+              document.getElementById('reviewTextInput').value
+            );
+            if (ok) {
+              revForm.reset();
+              setStarPickerState('#pageStarPicker', 'data-page-star', 'pageStarRatingLabel', 'reviewRatingValue', 5);
+            }
+          });
+        }
 
-          if (submitNewReview(name, suburb, service, rating, text)) {
-            e.target.reset();
-            setStarPickerState('#pageStarPicker', 'data-page-star', 'pageStarRatingLabel', 'reviewRatingValue', 5);
-          }
-        });
+        // Contact Form
+        const contactForm = document.getElementById('contactPageForm');
+        if (contactForm) {
+          contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contactNameInput').value.trim();
+            const phone = document.getElementById('contactPhoneInput').value.trim();
+            const suburb = document.getElementById('contactSuburbInput').value.trim();
+            const service = document.getElementById('contactServiceInput').value.trim();
+            const message = document.getElementById('contactMsgInput').value.trim();
+            const msg = `Hello GET HANDYMAN, quote request:\n• Name: ${name}\n• Phone: ${phone}\n• Suburb: ${suburb}\n• Service: ${service}\n• Message: ${message}`;
+            const waUrl = launchWhatsApp(msg);
+            const fb = document.getElementById('contactFormFeedback');
+            if (fb) {
+              fb.innerHTML = `<div>Thank you, <strong>${escapeHtml(name)}</strong>! Opening WhatsApp (+27 64 600 0005) with your quote request.</div><a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-lg transition"><i class="fa-brands fa-whatsapp"></i> Open WhatsApp Chat</a>`;
+              fb.classList.remove('hidden');
+            }
+            openContactThankYouPopup();
+          });
+        }
 
-        // Contact Page Form
-        document.getElementById('contactPageForm')?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = document.getElementById('contactNameInput')?.value.trim() || '';
-          const phone = document.getElementById('contactPhoneInput')?.value.trim() || '';
-          const suburb = document.getElementById('contactSuburbInput')?.value.trim() || '';
-          const service = document.getElementById('contactServiceInput')?.value.trim() || '';
-          const msg = document.getElementById('contactMsgInput')?.value.trim() || '';
+        renderPage('home');
+      }
 
-          const fb = document.getElementById('contactFormFeedback');
-          if (fb) {
-            fb.textContent = `Quote request prepared for ${name} (${service} in ${suburb}). You can also call or WhatsApp +27 64 600 0005 for immediate assistance.`;
-            fb.classList.remove('hidden');
-          }
-          openThankYouPopup('Your quote request has been received.');
-          e.target.reset();
-        });
-
-        // Live Chat widget
-        document.getElementById('liveChatToggleBtn')?.addEventListener('click', () => {
-          document.getElementById('liveChatPanel')?.classList.toggle('hidden');
-        });
-        document.getElementById('closeLiveChatBtn')?.addEventListener('click', () => {
-          document.getElementById('liveChatPanel')?.classList.add('hidden');
-        });
-        document.getElementById('liveChatForm')?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const input = document.getElementById('liveChatInput');
-          const msgBox = document.getElementById('liveChatMessages');
-          if (!input || !msgBox) return;
-          const text = input.value.trim();
-          if (!text) return;
-
-          const reply = findChatAnswer(text);
-          appendChatExchange(text, reply);
-          input.value = '';
-        });
-
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            closeLightbox();
-            closeBookingModal();
-            closeThankYouPopup();
-          }
-        });
-      });
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
     })();
   </script>
-  
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCGRvZbejdiRpD3nwJvHzwmeD1ITdzqCnY",
-  authDomain: "get-handyman-d4c83.firebaseapp.com",
-  projectId: "get-handyman-d4c83",
-  storageBucket: "get-handyman-d4c83.firebasestorage.app",
-  messagingSenderId: "382949712614",
-  appId: "1:382949712614:web:763baa0327a7af15835127",
-  measurementId: "G-2T19WLCGZW"
-};
-
-const db = getFirestore(initializeApp(firebaseConfig));
-const reviewsRef = collection(db, "reviews");
-
-document.getElementById("reviewForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  await addDoc(reviewsRef, {
-    name: document.getElementById("reviewName").value.trim(),
-    rating: Number(document.getElementById("reviewRating").value),
-    message: document.getElementById("reviewMessage").value.trim(),
-    createdAt: serverTimestamp()
-  });
-  e.target.reset();
-  alert("Thank you! Review posted.");
-});
-
-onSnapshot(query(reviewsRef, orderBy("createdAt", "desc")), (snapshot) => {
-  const list = document.getElementById("reviewList");
-  list.innerHTML = snapshot.empty ? "No reviews yet." : "";
-  snapshot.forEach((doc) => {
-    const r = doc.data();
-    const div = document.createElement("div");
-    div.innerHTML = `<strong></strong> ${"★".repeat(r.rating)}<p></p><hr>`;
-    div.querySelector("strong").textContent = r.name;
-    div.querySelector("p").textContent = r.message;
-    list.appendChild(div);
-  });
-});
-</script>
 </body>
 </html>
