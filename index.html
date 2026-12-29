@@ -515,10 +515,15 @@
               </div>
             </div>
           </div>
-
-          <!-- Reviews Cards Grid -->
-          <div id="homeReviewsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
+<div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 grid md:grid-cols-[220px_1fr] gap-8 items-center">
+  <div class="text-center md:border-r md:border-slate-200 md:pr-8">
+    <div id="reviewsAverageBig" class="text-6xl font-black text-navy">5.0</div>
+    <div class="text-gold-amber text-2xl tracking-tight mt-1">★★★★★</div>
+    <div id="reviewsTotalText" class="text-sm text-slate-500 mt-2">6 Reviews</div>
+    <button onclick="document.getElementById('homeLeaveReviewForm').scrollIntoView({behavior:'smooth',block:'center'})" class="mt-4 bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-2.5 rounded-full text-sm shadow">✍️ Write Review</button>
+</div>
+<div id="reviewsBreakdown" class="space-y-2"></div>
+</div>
           <!-- Leave a Review Form -->
           <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-100">
@@ -1463,7 +1468,44 @@
             Book Now
           </button>
         </div>
-
+<div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 grid md:grid-cols-[220px_1fr] gap-8 items-center">
+  <div class="text-center md:border-r md:border-slate-200 md:pr-8">
+    <div id="reviewsPageAverageBig" class="text-6xl font-black text-navy">5.0</div>
+    <div class="text-gold-amber text-2xl tracking-tight mt-1">★★★★★</div>
+    <div id="reviewsPageTotalText" class="text-sm text-slate-500 mt-2">6 Reviews</div>
+    <button onclick="document.querySelectorAll('form').forEach(f=>{if(f.textContent.includes('Leave a Review')||f.id.toLowerCase().includes('review'))f.scrollIntoView({behavior:'smooth',block:'center'})})" class="mt-4 bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-2.5 rounded-full text-sm shadow">✍️ Write Review</button>
+  </div>
+  <div id="reviewsPageBreakdown" class="space-y-2"></div>
+</div>
+<script>
+function updateReviewsBreakdown() {
+  const cards = document.querySelectorAll('#reviewsGrid > *');
+  if (!cards.length) return;
+  const counts = {5:0,4:0,3:0,2:0,1:0};
+  let total = 0, sum = 0;
+  cards.forEach(card => {
+    const m = card.textContent.match(/([1-5])\s*\/\s*5/);
+    if (!m) return;
+    const r = Number(m[1]);
+    counts[r]++; total++; sum += r;
+  });
+  if (!total) return;
+  document.getElementById('reviewsPageAverageBig').textContent = (sum/total).toFixed(1);
+  document.getElementById('reviewsPageTotalText').textContent = total + ' Reviews';
+  document.getElementById('reviewsPageBreakdown').innerHTML = [5,4,3,2,1].map(star => {
+    const pct = Math.round(counts[star] / total * 100);
+    return `<div class="flex items-center gap-3 text-sm">
+      <span class="w-6 font-semibold text-slate-700">${star}★</span>
+      <div class="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+        <div class="h-full bg-amber-500 rounded-full" style="width:${pct}%"></div>
+      </div>
+      <span class="w-10 text-right text-slate-500">${pct}%</span>
+   </div>`;
+  }).join('');
+  document.getElementById('reviewsBreakdown').innerHTML=document.getElementById('reviewsPageBreakdown').innerHTML;document.getElementById('reviewsAverageBig').textContent=(sum/total).toFixed(1);document.getElementById('reviewsTotalText').textContent=total+' Reviews';
+}
+setInterval(updateReviewsBreakdown, 1000);
+</script>
         <div id="reviewsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
         <!-- Submit a Review -->
@@ -1804,16 +1846,10 @@
         <i class="fa-solid fa-check text-gold-hover"></i>
       </div>
       <h3 class="text-2xl sm:text-3xl font-black text-navy leading-tight">
-        Thank You! 🙏
+        Thank You👌 For Your Review!
       </h3>
       <p id="thankYouStatusLine" class="text-sm sm:text-base font-bold text-navy">
-        Your booking has been received.
-      </p>
-      <p class="text-sm text-slate-700 font-semibold leading-relaxed">
-        GET HANDYMAN will contact you shortly.
-      </p>
-      <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 leading-relaxed">
-        For urgent help, call or WhatsApp <a href="https://wa.me/27646000005" target="_blank" rel="noopener noreferrer" class="font-extrabold text-navy underline hover:text-gold-hover">+27 64 600 0005</a>
+        Your review helps other customers choose GET HANDYMAN with confidence.
       </p>
       <button id="thankYouOkayBtn" type="button" class="w-full bg-gold-amber hover:bg-gold-hover text-navy font-black text-base py-3.5 px-6 rounded-2xl shadow-lg transition">
         OKAY
@@ -1902,13 +1938,15 @@
     </div>
   </div>
 
+  <!-- ==================== FIREBASE COMPAT SDK ==================== -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <!-- ==================== SCRIPT ==================== -->
   <script>
     (function () {
       'use strict';
 
       const WHATSAPP_NUMBER = '27646000005';
-      const REVIEWS_STORAGE_KEY = 'gethandyman_reviews_v1';
 
       function buildWhatsAppUrl(messageText) {
         return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(String(messageText || '').trim())}`;
@@ -2212,7 +2250,7 @@
         { title: 'Interior & Full House Painting', category: 'Painting, Ceilings & Cleaning', suburb: 'Table View', image: 'https://i.postimg.cc/66hWnM5c/Full-house-painting-(3-bed).jpg', photos: PAINTING_FEATURED_PHOTOS },
         { title: 'Deep Clean & General Cleaning', category: 'Painting, Ceilings & Cleaning', suburb: 'Milnerton', image: 'https://i.postimg.cc/cCKptw74/Deep-Clean-and-General-Cleaning-Deep-clean-1-bed-flat.jpg', photos: Cleaning_FEATURED_PHOTOS },
         { title: 'Roof Leak & Waterproofing', category: 'Paving, Electrical, Roofing & General Work', suburb: 'Blouberg', image: 'https://images.unsplash.com/photo-1632759145351-1d592919f522?w=600', photos: ['https://images.unsplash.com/photo-1632759145351-1d592919f522?w=600', 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600'] },
-        { title: 'Driveway Paving, Electrical & General Work', category: 'Paving, Electrical, Roofing & General Work', suburb: 'Parklands', image: 'https://i.postimg.cc/rp2J7BD2/Driveway-paving.jpg', photos: ['https://i.postimg.cc/rp2J7BD2/Driveway-paving.jpg', ...ELECTRICITY_FEATURED_PHOTOS, ...GENERAL_WORK_FEATURED_PHOTOS] }
+        { title: 'Driveway Paving, Electrical & General Work', category: 'Paving, Electrical, Roofing & General Work', suburb: 'Parklands', image: 'https://i.postimg.cc/FRDNGNR4/IMG-20261228-WA8802.jpg', photos: ['https://i.postimg.cc/rp2J7BD2/Driveway-paving.jpg', ...ELECTRICITY_FEATURED_PHOTOS, ...GENERAL_WORK_FEATURED_PHOTOS] }
       ];
 
       // Areas We Serve
@@ -2377,30 +2415,39 @@
         }
       ];
 
-      function loadSavedReviews() {
-        try {
-          const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              return parsed;
-            }
-          }
-        } catch (_e) {
-          // Fallback to default reviews
-        }
-        return DEFAULT_REVIEWS.slice();
-      }
+      const firebaseConfig = {
+        apiKey: "AIzaSyCGRvZbejdiRpD3nwJvHzwmeD1ITdzqCnY",
+        authDomain: "get-handyman-d4c83.firebaseapp.com",
+        projectId: "get-handyman-d4c83",
+        storageBucket: "get-handyman-d4c83.firebasestorage.app",
+        messagingSenderId: "382949712614",
+        appId: "1:382949712614:web:763baa0327a7af15835127"
+      };
 
-      function saveReviewsToStorage(list) {
-        try {
-          localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(list));
-        } catch (_e) {
-          // Ignore storage quota errors
-        }
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
       }
+      const db = firebase.firestore();
+      const reviewsCollection = db.collection("reviews");
 
-      let REVIEWS = loadSavedReviews();
+      let REVIEWS = [...DEFAULT_REVIEWS];
+
+      function subscribeToReviews() {
+        reviewsCollection.orderBy("createdAt", "desc").onSnapshot((snapshot) => {
+          const firestoreReviews = snapshot.docs.map((doc) => {
+            const data = doc.data() || {};
+            return {
+              name: data.name || "",
+              suburb: data.suburb || "",
+              service: data.service || "Handyman",
+              rating: Number(data.rating) || 5,
+              text: data.message ?? data.text ?? ""
+            };
+          });
+          REVIEWS = [...firestoreReviews, ...DEFAULT_REVIEWS];
+          renderReviews();
+        });
+      }
 
       function escapeHtml(str) {
         return String(str || '')
@@ -2480,19 +2527,21 @@
         const cleanText = String(text || '').trim();
         if (!cleanName || !cleanSuburb || !cleanText) return false;
 
-        REVIEWS = [
-          {
+        reviewsCollection
+          .add({
             name: cleanName,
             suburb: cleanSuburb,
             service: cleanService,
             rating: cleanRating,
-            text: cleanText
-          },
-          ...REVIEWS
-        ];
-        saveReviewsToStorage(REVIEWS);
-        renderReviews();
-        openThankYouPopup('Your review has been received.');
+            message: cleanText,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          })
+          .then(() => {
+            openThankYouPopup('Your review helps other customers choose GET HANDYMAN.');
+          })
+          .catch((err) => {
+            console.error('Error saving review:', err);
+          });
         return true;
       }
 
@@ -3630,6 +3679,7 @@
 
         // Render Reviews & Star Pickers
         renderReviews();
+        subscribeToReviews();
         setStarPickerState('#homeStarPicker', 'data-star', 'homeStarRatingLabel', 'homeRevRatingValue', 5);
         setStarPickerState('#pageStarPicker', 'data-page-star', 'pageStarRatingLabel', 'reviewRatingValue', 5);
 
@@ -3774,30 +3824,38 @@
           if (e.target === e.currentTarget) closeThankYouPopup();
         });
 
-        document.getElementById('bookingModalForm')?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const svc = document.getElementById('bookingServiceSelect')?.value || 'General Maintenance';
-          const name = document.getElementById('bookingNameInput')?.value.trim() || '';
-          const phone = document.getElementById('bookingPhoneInput')?.value.trim() || '';
-          const suburb = document.getElementById('bookingSuburbInput')?.value.trim() || '';
-          const date = document.getElementById('bookingDateInput')?.value || '';
-          const notes = document.getElementById('bookingNotesInput')?.value.trim() || '';
+       
+          document.getElementById('bookingModalForm')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const svc = document.getElementById('bookingServiceSelect')?.value || 'General Maintenance';
+  const name = document.getElementById('bookingNameInput')?.value.trim() || '';
+  const phone = document.getElementById('bookingPhoneInput')?.value.trim() || '';
+  const suburb = document.getElementById('bookingSuburbInput')?.value.trim() || '';
+  const date = document.getElementById('bookingDateInput')?.value || '';
+  const notes = document.getElementById('bookingNotesInput')?.value.trim() || '';
+  if (!name || !phone || !suburb || !date) return;
 
-          const summaryText = `Hello GET HANDYMAN, I would like to book:\n• Service: ${svc}\n• Name: ${name}\n• Phone: ${phone}\n• Suburb: ${suburb}\n• Preferred Date: ${date}${notes ? `\n• Notes: ${notes}` : ''}`;
-          const waHref = buildWhatsAppUrl(summaryText);
+  const summaryText = `Hello GET HANDYMAN, I would like to book:\n• Service: ${svc}\n• Name: ${name}\n• Phone: ${phone}\n• Suburb: ${suburb}\n• Preferred Date: ${date}${notes ? `\n• Notes: ${notes}` : ''}`;
 
-          const confBox = document.getElementById('bookingConfirmationBox');
-          if (confBox) {
-            confBox.innerHTML = `
-              <div>Booking recorded for <strong>${escapeHtml(name)}</strong> (${escapeHtml(svc)}) in <strong>${escapeHtml(suburb)}</strong> on <strong>${escapeHtml(date)}</strong>.</div>
-              <div><a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="underline font-extrabold text-emerald-900">Optional: Send details on WhatsApp (+27 64 600 0005) →</a></div>
-            `;
-            confBox.classList.remove('hidden');
-          }
+  db.collection("bookings").add({
+    service: svc, name, phone, suburb, date, notes,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).catch(err => console.error('Booking save failed:', err));
 
-          openThankYouPopup('Your booking has been received.');
-        });
+  window.open(buildWhatsAppUrl(summaryText), '_blank');
 
+    const bookingModal = document.getElementById('bookingModal');
+  if (bookingModal) {
+    bookingModal.classList.remove('show', 'active', 'open');
+    bookingModal.style.display = 'none';
+  }
+  document.body.classList.remove('modal-open');
+  document.body.style.overflow = '';
+
+    const title = document.getElementById('thankYouTitle');
+      if (title) title.textContent = `🎉 Thank You, ${name}!`;
+  openThankYouPopup('Thank you for booking with Get Handyman via WhatsApp. We will reply shortly to confirm your appointment.');
+  });
         // Home Leave a Review Form
         document.getElementById('homeLeaveReviewForm')?.addEventListener('submit', (e) => {
           e.preventDefault();
@@ -3879,5 +3937,49 @@
       });
     })();
   </script>
+  
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCGRvZbejdiRpD3nwJvHzwmeD1ITdzqCnY",
+  authDomain: "get-handyman-d4c83.firebaseapp.com",
+  projectId: "get-handyman-d4c83",
+  storageBucket: "get-handyman-d4c83.firebasestorage.app",
+  messagingSenderId: "382949712614",
+  appId: "1:382949712614:web:763baa0327a7af15835127",
+  measurementId: "G-2T19WLCGZW"
+};
+
+const db = getFirestore(initializeApp(firebaseConfig));
+const reviewsRef = collection(db, "reviews");
+
+document.getElementById("reviewForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  await addDoc(reviewsRef, {
+    name: document.getElementById("reviewName").value.trim(),
+    rating: Number(document.getElementById("reviewRating").value),
+    message: document.getElementById("reviewMessage").value.trim(),
+    createdAt: serverTimestamp()
+  });
+  e.target.reset();
+  alert("Thank you! Review posted.");
+});
+
+onSnapshot(query(reviewsRef, orderBy("createdAt", "desc")), (snapshot) => {
+  const list = document.getElementById("reviewList");
+  list.innerHTML = snapshot.empty ? "No reviews yet." : "";
+  snapshot.forEach((doc) => {
+    const r = doc.data();
+    const div = document.createElement("div");
+    div.innerHTML = `<strong></strong> ${"★".repeat(r.rating)}<p></p><hr>`;
+    div.querySelector("strong").textContent = r.name;
+    div.querySelector("p").textContent = r.message;
+    list.appendChild(div);
+  });
+});
+</script>
 </body>
 </html>
