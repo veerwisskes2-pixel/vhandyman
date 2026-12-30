@@ -4197,5 +4197,16 @@
       });
     })();
   </script>
+  <div id="welcomePopup" style="position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
+  <div style="position:relative;width:min(92vw,360px);">
+    <button onclick="closeWelcome()" style="position:absolute;top:-12px;right:-12px;width:36px;height:36px;border:none;border-radius:50%;background:#fff;color:#000;font-size:22px;font-weight:bold;cursor:pointer;z-index:2;">×</button>
+    <img src="https://i.postimg.cc/rp6b24t7/IMG-20261230-WA0063.webp" alt="Welcome to Get Handyman" style="width:100%;display:block;border-radius:18px;">
+    <a href="https://wa.me/27646000005?text=Hi%20Get%20Handyman%2C%20I%20want%20to%20send%20a%20photo%20of%20my%20problem" target="_blank" style="position:absolute;left:10%;right:10%;bottom:6%;background:#25D366;color:#fff;text-align:center;text-decoration:none;font-weight:bold;font-size:18px;padding:14px;border-radius:999px;">Send Us a Photo now</a>
+  </div>
+</div>
+<script>
+function closeWelcome(){document.getElementById('welcomePopup').style.display='none';}
+setTimeout(closeWelcome,8000);
+</script>
 </body>
 </html>
