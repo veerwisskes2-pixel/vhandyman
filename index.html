@@ -1959,23 +1959,38 @@
     </div>
   </div>
 
-  <!-- ==================== CONTACT THANK YOU POPUP MODAL ==================== -->
-  <div id="contactThankYouModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-gold-amber text-center space-y-4">
-      <div class="w-16 h-16 mx-auto rounded-full bg-gold-soft border-2 border-gold-amber text-navy flex items-center justify-center text-2xl font-black shadow-xs">
-        <i class="fa-solid fa-check text-gold-hover"></i>
-      </div>
-      <h3 class="text-2xl sm:text-3xl font-black text-navy leading-tight">
-        Message Received! 😊
-      </h3>
-      <p class="text-sm sm:text-base font-bold text-navy">
-        Thank you for contacting GET HANDYMAN.<br>We will get back to you as soon as possible.
-      </p>
-      <button id="contactThankYouOkayBtn" type="button" class="w-full bg-gold-amber hover:bg-gold-hover text-navy font-black text-base py-3.5 px-6 rounded-2xl shadow-lg transition">
-        OKAY
-      </button>
-    </div>
+  <!-- CONTACT THANK YOU POPUP MODAL -->
+<div id="contactThankYouModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+  <div style="position:relative;max-width:360px;width:100%">
+    <img src="https://i.postimg.cc/DwXJBx4N/IMG-20261231-WA0042.jpg" style="width:100%;border-radius:20px;display:block">
+    <button id="contactThankYouOkayBtn" type="button" style="position:absolute;bottom:45px;left:50%;transform:translateX(-50%);background:#0a2a5a;color:#fff;border:2px solid #fff;padding:12px 55px;border-radius:40px;font-size:17px;font-weight:bold">Okay</button>
   </div>
+</div>
+
+<script>
+var contactDetails='';
+document.addEventListener('submit',function(e){
+  function find(words){
+    var found='';
+    e.target.querySelectorAll('input,textarea,select').forEach(function(f){
+      var label=((f.placeholder||'')+' '+(f.name||'')+' '+(f.id||'')).toLowerCase();
+      words.forEach(function(w){ if(label.includes(w) && f.value) found=f.value; });
+    });
+    return found;
+  }
+  contactDetails=
+    'Hello GET HANDYMAN,\n'+
+    'my full name is '+find(['name'])+'\n'+
+    'phone/WhatsApp is '+find(['phone','whatsapp','number','cell'])+'\n'+
+    'Suburb is '+find(['suburb','area','location'])+'\n'+
+    'services needed '+find(['service'])+'\n'+
+    'message '+find(['message','details','describe']);
+},true);
+document.getElementById('contactThankYouOkayBtn').addEventListener('click',function(){
+  var msg=contactDetails||'Hello GET HANDYMAN, I filled the contact form.';
+  window.open('https://wa.me/27646000005?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
 
   <!-- ==================== LIGHTBOX MODAL ==================== -->
   <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4">
@@ -4178,35 +4193,38 @@
       }
     })();
   </script>
-    <script>
-    (function () {
-            var rModal = document.getElementById('thankYouModal');
-      if (!rModal) return;
-      rModal.style.background = 'transparent';
-      rModal.style.pointerEvents = 'none';
-      rModal.innerHTML =
-        '<div class="min-h-full w-full flex items-center justify-center p-4">' +
-          '<div class="relative w-full max-w-[210px] md:max-w-[240px]">' +
-            '<img src="https://i.postimg.cc/VvdqFkkZ/WA-1798578916486.webp" alt="Thank you for your review" class="w-full h-auto rounded-2xl block" />' +
-                   '<button id="reviewImageOkayBtn" type="button" style="pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:14%;width:110px;height:38px;border-radius:9999px;background:transparent;color:#fff;border:2px solid #fff;font-weight:700">Okay</button>' +
-          '</div>' 
-        '</div>';
-      document.getElementById('reviewImageOkayBtn').addEventListener('click', function () {
-        rModal.classList.add('hidden');
-        rModal.classList.remove('flex');
-      });
-    })();
-  </script>
-  <div id="welcomePopup" style="position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
-  <div style="position:relative;width:min(92vw,360px);">
-    <button onclick="closeWelcome()" style="position:absolute;top:-12px;right:-12px;width:36px;height:36px;border:none;border-radius:50%;background:#fff;color:#000;font-size:22px;font-weight:bold;cursor:pointer;z-index:2;">×</button>
-    <img src="https://i.postimg.cc/rp6b24t7/IMG-20261230-WA0063.webp" alt="Welcome to Get Handyman" style="width:100%;display:block;border-radius:18px;">
-    <a href="https://wa.me/27646000005?text=Hi%20Get%20Handyman%2C%20I%20want%20to%20send%20a%20photo%20of%20my%20problem" target="_blank" style="position:absolute;left:10%;right:10%;bottom:6%;background:#25D366;color:#fff;text-align:center;text-decoration:none;font-weight:bold;font-size:18px;padding:14px;border-radius:999px;">Send Us a Photo now</a>
+   <div id="welcomePopup" style="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;display:flex;align-items:center;justify-content:center;padding:15px">
+  <div style="position:relative;max-width:360px;width:100%">
+    <img src="https://i.postimg.cc/rp6b24t7/IMG-20261230-WA0063.webp" style="width:100%;border-radius:20px;display:block">
+    <button id="closeWelcome" style="position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;font-weight:bold">✕</button>
+    <button id="sendPhotoBtn" style="position:absolute;bottom:45px;left:50%;transform:translateX(-50%);background:#0a2a5a;color:#fff;border:2px solid #fff;padding:12px 35px;border-radius:40px;font-size:17px;font-weight:bold;white-space:nowrap">Send Us a Photo now</button>
   </div>
 </div>
+
+<div id="thankPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;align-items:center;justify-content:center;padding:15px">
+  <div style="position:relative;max-width:360px;width:100%">
+    <img src="https://i.postimg.cc/0NRtBJ6N/IMG-20261231-WA0035.webp" style="width:100%;border-radius:20px;display:block">
+    <button id="okayBtn" style="position:absolute;bottom:45px;left:50%;transform:translateX(-50%);background:#0a2a5a;color:#fff;border:2px solid #fff;padding:12px 55px;border-radius:40px;font-size:17px;font-weight:bold">Okay</button>
+  </div>
+</div>
+
 <script>
-function closeWelcome(){document.getElementById('welcomePopup').style.display='none';}
-setTimeout(closeWelcome,8000);
+var welcomeTimer=setTimeout(function(){
+  document.getElementById('welcomePopup').style.display='none';
+},10000);
+document.getElementById('closeWelcome').onclick=function(){
+  clearTimeout(welcomeTimer);
+  document.getElementById('welcomePopup').style.display='none';
+};
+document.getElementById('sendPhotoBtn').onclick=function(){
+  clearTimeout(welcomeTimer);
+  document.getElementById('welcomePopup').style.display='none';
+  document.getElementById('thankPopup').style.display='flex';
+};
+document.getElementById('okayBtn').onclick=function(){
+  window.open('https://wa.me/27646000005?text=Hello%20Get%20Handyman%2C%20I%20want%20to%20send%20a%20photo%20of%20my%20problem','_blank');
+  document.getElementById('thankPopup').style.display='none';
+};
 </script>
 </body>
 </html>
