@@ -2046,6 +2046,38 @@ document.getElementById('contactThankYouOkayBtn').addEventListener('click',funct
     </div>
   </div>
 
+  <!-- SERVICE ADS POPUP -->
+  <div id="serviceAd" style="display:none;position:fixed;left:12px;bottom:12px;z-index:45;max-width:270px;background:#07182E;color:#fff;border:2px solid #D4AF37;border-radius:16px;padding:12px 34px 12px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35)">
+    <button id="serviceAdClose" type="button" style="position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:16px;font-weight:bold">✕</button>
+    <a id="serviceAdLink" href="https://wa.me/27646000005" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:none">
+      <div id="serviceAdTitle" style="font-weight:900;font-size:14px;color:#D4AF37"></div>
+      <div id="serviceAdText" style="font-size:12px;margin-top:3px;line-height:1.4"></div>
+      <div style="font-size:11px;font-weight:bold;margin-top:6px">📲 Tap for a FREE WhatsApp quote</div>
+    </a>
+  </div>
+  <script>
+    (function(){
+      var ads=[
+        {t:'🎉 JANUARY SPECIAL',x:'10% OFF Painting! Interior & exterior.',q:'Hi GET HANDYMAN, I want the 10% OFF Painting January Special'},
+        {t:'🚿 BATHROOM RENOVATION',x:'Tiling, plumbing, waterproofing & screeding.',q:'Hi GET HANDYMAN, I need a bathroom renovation quote'},
+        {t:'🌿 ARTIFICIAL GRASS',x:'Green all year. No watering, no mowing.',q:'Hi GET HANDYMAN, I need an artificial grass quote'},
+        {t:'🔧 PLUMBING & REPAIRS',x:'Leaks, toilets, geysers & general repairs.',q:'Hi GET HANDYMAN, I need plumbing help'}
+      ];
+      var i=0, stopped=false, box=document.getElementById('serviceAd');
+      function showAd(){
+        if(stopped) return;
+        var ad=ads[i%ads.length]; i++;
+        document.getElementById('serviceAdTitle').textContent=ad.t;
+        document.getElementById('serviceAdText').textContent=ad.x;
+        document.getElementById('serviceAdLink').href='https://wa.me/27646000005?text='+encodeURIComponent(ad.q);
+        box.style.display='block';
+        setTimeout(function(){ box.style.display='none'; setTimeout(showAd,12000); },8000);
+      }
+      document.getElementById('serviceAdClose').onclick=function(){ stopped=true; box.style.display='none'; };
+      setTimeout(showAd,20000);
+    })();
+  </script>
+
   <!-- ==================== FLOATING LIVE CHAT WIDGET ==================== -->
   <div class="fixed bottom-5 right-5 z-40">
     <button id="liveChatToggleBtn" type="button" class="hidden bg-navy hover:bg-navy-light text-white border-2 border-gold-amber font-extrabold px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm transition">
