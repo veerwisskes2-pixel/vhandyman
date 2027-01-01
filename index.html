@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GET HANDYMAN | Handyman, Plumbing, Painting, Roofing &amp; Maintenance in Parklands, Cape Town</title>
-  <meta name="description" content="Handyman in Parklands, Table View &amp; Cape Town. Call/WhatsApp +27 64 600 0005 for plumbing, painting, roofing, tiling, paving, electrical &amp; deep cleaning." />
-  <meta name="keywords" content="GET HANDYMAN, handyman Parklands, handyman Cape Town, plumber Parklands, plumber Cape Town, painting Cape Town, roofing and waterproofing Cape Town, tiling Cape Town, paving Cape Town, artificial grass Cape Town, laminate flooring Cape Town, electrician Cape Town, deep cleaning Cape Town, general cleaning Cape Town, property maintenance Table View, Blouberg, Sunningdale, West Beach, Melkbosstrand, Milnerton, Century City" />
+<title>Handyman Cape Town | Plumber Parklands, Electrician, Tiling & Paving | GET HANDYMAN</title>
+<meta name="description" content="Handyman near me in Parklands, Table View & Cape Town. GET HANDYMAN for plumber Parklands, electrician Cape Town, painter Parklands, waterproofing, tiling, paving & ceiling. Call/WhatsApp +27 64 600 0005." />
+<meta name="keywords" content="handyman Cape Town, handyman near me, plumber Parklands, electrician Cape Town, painter Parklands, waterproofing Cape Town, tiling Cape Town, paving Cape Town, ceiling Cape Town, handyman Parklands, handyman Table View, property maintenance Cape Town, Blouberg, Sunningdale, West Beach, Milnerton, Century City" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="GET HANDYMAN" />
   <meta name="theme-color" content="#07182E" />
@@ -1928,8 +1928,12 @@
         <div class="grid sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Cape Town Suburb</label>
-            <input id="bookingSuburbInput" type="text" required placeholder="Parklands, Table View, Blouberg..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-gold-amber focus:outline-none" />
-          </div>
+           
+          <select id="bookingSuburbInput" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-gold-amber focus:outline-none">
+  <option value="" disabled selected>Please select your suburb...</option>
+  <option>Parklands</option><option>Table View</option><option>Blouberg</option><option>Bloubergstrand</option><option>Big Bay</option><option>Flamingo Vlei</option><option>Sunningdale</option><option>West Beach</option><option>Melkbosstrand</option><option>Milnerton</option><option>Century City</option><option>Dunoon</option><option>Killarney Gardens</option><option>Montague Gardens</option><option>Bothasig</option><option>Edgemead</option><option>Plattekloof</option><option>Panorama</option><option>Goodwood</option><option>Parow</option><option>Bellville</option><option>Durbanville</option><option>Brackenfell</option><option>Sea Point</option><option>Green Point</option><option>Cape Town CBD</option><option>Other Cape Town Area</option>
+</select>
+</div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Date</label>
             <input id="bookingDateInput" type="date" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-gold-amber focus:outline-none" />
@@ -2087,10 +2091,10 @@ document.getElementById('contactThankYouOkayBtn').addEventListener('click',funct
     </button>
 
     <div id="liveChatBubble"class="hidden mb-[38vh] w-64 bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 text-xs text-slate-700 leading-relaxed">
-      <p>👋 Hi, how are you? Do you need any help? I'm live and can answer all your questions.</p>
+      <p>👋 Hi, welcome to GET HANDYMAN in Parklands. Need a plumber, electrician, tiler or painter? Get a free quote today.</p>
       <div class="flex gap-2 mt-2">
-        <button id="liveChatYesBtn" type="button" class="flex-1 bg-navy text-white font-bold py-1.5 rounded-lg">Yes</button>
-        <button id="liveChatNoBtn" type="button" class="flex-1 bg-slate-100 text-navy font-bold py-1.5 rounded-lg">No</button>
+        <button id="liveChatYesBtn" type="button" class="flex-1 bg-navy text-white font-bold py-1.5 rounded-lg">Get Free Quote</button>
+        <button id="liveChatNoBtn" type="button" class="flex-1 bg-slate-100 text-navy font-bold py-1.5 rounded-lg">View Services</button>
       </div>
     </div>
     <div id="liveChatPanel" class="hidden mt-3 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
@@ -2290,7 +2294,7 @@ document.getElementById('contactThankYouOkayBtn').addEventListener('click',funct
         { id: 'paving', name: 'Paving', category: 'Exterior, Cleaning & Roofing', icon: 'fa-cubes', rate: 'Labour-only starting rates from R65 / m² • Free 30-min quote', summary: 'New paving installations, driveways, patios, brick and cobble paving, repairs, cleaning & sealing, and kerbing.', catalogTarget: 'paving-services-section', catalogLabel: '8 Paving Jobs' },
         { id: 'deep-clean', name: 'Deep Clean and General Cleaning', category: 'Exterior, Cleaning & Roofing', icon: 'fa-broom', rate: 'Labour-only starting rates from R500 • Free 30-min quote', summary: 'Flat & house deep cleans, move-in/move-out and after-builder cleans, daily general cleaning, carpets, couches, mattresses, windows, ovens & offices.', catalogTarget: 'Cleaning-services-section', catalogLabel: '13 Cleaning Jobs' },
         { id: 'roofing-waterproofing', name: 'Roofing and waterproofing', category: 'Exterior, Cleaning & Roofing', icon: 'fa-house-chimney', rate: 'Labour-only starting rates from R160 • Free 30-min quote', summary: 'Roof leak repairs, roof & flat roof waterproofing, gutter cleaning & repairs, roof tile replacements, chimney waterproofing, and damp repairs.', catalogTarget: 'roofing-services-section', catalogLabel: '8 Roofing Jobs' },
-        { id: 'laminate-flooring', name: 'Laminate Flooring Installation', category: 'Interior & Floors', icon: 'fa-grip-lines', rate: 'Labour-only starting rates from R450 • Free 30-min quote', summary: 'Neat laminate plank installation, underlay fitting, and clean edge finishing for residential and commercial spaces.' },
+        { id: 'laminate-flooring', name: 'Laminate Flooring', category: 'Interior & Floors', icon: 'fa-grip-lines', rate: 'Labour-only starting rates from R450 • Free 30-min quote', summary: 'Neat laminate plank installation, underlay fitting, and clean edge finishing for residential and commercial spaces.' },
         { id: 'artificial-grass', name: 'Artificial Grass', category: 'Exterior, Cleaning & Roofing', icon: 'fa-seedling', rate: 'Starting rates from R150 / m² • Free 30-min quote', summary: '25mm–40mm supply & install, concrete/paving or soil/grass installation, balcony & patio, kids & pets areas, and repairs or re-joining.', catalogTarget: 'artificial-grass-services-section', catalogLabel: '9 Artificial Grass Jobs' }
       ];
 
@@ -2488,9 +2492,14 @@ document.getElementById('contactThankYouOkayBtn').addEventListener('click',funct
         { title: 'Interior & Full House Painting', category: 'Painting, Ceilings & Cleaning', suburb: 'Table View', image: 'https://i.postimg.cc/66hWnM5c/Full-house-painting-(3-bed).jpg', photos: PAINTING_FEATURED_PHOTOS },
         { title: 'Deep Clean & General Cleaning', category: 'Painting, Ceilings & Cleaning', suburb: 'Milnerton', image: 'https://i.postimg.cc/cCKptw74/Deep-Clean-and-General-Cleaning-Deep-clean-1-bed-flat.jpg', photos: Cleaning_FEATURED_PHOTOS },
         { title: 'Roof Leak & Waterproofing', category: 'Paving, Electrical, Roofing & General Work', suburb: 'Blouberg', image: 'https://images.unsplash.com/photo-1632759145351-1d592919f522?w=600', photos: ['https://images.unsplash.com/photo-1632759145351-1d592919f522?w=600', 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600'] },
-        { title: 'Driveway Paving, Electrical & General Work', category: 'Paving, Electrical, Roofing & General Work', suburb: 'Parklands', image: 'https://i.postimg.cc/FRDNGNR4/IMG-20261228-WA8802.jpg', photos: ['https://i.postimg.cc/rp2J7BD2/Driveway-paving.jpg', ...ELECTRICITY_FEATURED_PHOTOS, ...GENERAL_WORK_FEATURED_PHOTOS] }
+        { title: 'Driveway Paving, Electrical & General Work', category: 'Paving, Electrical, Roofing & General Work', suburb: 'Parklands', image: 'https://i.postimg.cc/FRDNGNR4/IMG-20261228-WA8802.jpg', photos: ['https://i.postimg.cc/PxbgWT9g/After-builder-clean.jpg', ...ELECTRICITY_FEATURED_PHOTOS, ...GENERAL_WORK_FEATURED_PHOTOS] }
       ];
-
+      var seen={};GALLERY_ITEMS.forEach(function(g){seen[g.image]=1;});document.querySelectorAll('script').forEach(function(s){var re=/(?:name|title)\s*:\s*'([^']+)'[^}]*?(?:link|image)\s*:\s*'(https?:\/\/[^']+\.(?:jpg|jpeg|png|webp)[^']*)'/gi;var m;while((m=re.exec(s.textContent))){if(seen[m[2]])continue;seen[m[2]]=1;GALLERY_ITEMS.push({title:m[1],category:'Completed',suburb:'Cape Town',image:m[2]});}});
+     'https://i.postimg.cc/FH6RbZds/IMG-20261224-WA8991.jpg https://i.postimg.cc/dt4D3vJk/IMG-20261224-WA9339.jpg https://i.postimg.cc/zDwymKMb/IMG-20261224-WA8061.jpg https://i.postimg.cc/YSJv73tw/IMG-20261224-WA8040.jpg https://i.postimg.cc/T33LJ1th/IMG-20261224-WA7906.jpg https://i.postimg.cc/FsQ0395X/IMG-20261224-WA7890.jpg https://i.postimg.cc/632CLq5j/IMG-20261224-WA7826.jpg https://i.postimg.cc/KvXDfPTB/IMG-20261224-WA7644.jpg https://i.postimg.cc/Y9nQQgHn/IMG-20261224-WA6257.jpg https://i.postimg.cc/LsVt6wQt/IMG-20261224-WA5890.jpg https://i.postimg.cc/qBDGKfJm/IMG-20261224-WA5596.jpg https://i.postimg.cc/dtMLpn4Q/IMG-20261224-WA5482.jpg https://i.postimg.cc/yYWvp1pD/IMG-20261224-WA5471.jpg https://i.postimg.cc/T1NQ2F1f/IMG-20261224-WA5330.jpg https://i.postimg.cc/X70YQqYY/IMG-20261224-WA4591.jpg https://i.postimg.cc/RFkZrV1d/IMG-20261224-WA4405.jpg https://i.postimg.cc/jdzLbNFG/IMG-20261224-WA4329.jpg https://i.postimg.cc/cJ1KTHTM/IMG-20261224-WA4083.jpg https://i.postimg.cc/L6fZ8GnQ/IMG-20261224-WA3589.jpg https://i.postimg.cc/Z0kZQ7mR/IMG-20261224-WA3522.jpg https://i.postimg.cc/nLnVZPDj/IMG-20261224-WA3104.jpg https://i.postimg.cc/jq1jNcGk/IMG-20261224-WA3082.jpg https://i.postimg.cc/5yXNTQFR/IMG-20261224-WA2347.jpg https://i.postimg.cc/xTWcr55q/IMG-20261224-WA1967.jpg https://i.postimg.cc/7hRbZny1/IMG-20261224-WA1952.jpg https://i.postimg.cc/zfwLFhnK/IMG-20261224-WA1602.jpg https://i.postimg.cc/HW6yNbFY/IMG-20261224-WA1303.jpg https://i.postimg.cc/LXT12PXV/IMG-20261224-WA1219.jpg https://i.postimg.cc/bv1nVWfB/IMG-20261224-WA0957.jpg https://i.postimg.cc/nr3BYmfk/IMG-20261224-WA0842.jpg https://i.postimg.cc/Twqr1Sk0/IMG-20261224-WA0742.jpg'.split(' ').forEach(function(src){if(seen[src])return;seen[src]=1;GALLERY_ITEMS.push({title:'Paving Project',category:'Paving, Electrical, Roofing & General Work',suburb:'Cape Town',image:src});});
+     'https://i.postimg.cc/qqxLH2GJ/IMG-20261224-WA9893.jpg https://i.postimg.cc/9Xd19jj2/IMG-20261224-WA9708.jpg https://i.postimg.cc/3NFBQ2Zd/IMG-20261224-WA4021.jpg https://i.postimg.cc/RhLRxwTV/IMG-20261224-WA9013.jpg https://i.postimg.cc/FFyGSQQt/IMG-20261224-WA8939.jpg https://i.postimg.cc/zvFjYTkW/IMG-20261224-WA8743.jpg https://i.postimg.cc/sx4cC5Jp/IMG-20261224-WA8462.jpg https://i.postimg.cc/SQ6V9ppK/IMG-20261224-WA8248.jpg https://i.postimg.cc/j2bX1My5/IMG-20261224-WA7937.jpg https://i.postimg.cc/br9Tf1RY/IMG-20261224-WA7779.jpg https://i.postimg.cc/SQ6V9pph/IMG-20261224-WA6336.jpg https://i.postimg.cc/y6mnRzC2/IMG-20261224-WA6939.jpg https://i.postimg.cc/Dfr5GKK8/IMG-20261224-WA5942.jpg https://i.postimg.cc/RC7Gtzzv/IMG-20261224-WA5720.jpg https://i.postimg.cc/0j0f17CS/IMG-20261224-WA5655.jpg https://i.postimg.cc/nrGkfq1X/IMG-20261224-WA4128.jpg https://i.postimg.cc/2y7wNnxy/IMG-20261224-WA4071.jpg https://i.postimg.cc/T1J9vnc9/IMG-20261224-WA3276.jpg https://i.postimg.cc/Vv8RhKXN/IMG-20261224-WA3102.jpg https://i.postimg.cc/mkywW7Sy/IMG-20261224-WA2630.jpg https://i.postimg.cc/Vsq4tcP3/IMG-20261224-WA2548.jpg https://i.postimg.cc/kGvcPWyb/IMG-20261224-WA2536.jpg https://i.postimg.cc/Wzwnc072/IMG-20261224-WA2316.jpg https://i.postimg.cc/nV4Tmttz/IMG-20261224-WA1585.jpg https://i.postimg.cc/Hn921bt7/IMG-20261224-WA1291.jpg https://i.postimg.cc/tJN5GFzH/IMG-20261224-WA0686.jpg https://i.postimg.cc/gcV4hPb5/IMG-20261224-WA0518.jpg https://i.postimg.cc/v8rXnddb/IMG-20261224-WA0210.jpg https://i.postimg.cc/rskJHf5s/IMG-20261224-WA0140.jpg'.split(' ').forEach(function(src){if(seen[src])return;seen[src]=1;GALLERY_ITEMS.push({title:'Tiling Project',category:'Plumbing & Tiling',suburb:'Cape Town',image:src});});
+     'https://i.postimg.cc/zDF4TQm5/IMG-20261224-WA9789.jpg https://i.postimg.cc/wT08YGFn/IMG-20261224-WA8815.jpg https://i.postimg.cc/6qKJBsD0/IMG-20261224-WA7478.jpg https://i.postimg.cc/YCDHYsmT/IMG-20261224-WA7228.jpg https://i.postimg.cc/xdq9Z22s/IMG-20261224-WA6676.jpg https://i.postimg.cc/mr6gZrwJ/IMG-20261224-WA6601.jpg https://i.postimg.cc/wBW7t264/IMG-20261224-WA5743.jpg https://i.postimg.cc/Y2vmW5Lp/IMG-20261224-WA5079.jpg https://i.postimg.cc/Y0Tr6DVh/IMG-20261224-WA4827.jpg https://i.postimg.cc/jjhSpXWm/IMG-20261224-WA4768.jpg https://i.postimg.cc/qqqqX37M/IMG-20261224-WA3015.jpg https://i.postimg.cc/rp2dXsfm/IMG-20261224-WA1895.jpg https://i.postimg.cc/rFzR5vd8/IMG-20261224-WA1512.jpg https://i.postimg.cc/j5XnhTQX/IMG-20261224-WA1018.jpg https://i.postimg.cc/Y2RQ66b3/IMG-20261224-WA0965.jpg https://i.postimg.cc/YCZ64tbF/IMG-20261224-WA0590.jpg https://i.postimg.cc/JhHQKsGr/IMG-20261224-WA0059.jpg'.split(' ').forEach(function(src){if(seen[src])return;seen[src]=1;GALLERY_ITEMS.push({title:'Roofing Project',category:'Paving, Electrical, Roofing & General Work',suburb:'Cape Town',image:src});});
+     'https://i.postimg.cc/nrN4RCKK/PLUMBING7.jpg https://i.postimg.cc/L8sgkWjn/Plumbing-Fix-Burst-Pipe.jpg https://i.postimg.cc/qqM6mD9f/Plumbing-Install-Water-Tank.jpg https://i.postimg.cc/yNpN8YTS/IMG-20261226-WA1895.jpg https://i.postimg.cc/7ZDhBR6j/IMG-20261226-WA0093.jpg https://i.postimg.cc/xTLq3Q9B/IMG-20261226-WA7889.jpg https://i.postimg.cc/qRgdbsyQ/IMG-20261226-WA3054.jpg https://i.postimg.cc/QdksHxjW/IMG-20261226-WA8330.jpg https://i.postimg.cc/265zpRRv/IMG-20261226-WA5815.jpg https://i.postimg.cc/xdvkjSZn/IMG-20261226-WA0159.jpg https://i.postimg.cc/X7qyfmrf/IMG-20261226-WA3803.jpg https://i.postimg.cc/prG5NY6X/IMG-20261226-WA0454.jpg https://i.postimg.cc/vByV5mnZ/IMG-20261226-WA3216.jpg https://i.postimg.cc/prqzWtpW/IMG-20261226-WA8757.jpg https://i.postimg.cc/pXsJxKF2/IMG-20261226-WA3192.jpg https://i.postimg.cc/hvg14rsG/IMG-20261226-WA7891.jpg https://i.postimg.cc/d3mnGX3p/IMG-20261226-WA2014.jpg https://i.postimg.cc/rpKh7QZs/IMG-20261226-WA6741.jpg https://i.postimg.cc/ht4Z1S9m/IMG-20261226-WA2087.jpg https://i.postimg.cc/gcR7Ytz6/IMG-20261226-WA9133.jpg https://i.postimg.cc/QtKyK0pd/IMG-20261226-WA3672.jpg https://i.postimg.cc/mDKKm0bk/IMG-20261226-WA9836.jpg https://i.postimg.cc/y6MzjSdS/IMG-20261226-WA4390.jpg https://i.postimg.cc/qqCjgqHh/IMG-20261226-WA3969.jpg https://i.postimg.cc/3RNL59Lk/IMG-20261226-WA9593.jpg https://i.postimg.cc/LsNybG3N/IMG-20261226-WA4236.jpg https://i.postimg.cc/y8hpFDg0/IMG-20261226-WA9426.jpg https://i.postimg.cc/FHXndyK2/IMG-20261226-WA3106.jpg https://i.postimg.cc/Bbd7CDBn/IMG-20261226-WA1328.jpg https://i.postimg.cc/hjZ5fNJr/IMG-20261226-WA5645.jpg https://i.postimg.cc/hjtY4KGd/IMG-20261226-WA9020.jpg https://i.postimg.cc/HL2KCrdN/IMG-20261226-WA2818.jpg https://i.postimg.cc/YSkVV6KG/IMG-20261226-WA6850.jpg https://i.postimg.cc/50sZ86rq/IMG-20261226-WA5452.jpg https://i.postimg.cc/J0gvdSMM/IMG-20261226-WA9402.jpg https://i.postimg.cc/MZrCTfVZ/IMG-20261226-WA4420.jpg https://i.postimg.cc/YCQZbXVj/IMG-20261226-WA0824.jpg'.split(' ').forEach(function(src){if(seen[src])return;seen[src]=1;GALLERY_ITEMS.push({title:'Plumbing Project',category:'Plumbing & Tiling',suburb:'Cape Town',image:src});});
+        var vp=document.getElementById('page-videos');vp.style.background='radial-gradient(circle at 50% 0,#4338ca,#0f172a 70%)';var vh=vp.querySelector('h2');if(vh)vh.style.cssText='color:#fff;text-shadow:0 0 30px #818cf8';document.querySelectorAll('#page-videos .grid > div').forEach(function(c){c.style.cssText='padding:16px 16px 28px;overflow:visible;border-radius:30px;background:linear-gradient(145deg,#fff,#c7d2fe);box-shadow:0 40px 80px rgba(0,0,0,.6);transition:transform .12s ease-out;transform-style:preserve-3d;will-change:transform';var v=c.querySelector('.aspect-video');var h=c.querySelector('h3');var p=c.querySelector('p');if(v){v.style.cssText='border-radius:22px;overflow:hidden;transform:translateZ(70px);box-shadow:0 25px 45px rgba(0,0,0,.4)';if(h)v.after(h);}if(h)h.style.cssText='color:#111827;font-size:25px;font-weight:900;padding:24px 10px 0;margin:0;transform:translateZ(90px);text-shadow:0 12px 20px rgba(0,0,0,.25)';if(p)p.style.cssText='color:#374151;padding:0 10px;line-height:1.6;transform:translateZ(60px)';c.querySelectorAll('a,button').forEach(function(x){x.style.cssText='display:block;margin:0 10px;width:calc(100% - 20px);text-align:center;background:linear-gradient(90deg,#4f46e5,#ec4899,#f59e0b);color:#fff;font-weight:900;border-radius:18px;padding:15px;transform:translateZ(100px);box-shadow:0 20px 35px rgba(236,72,153,.45)';});c.onmousemove=function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5;var y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+(x*28)+'deg) rotateX('+(-y*28)+'deg) scale(1.06)'};c.onmouseleave=function(){c.style.transform='perspective(700px)'};});
       // Areas We Serve
               const SERVICE_AREAS = [
         { name: 'Parklands', zone: 'West Coast Hub', note: '84 Parklands Main Rd • Rapid local dispatch' },
@@ -4257,14 +4266,17 @@ document.getElementById('contactThankYouOkayBtn').addEventListener('click',funct
         document.getElementById('liveChatYesBtn')?.addEventListener('click', () => {
           bubbleStopped = true;
           clearTimeout(bubbleTimer);
-          document.getElementById('liveChatBubble')?.classList.add('hidden');
-          document.getElementById('liveChatPanel')?.classList.remove('hidden');
+         openBookingModal('Please select service required...');
+         document.getElementById('liveChatBubble')?.classList.add('hidden');
+          
         });
 
         document.getElementById('liveChatNoBtn')?.addEventListener('click', () => {
           bubbleStopped = true;
           clearTimeout(bubbleTimer);
           document.getElementById('liveChatBubble')?.classList.add('hidden');
+          navigateTo('services');
+window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
         document.getElementById('liveChatForm')?.addEventListener('submit', (e) => {
@@ -4347,6 +4359,45 @@ document.getElementById('okayBtn').onclick=function(){
   window.open('https://wa.me/27646000005?text=Hello%20Get%20Handyman%2C%20I%20want%20to%20send%20a%20photo%20of%20my%20problem','_blank');
   document.getElementById('thankPopup').style.display='none';
 };
+</script>
+<script>
+window.addEventListener('load',function(){
+var jobs=[
+['Laminate Flooring Installation','From R120 / m²','Neat click-lock laminate plank installation with clean cuts and edge finishing.','https://lh5.googleusercontent.com/kMmKjvXBGORoPJLvruWnxMkG5OWCCG3X_WwDGISyy7RfQ0pv_fg4tVtGrZ9kr1Y2uHAV7cFdcWVgKqqPZnnaJK42J3P3fznn_NvVOS8OGu4ACPGz99IDA1wqHHtJrVj3r4ziCQmo=s0'],
+['Remove Old Laminate Flooring','From R45 / m²','Lift and remove old laminate flooring and prepare the floor for new installation.','https://kertvar.hu/wp-content/uploads/2026/10/az-emberek-felszedik-a-laminalt-padlot-a-lakasukbol-es-inkabb-ezzel-burkolnak-jobb-es-tart.jpg.webp'],
+['Laminate Flooring Installation','From R120 / m²','Neat click-lock laminate plank installation with clean cuts and edge finishing.','https://i.postimg.cc/66h8GTLC/8eb8107ea11bbe2462059b39d1658153.jpg'],
+['Skirting Board Installation','From R65 / m','Install skirting boards neatly around walls after flooring.','https://cdn.mos.cms.futurecdn.net/T8nkCFAfmA7hKAEyokJihj.jpg'],
+['Transition / Door Strip Installation','From R250','Fit transition strips between rooms and at doorways.','https://www.customtouchinteriors.net/wp-content/uploads/2026/09/Hardwood-6-800x1024.jpg'],
+['Repair Damaged Laminate Planks','From R450','Replace cracked, swollen or damaged laminate planks.','https://www.pristinehome.com.au/wp-content/uploads/2023/05/flooring-main.png'],
+['Laminate Flooring on Stairs','From R250 / step','Install laminate flooring neatly on staircase steps.','https://i2.wp.com/contractorquotes.us/wp-content/uploads/2015/04/How-to-Install-Laminate-Flooring-on-Stairs-1.jpg'],
+['Door Trimming After Flooring','From R350 / door','Trim doors that rub or do not close after new flooring.','https://www.fsm-michigan.com/media/fsm-laminate-stairs-straight-2.jpg']];
+var sec=document.createElement('div');
+sec.id='laminate-flooring-services-section';
+sec.className='mt-16 pt-12 border-t-2 border-slate-200 scroll-mt-24';
+sec.innerHTML='<div class="bg-navy text-white rounded-3xl p-6 sm:p-8 shadow-xl mb-8"><span class="inline-flex items-center gap-2 bg-gold-amber text-navy text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider">🪵 Laminate Flooring Sub-Services Catalog</span><h2 class="text-2xl sm:text-4xl font-black mt-3">Laminate Flooring Services <span class="text-gold-amber">(8 Jobs)</span></h2><p class="text-slate-200 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">Labour-only laminate flooring installation, removal, underlay, skirting, repairs, stairs and door trimming across Cape Town. Materials quoted separately.</p></div>'
++'<input id="laminateSearchInput" type="text" placeholder="Search 8 laminate flooring jobs..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm mb-4 focus:ring-2 focus:ring-gold-amber focus:outline-none">'
++'<div id="laminateJobsCount" class="text-xs font-bold text-slate-500 mb-4 px-1"></div><div id="laminateJobsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>';
+var grass=document.getElementById('artificial-grass-services-section');
+if(grass)grass.after(sec);
+function render(q){
+q=(q||'').toLowerCase();
+var f=jobs.filter(function(j){return !q||(j[0]+j[1]+j[2]).toLowerCase().includes(q);});
+document.getElementById('laminateJobsCount').textContent='Showing '+f.length+' of 8 laminate flooring jobs';
+document.getElementById('laminateJobsGrid').innerHTML=f.map(function(j){
+return '<div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-xl transition flex flex-col"><img src="'+j[3]+'" alt="'+j[0]+' in Cape Town" class="w-full h-48 object-cover" loading="lazy"><div class="p-5 flex flex-col flex-1"><h3 class="text-base font-black text-navy">'+j[0]+'</h3><p class="text-gold-hover font-extrabold text-sm mt-1">'+j[1]+'</p><p class="text-xs text-slate-600 mt-2 leading-relaxed flex-1">'+j[2]+'</p><div class="flex gap-2 mt-4"><button type="button" data-book="'+j[0]+' ('+j[1]+')" class="flex-1 bg-gold-amber hover:bg-gold-hover text-navy font-extrabold py-2.5 px-3 rounded-xl text-xs transition">Book Now</button><button type="button" data-chat="'+j[0]+'" class="flex-1 bg-navy hover:bg-navy-light text-white font-bold py-2.5 px-3 rounded-xl text-xs transition">Live Chat</button></div></div></div>';
+}).join('')||'<div class="col-span-full bg-white rounded-2xl p-8 border border-slate-200 text-center text-sm text-slate-600">No laminate flooring jobs matched your search.</div>';
+}
+render('');
+document.getElementById('laminateSearchInput').addEventListener('input',function(e){render(e.target.value);});
+document.querySelectorAll('#coreServicesGrid > div').forEach(function(card){
+if(card.textContent.includes('Laminate Flooring Installation')&&!card.querySelector('.laminate-jobs-btn')){
+var b=document.createElement('button');
+b.type='button';b.className='laminate-jobs-btn w-full mt-2 bg-slate-100 hover:bg-gold-soft text-navy font-bold py-2.5 px-3 rounded-xl text-xs transition';
+b.textContent='🪵 8 Laminate Flooring Jobs';
+b.onclick=function(){sec.scrollIntoView({behavior:'smooth'});};
+var bookBtn=card.querySelector('[data-book]');if(bookBtn)bookBtn.parentElement.before(b);else card.appendChild(b);
+}});
+});
 </script>
 </body>
 </html>
